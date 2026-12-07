@@ -98,6 +98,11 @@ describe('Questionário', () => {
     expect(screen.getByText('Responda todas as perguntas para continuar.')).toBeInTheDocument()
     expect(screen.getByText('Informe um valor entre 120 e 230 cm.')).toBeInTheDocument()
     await pick(user, 'Sexo biológico', 'Masculino')
+    // Same order as the unit pickers above them: weight (kg/lb), then height (cm/ft-in).
+    const fields = screen.getAllByRole('textbox').map((f) => f.getAttribute('id'))
+    expect(fields.indexOf(screen.getByLabelText('Peso atual').id)).toBeLessThan(
+      fields.indexOf(screen.getByLabelText('Altura').id),
+    )
     await user.type(screen.getByLabelText('Altura'), '178')
     await user.type(screen.getByLabelText('Peso atual'), '80,5')
     await next(user)

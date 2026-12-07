@@ -128,7 +128,16 @@ export function PersonalStep(props: StepProps) {
         />
       </div>
 
+      {/* Same columns as the units above: weight under kg/lb, height under cm/ft-in. */}
       <div className="grid gap-4 sm:grid-cols-2">
+        <Input
+          label={t('questionnaire.personal.weight')}
+          inputMode="decimal"
+          suffix={weightUnit}
+          value={weight}
+          onChange={(e) => setWeight(e.target.value)}
+          error={weightError}
+        />
         {lengthUnit === 'cm' ? (
           <Input
             label={t('questionnaire.personal.height')}
@@ -157,14 +166,6 @@ export function PersonalStep(props: StepProps) {
             />
           </div>
         )}
-        <Input
-          label={t('questionnaire.personal.weight')}
-          inputMode="decimal"
-          suffix={weightUnit}
-          value={weight}
-          onChange={(e) => setWeight(e.target.value)}
-          error={weightError}
-        />
       </div>
     </StepForm>
   )
