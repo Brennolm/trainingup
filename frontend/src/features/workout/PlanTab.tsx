@@ -31,6 +31,7 @@ import { useQuestionnaire } from '../questionnaire/questionnaireApi'
 import { equipmentLabel } from './exercisesApi'
 import { formatLoad, localDate, newId, prescription, weekdayOf } from './format'
 import { enqueue, WORKOUT_QUERY_KEYS } from './offline'
+import { useQuickCheck } from './useQuickCheck'
 import { PendingSyncNotice } from './PendingSyncNotice'
 import { useCurrentPlan, useSetPlan } from './usePlan'
 import {
@@ -238,28 +239,7 @@ function DayCard({
           </span>
         )}
       </div>
-      <ol className="grid gap-2">
-        {day.exercises.map((item) => (
-          <li key={item.id} className="bg-surface-2 flex items-center gap-3 rounded-xl p-2 pr-3">
-            <ExerciseThumb url={item.exercise.image_url} />
-            <div className="grid min-w-0 flex-1 gap-0.5">
-              <span className="font-semibold">{item.exercise.name}</span>
-              <span className="text-muted text-sm">{prescription(item, t)}</span>
-              {item.target_load_kg !== null && <TargetLoad kg={item.target_load_kg} />}
-            </div>
-            {canSwap && (
-              <Button
-                variant="ghost"
-                onClick={() => setSwapping(item)}
-                aria-label={t('workout.plan.swapExercise', { name: item.exercise.name })}
-              >
-                <ArrowLeftRight className="size-4" aria-hidden />
-                <span className="hidden sm:inline">{t('workout.plan.swap')}</span>
-              </Button>
-            )}
-          </li>
-        ))}
-      </ol>
+      <DayExerciseList day={day} onSwap={canSwap ? setSwapping : undefined} />
       {!readOnly && (
         <div className="flex flex-col gap-2 sm:flex-row">
           <Button size="lg" onClick={() => navigate(`${ROUTES.session}?dia=${day.id}`)} className="sm:flex-1">
@@ -274,6 +254,41 @@ function DayCard({
       )}
       {swapping && <SwapModal item={swapping} onClose={() => setSwapping(null)} />}
     </Card>
+  )
+}
+
+/** The exercises of a workout: image, name, sets × reps · rest, target load (Meu plano and Hoje). */
+export function DayExerciseList({
+  day,
+  onSwap,
+}: {
+  day: WorkoutPlanDay
+  onSwap?: (item: WorkoutPlanExercise) => void
+}) {
+  const { t } = useTranslation()
+  return (
+    <ol className="grid gap-2" aria-label={t('workout.session.exercises')}>
+      {day.exercises.map((item) => (
+        <li key={item.id} className="bg-surface-2 flex items-center gap-3 rounded-xl p-2 pr-3">
+          <ExerciseThumb url={item.exercise.image_url} />
+          <div className="grid min-w-0 flex-1 gap-0.5">
+            <span className="font-semibold">{item.exercise.name}</span>
+            <span className="text-muted text-sm">{prescription(item, t)}</span>
+            {item.target_load_kg !== null && <TargetLoad kg={item.target_load_kg} />}
+          </div>
+          {onSwap && (
+            <Button
+              variant="ghost"
+              onClick={() => onSwap(item)}
+              aria-label={t('workout.plan.swapExercise', { name: item.exercise.name })}
+            >
+              <ArrowLeftRight className="size-4" aria-hidden />
+              <span className="hidden sm:inline">{t('workout.plan.swap')}</span>
+            </Button>
+          )}
+        </li>
+      ))}
+    </ol>
   )
 }
 
@@ -300,34 +315,6 @@ export function ExerciseThumb({ url, className }: { url: string | null; classNam
       <Dumbbell className="text-muted size-6" aria-hidden />
     </span>
   )
-}
-
-/** SPEC 5.7: "Treino feito" without details; counts for consistency only. Queued like any session. */
-function useQuickCheck() {
-  const { t } = useTranslation()
-  const toast = useToast()
-  const queryClient = useQueryClient()
-  const { data: user } = useMe()
-  return async (day: WorkoutPlanDay) => {
-    if (!user) return
-    const now = new Date().toISOString()
-    const sent = await enqueue(user.id, {
-      kind: 'session',
-      id: newId(),
-      payload: {
-        source: 'quick_check',
-        workout_plan_day_id: day.id,
-        name: day.name,
-        started_at: now,
-        finished_at: now,
-        notes: null,
-        exercises: [],
-        cardio: null,
-      },
-    })
-    toast({ title: t('workout.plan.quickChecked', { name: day.name }) })
-    if (sent > 0) WORKOUT_QUERY_KEYS.forEach((k) => void queryClient.invalidateQueries({ queryKey: k }))
-  }
 }
 
 /** SPEC 5.5 item 6: only exercises of the same pattern and muscle that suit the person. */

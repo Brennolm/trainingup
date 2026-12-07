@@ -374,7 +374,19 @@
       "resumeText": "Você já respondeu {{filled}} de {{total}} partes do questionário.",
       "plansSoonTitle": "Respostas salvas",
       "plansSoonText": "Seu plano de treino está na aba Treino: veja os treinos da semana, comece o de hoje ou marque como feito. O plano alimentar chega em breve.",
-      "openWorkout": "Ir para o Treino"
+      "openWorkout": "Ir para o Treino",
+      "workout": {
+        "title": "Treino do dia",
+        "doneTitle": "Treino de hoje feito!",
+        "doneText": "Registrado: {{names}}. Bom descanso.",
+        "inProgressTitle": "Treino em andamento",
+        "inProgressText": "Você começou {{name}} e ainda não finalizou.",
+        "resume": "Continuar treino",
+        "restTitle": "Hoje é dia de descanso",
+        "next": "Próximo treino: {{name}} ({{weekday}}).",
+        "pickTitle": "Qual treino hoje?",
+        "startNamed": "Iniciar {{name}}"
+      }
     },
     "soon": {
       "title": "Em breve",

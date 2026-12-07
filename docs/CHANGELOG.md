@@ -1,9 +1,12 @@
 # Changelog
 
-**Fase atual:** 8 — Treino; etapas 8.1 a 8.7 publicadas (8.4 a 8.7 em 2026-12-07; imagens da 8.1 em validação por um profissional). Ajuste do dia "Puxar" em casa pronto localmente. Próxima: fase 9 (Peso e medidas). Fases 3 a 7 publicadas em 2026-11-22.
+**Fase atual:** 8 — Treino; etapas 8.1 a 8.7 publicadas (8.4 a 8.7 em 2026-12-07; imagens da 8.1 em validação por um profissional). Card "Treino do dia" no Hoje publicado (adiantado da fase 11). Próxima: fase 9 (Peso e medidas). Fases 3 a 7 publicadas em 2026-11-22.
 
 ## 2026-12-08
-- Ajuste da fase 8 — dia "Puxar" em casa sem equipamento (local, não publicado):
+- Hoje → card "Treino do dia" (adiantado da fase 11 a pedido do Brenno; publicado em 2026-12-08):
+  - Com plano: o treino do dia da semana (nome e lista de exercícios como no Meu plano, "Iniciar treino" e "Treino feito") no lugar de "Respostas salvas". Já treinou hoje (inclusive check feito sem internet): "Treino de hoje feito!". Sessão em andamento no aparelho: "Continuar treino". Dia sem treino: descanso e o próximo treino da semana. Ficha sem dias da semana: escolher qual treino iniciar.
+  - Testes: 214 no backend, 221 no frontend.
+- Ajuste da fase 8 — dia "Puxar" em casa sem equipamento (publicado em 2026-12-08, commit 6f06b4a; imagens geradas e conferidas):
   - 3 exercícios novos sem equipamento: remada invertida embaixo da mesa, remada com toalha na porta e elevação em Y deitado no chão (a base vai para 166). Os planos de 5× e 6× de quem treina em casa sem equipamento passam a ter costas no dia Puxar.
   - Nota de segurança por exercício ("Segurança"): campo no admin, mostrada na biblioteca e na sessão de treino.
   - Questionário → Treino: em casa sem equipamento marcado, sugere um elástico ou barra fixa de porta.

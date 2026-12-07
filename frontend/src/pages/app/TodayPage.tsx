@@ -8,6 +8,8 @@ import { BlockedNotice } from '../../features/questionnaire/BlockedNotice'
 import { SECTIONS } from '../../features/questionnaire/options'
 import { useQuestionnaire } from '../../features/questionnaire/questionnaireApi'
 import { PendingSyncNotice } from '../../features/workout/PendingSyncNotice'
+import { TodayWorkoutCard } from '../../features/workout/TodayWorkoutCard'
+import { useCurrentPlan } from '../../features/workout/usePlan'
 import { ROUTES } from '../../routes'
 
 function greetingKey(hour: number) {
@@ -16,14 +18,18 @@ function greetingKey(hour: number) {
   return 'appPages.today.greetingEvening'
 }
 
-/** Questionnaire status on "Hoje": invite, resume, blocked or waiting for the plans (phases 8/10). */
-function QuestionnaireCard() {
+/**
+ * Questionnaire status on "Hoje": invite, resume, blocked or answers saved. Once there is a plan,
+ * the workout card takes the place of "answers saved" (the invite still shows if not done).
+ */
+function QuestionnaireCard({ hasPlan }: { hasPlan: boolean }) {
   const { t } = useTranslation()
   const { data } = useQuestionnaire()
   if (!data) return null
 
   const q = data.data
   if (q?.completed_at) {
+    if (hasPlan) return null
     if (q.blocked) return <BlockedNotice />
     return (
       <Card className="grid gap-3">
@@ -56,12 +62,14 @@ function QuestionnaireCard() {
   )
 }
 
-// "Hoje" until the full dashboard (phase 11).
+// "Hoje": greeting, today's workout (brought forward from phase 11) and the questionnaire status.
 export function TodayPage() {
   const { t, i18n } = useTranslation()
   const { data: user } = useMe()
   const [now] = useState(() => new Date())
   const firstName = user?.name.split(' ')[0] ?? ''
+  const plan = useCurrentPlan()
+  const current = plan.data?.plan ?? null
 
   useEffect(() => {
     document.title = `${t('nav.today')} · ${t('app.name')}`
@@ -80,7 +88,8 @@ export function TodayPage() {
         </p>
       </header>
       <PendingSyncNotice />
-      <QuestionnaireCard />
+      {current && <TodayWorkoutCard plan={current} />}
+      {(plan.data || plan.isError) && <QuestionnaireCard hasPlan={current !== null} />}
     </div>
   )
 }
