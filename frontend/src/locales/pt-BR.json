@@ -983,7 +983,8 @@
       "alerts": "Alertas",
       "settings": "Parâmetros",
       "backToApp": "App",
-      "exercises": "Exercícios"
+      "exercises": "Exercícios",
+      "templates": "Moldes"
     },
     "impersonation": {
       "barLabel": "Acesso de suporte",
@@ -1056,7 +1057,7 @@
       }
     },
     "settings": {
-      "intro": "Valores usados no cálculo da dieta (SPEC 5.2). Alterações valem só para os planos gerados depois. Os de treino entram com os moldes de treino.",
+      "intro": "Valores usados no cálculo da dieta (SPEC 5.2) e na montagem do treino (SPEC 5.5). Alterações valem só para os planos gerados depois.",
       "save": "Salvar parâmetros",
       "restore": "Restaurar padrões",
       "default": "Padrão: {{value}}",
@@ -1066,7 +1067,10 @@
         "%": "%",
         "kcal": "kcal",
         "g/kg": "g/kg",
-        "bmi": "IMC"
+        "bmi": "IMC",
+        "sets": "séries",
+        "reps": "reps",
+        "s": "s"
       },
       "buckets": {
         "low": "2–3 treinos/semana",
@@ -1101,6 +1105,22 @@
         "split": {
           "title": "Treino e descanso",
           "text": "Calorias a mais no dia de treino (via carboidrato); o dia de descanso compensa para manter a média."
+        },
+        "sets": {
+          "title": "Séries por exercício",
+          "text": "Faixa de séries conforme o nível de experiência."
+        },
+        "reps": {
+          "title": "Repetições por série",
+          "text": "Faixa de repetições conforme o objetivo. Ao chegar no topo da faixa em todas as séries, o app sugere aumentar a carga."
+        },
+        "rest": {
+          "title": "Descanso entre séries",
+          "text": "Compostos (agachar, empurrar, puxar…) descansam mais que os isolados e o core."
+        },
+        "exercises": {
+          "title": "Exercícios por sessão",
+          "text": "Quantas vagas do molde entram conforme o tempo disponível; as primeiras vagas têm prioridade."
         }
       },
       "labels": {
@@ -1139,7 +1159,53 @@
         },
         "split": {
           "training_day_extra_pct": "A mais no dia de treino"
+        },
+        "sets": {
+          "beginner": {
+            "min": "Iniciante · mínimo",
+            "max": "Iniciante · máximo"
+          },
+          "intermediate": {
+            "min": "Intermediário · mínimo",
+            "max": "Intermediário · máximo"
+          },
+          "advanced": {
+            "min": "Avançado · mínimo",
+            "max": "Avançado · máximo"
+          }
+        },
+        "reps": {
+          "lose_fat": {
+            "min": "Perder gordura · mínimo",
+            "max": "Perder gordura · máximo"
+          },
+          "maintain": {
+            "min": "Manter o peso · mínimo",
+            "max": "Manter o peso · máximo"
+          },
+          "gain_muscle": {
+            "min": "Ganhar massa · mínimo",
+            "max": "Ganhar massa · máximo"
+          }
+        },
+        "rest": {
+          "compound": {
+            "min": "Compostos · mínimo",
+            "max": "Compostos · máximo"
+          },
+          "isolation": "Isolados e core"
+        },
+        "exercises": {
+          "30": "30 min",
+          "45": "45 min",
+          "60": "60 min",
+          "75": "75 min ou mais"
         }
+      },
+      "minAboveMax": "O mínimo não pode ser maior que o máximo.",
+      "sections": {
+        "diet": "Dieta",
+        "training": "Treino"
       }
     },
     "exercises": {
@@ -1175,6 +1241,35 @@
         "imageSaved": "Imagem enviada.",
         "imageRemoved": "Imagem removida."
       }
+    },
+    "templates": {
+      "title": "Moldes de treino",
+      "intro": "Um molde para cada frequência semanal e objetivo. Cada dia tem vagas por padrão de movimento; o gerador escolhe um exercício para cada vaga, respeitando equipamento, nível e lesões. Salvar cria uma nova versão: os planos já gerados continuam com a versão que usaram.",
+      "frequency": "Treinos por semana",
+      "perWeek_one": "{{count}}×",
+      "perWeek_other": "{{count}}×",
+      "goal": "Objetivo",
+      "missing": "Este molde não foi encontrado. Rode as migrações do banco.",
+      "version": "Versão {{version}}",
+      "savedBy": "Salva em {{date}} por {{author}}",
+      "initial": "Molde inicial, criado em {{date}}",
+      "slotsHint": "As vagas seguem a ordem de prioridade: sessões curtas usam só as primeiras (Parâmetros → Exercícios por sessão). Cada dia tem de 4 a 7 vagas.",
+      "dayName": "Nome do dia {{n}}",
+      "slotsOf": "Vagas de {{day}}",
+      "pattern": "Padrão de movimento",
+      "muscle": "Grupo muscular",
+      "anyMuscle": "Qualquer grupo",
+      "pickMuscle": "Escolha o grupo",
+      "up": "Subir vaga {{n}}",
+      "down": "Descer vaga {{n}}",
+      "remove": "Remover vaga {{n}}",
+      "addSlot": "Adicionar vaga",
+      "save": "Salvar nova versão",
+      "discard": "Descartar alterações",
+      "history": "Histórico de versões",
+      "fixErrors": "Corrija os campos destacados.",
+      "nameRequired": "Dê um nome ao dia.",
+      "isolationMuscle": "Escolha o grupo muscular da vaga de isolado."
     }
   },
   "exercise": {

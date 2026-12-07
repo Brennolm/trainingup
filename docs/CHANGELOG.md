@@ -1,9 +1,17 @@
 # Changelog
 
-**Fase atual:** 8 — Treino, etapa 8.1 (base de exercícios) pronta localmente, aguardando a revisão e o teste do Brenno. Fases 3 a 7 publicadas em 2026-11-22.
+**Fase atual:** 8 — Treino; próxima etapa: 8.3 (geração do plano). Etapas 8.1 (2026-11-23; imagens em validação por um profissional) e 8.2 (2026-12-06) publicadas. Fases 3 a 7 publicadas em 2026-11-22.
+
+## 2026-11-23
+- Fase 8.2 — Moldes de treino e parâmetros (publicada em 2026-12-06; testada pelo Brenno localmente):
+  - Painel admin → Moldes (`/admin/moldes-de-treino`): 15 moldes, um por frequência (2× a 6×) e objetivo. Cada dia tem nome e de 4 a 7 vagas em ordem de prioridade; a vaga é um padrão de movimento com grupo muscular opcional (obrigatório nos isolados). Subir, descer, remover e adicionar vagas; salvar cria uma nova versão (a anterior fica intacta) e há histórico de versões. Salvar sem mudança não cria versão.
+  - Moldes iniciais em `backend/database/data/workout-templates.json`, importados uma vez por ambiente (versão 1); um teste garante que toda vaga tem exercício no catálogo.
+  - Parâmetros → nova seção "Treino": séries por nível, repetições por objetivo, descanso (compostos e isolados) e exercícios por sessão conforme o tempo. Mínimo nunca acima do máximo (front e back).
+  - Menu do admin com 7 itens (rótulo curto "Moldes").
+  - Banco: `workout_templates`. Testes: 167 no backend, 167 no frontend.
 
 ## 2026-11-22
-- Fase 8.1 — Base de exercícios (pronta localmente; falta a revisão do Brenno e publicar):
+- Fase 8.1 — Base de exercícios (publicada em 2026-11-23, commit 070bd3b; imagens em validação por um profissional):
   - 163 exercícios para revisão (121 iniciais + 42 lacunas achadas comparando com o catálogo do RepCount) em `backend/database/data/exercises.csv` (guia em `docs/data/README.md`), importados uma vez por ambiente; comando `php artisan exercises:import`.
   - Painel admin → Exercícios: busca, criar, editar e desativar (grupo principal e secundários, padrão de movimento, equipamentos, nível, contraindicações).
   - Treino → Exercícios: biblioteca com busca e filtros por grupo muscular e equipamento, detalhes e aviso de lesões, 4, 10, 20 ou 50 exercícios por página à escolha da pessoa (padrão 4, lembrado no aparelho; busca e filtros voltam para a página 1; componente `Pagination` também usado no admin de usuários). "Meu plano" e "Histórico" aparecem como "Em breve".
@@ -12,7 +20,7 @@
   - Gerador local `php artisan exercises:generate-images` (API da OpenAI, qualidade média por padrão): monta o prompt de cada exercício a partir de `backend/database/data/exercise-image-specs.json` (posição inicial, movimento até a posição final, equipamento, ângulo e regra de técnica dos 163 exercícios), gera só as que faltam (`--force` refaz, `--dry-run` só mostra os prompts) e já liga as imagens.
   - Fundo da academia, modelo oficial e foto base de mãos vazias em `docs/brand/academia/`.
   - Componente `Select`; a barra inferior aceita 6 itens (menu do admin).
-  - Banco: `exercises` (com `image_path`). Testes: 160 no backend, 161 no frontend.
+  - Banco: `exercises` (com `image_path`). Testes: 160 no backend, 161 no frontend (na publicação da 8.1).
 - Fase 7 — Admin base (publicada em 2026-11-22, commit 9b67314; testada pelo Brenno localmente):
   - Painel em `/admin` (só `role = admin`, link no Perfil), com menu próprio: Métricas, Usuários, Alertas, Parâmetros.
   - Usuários: busca, status, cadastro e último acesso. "Ver como usuário" pede o motivo, abre o app da pessoa em modo somente leitura (bloqueado no backend) com a faixa "Você está vendo como {nome} — Sair" e termina sozinho em 60 min. Aba "Registro de acessos"; os acessos aparecem na exportação de dados da pessoa.

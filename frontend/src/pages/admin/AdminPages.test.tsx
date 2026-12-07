@@ -226,6 +226,38 @@ describe('Painel admin', () => {
       ],
     })
   })
+
+  it('groups the training parameters and keeps ranges in order', async () => {
+    const reps: Setting[] = [
+      { key: 'reps.lose_fat.min', value: 10, default: 10, min: 1, max: 50, step: 1, unit: 'reps' },
+      { key: 'reps.lose_fat.max', value: 15, default: 15, min: 1, max: 50, step: 1, unit: 'reps' },
+    ]
+    const { callsTo } = mockApi({
+      'GET /api/user': signedIn(admin),
+      'GET /api/admin/settings': { body: { data: [...settings, ...reps] } },
+      'PUT /api/admin/settings': { body: { data: [...settings, ...reps], message: 'Parâmetros salvos.' } },
+    })
+    const { user } = renderRoute('/admin/parametros')
+
+    const training = await screen.findByRole('region', { name: 'Treino' })
+    expect(within(training).getByText('Repetições por série')).toBeInTheDocument()
+    const min = within(training).getByLabelText('Perder gordura · mínimo')
+    expect(screen.getByRole('region', { name: 'Dieta' })).toBeInTheDocument()
+
+    await user.clear(min)
+    await user.type(min, '18')
+    await user.click(screen.getByRole('button', { name: 'Salvar parâmetros' }))
+    expect(screen.getAllByText('O mínimo não pode ser maior que o máximo.')).toHaveLength(2)
+    expect(callsTo('PUT /api/admin/settings')).toHaveLength(0)
+
+    await user.clear(min)
+    await user.type(min, '12')
+    await user.click(screen.getByRole('button', { name: 'Salvar parâmetros' }))
+    expect(await screen.findByText('Parâmetros salvos.')).toBeInTheDocument()
+    expect(callsTo('PUT /api/admin/settings')[0].body).toMatchObject({
+      values: expect.arrayContaining([{ key: 'reps.lose_fat.min', value: 12 }]),
+    })
+  })
 })
 
 describe('Ver como usuário', () => {

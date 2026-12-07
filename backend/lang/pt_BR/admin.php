@@ -19,5 +19,12 @@ return [
     'settings' => [
         'range' => 'Informe um valor entre :min e :max.',
         'saved' => 'Parâmetros salvos. Valem para os planos gerados daqui em diante.',
+        'min_above_max' => 'O mínimo não pode ser maior que o máximo.',
+    ],
+    'templates' => [
+        'saved' => 'Versão :version salva. Vale para os planos gerados daqui em diante.',
+        'unchanged' => 'Nada mudou: o molde continua na versão :version.',
+        'days_count' => 'O molde de :frequency treinos por semana precisa ter :frequency dias.',
+        'isolation_muscle' => 'Escolha o grupo muscular da vaga de isolado.',
     ],
 ];

@@ -16,7 +16,7 @@ export function BottomNav({ items, className }: Props) {
         className,
       )}
     >
-      {/* One column per item: the app has 5, the admin panel 6. */}
+      {/* One column per item: the app has 5, the admin panel 7. */}
       <ul
         className="mx-auto grid max-w-lg"
         style={{ gridTemplateColumns: `repeat(${items.length}, minmax(0, 1fr))` }}

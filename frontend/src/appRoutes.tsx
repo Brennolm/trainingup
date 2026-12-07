@@ -7,6 +7,7 @@ import { AdminExercisesPage } from './pages/admin/AdminExercisesPage'
 import { AdminMetricsPage } from './pages/admin/AdminMetricsPage'
 import { AdminSettingsPage } from './pages/admin/AdminSettingsPage'
 import { AdminUsersPage } from './pages/admin/AdminUsersPage'
+import { AdminWorkoutTemplatesPage } from './pages/admin/AdminWorkoutTemplatesPage'
 import { RootLayout } from './layouts/RootLayout'
 import { AppSoonPage } from './pages/app/AppSoonPage'
 import { ConsentsPage } from './pages/app/ConsentsPage'
@@ -75,6 +76,7 @@ export const routes: RouteObject[] = [
                   { path: ROUTES.adminUsers, element: <AdminUsersPage /> },
                   { path: ROUTES.adminAlerts, element: <AdminAlertsPage /> },
                   { path: ROUTES.adminExercises, element: <AdminExercisesPage /> },
+                  { path: ROUTES.adminTemplates, element: <AdminWorkoutTemplatesPage /> },
                   { path: ROUTES.adminSettings, element: <AdminSettingsPage /> },
                 ],
               },

@@ -12,7 +12,10 @@ import { errorMessage } from '../../features/auth/errors'
 import { parseDecimal } from '../../lib/units'
 import { AdminPage, Loading } from './AdminParts'
 
-const GROUPS = ['bmr', 'activity', 'goal', 'limits', 'protein', 'fat', 'split'] as const
+const SECTIONS = {
+  diet: ['bmr', 'activity', 'goal', 'limits', 'protein', 'fat', 'split'],
+  training: ['sets', 'reps', 'rest', 'exercises'],
+} as const
 const WORK = ['sedentary', 'standing', 'active'] as const
 const BUCKETS = ['low', 'mid', 'high'] as const
 
@@ -43,10 +46,19 @@ function SettingsForm({ settings }: { settings: Setting[] }) {
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
-  const invalid = (s: Setting) => {
+  const outOfRange = (s: Setting) => {
     const v = parseDecimal(values[s.key] ?? '')
     return v === null || v < s.min || v > s.max
   }
+  // Ranges (x.min / x.max) must stay in order.
+  const minAboveMax = (s: Setting) => {
+    const pair = s.key.match(/^(.*).(min|max)$/)
+    if (!pair) return false
+    const min = parseDecimal(values[`${pair[1]}.min`] ?? '')
+    const max = parseDecimal(values[`${pair[1]}.max`] ?? '')
+    return min !== null && max !== null && min > max
+  }
+  const invalid = (s: Setting) => outOfRange(s) || minAboveMax(s)
   const changed = settings.some((s) => parseDecimal(values[s.key] ?? '') !== s.value)
 
   const field = (s: Setting, label: string) => (
@@ -59,9 +71,13 @@ function SettingsForm({ settings }: { settings: Setting[] }) {
       suffix={s.unit ? t(`admin.settings.units.${s.unit}`) : undefined}
       hint={t('admin.settings.default', { value: show(s.default) })}
       error={
-        showErrors && invalid(s)
-          ? t('admin.settings.range', { min: show(s.min), max: show(s.max) })
-          : undefined
+        !showErrors
+          ? undefined
+          : outOfRange(s)
+            ? t('admin.settings.range', { min: show(s.min), max: show(s.max) })
+            : minAboveMax(s)
+              ? t('admin.settings.minAboveMax')
+              : undefined
       }
     />
   )
@@ -93,34 +109,43 @@ function SettingsForm({ settings }: { settings: Setting[] }) {
 
   return (
     <form onSubmit={save} noValidate className="grid gap-4">
-      {GROUPS.map((group) => (
-        <Card key={group} className="grid gap-4">
-          <div className="grid gap-1">
-            <CardTitle>{t(`admin.settings.groups.${group}.title`)}</CardTitle>
-            <p className="text-muted text-sm">{t(`admin.settings.groups.${group}.text`)}</p>
-          </div>
-          {group === 'activity' ? (
-            <div className="grid gap-4">
-              {WORK.map((work) => (
-                <fieldset key={work} className="grid gap-2">
-                  <legend className="mb-1 font-semibold">{t(`questionnaire.options.work.${work}`)}</legend>
-                  <div className="grid gap-3 sm:grid-cols-3">
-                    {BUCKETS.map((b) => {
-                      const setting = byKey[`activity.${work}.${b}`]
-                      return setting && field(setting, t(`admin.settings.buckets.${b}`))
-                    })}
-                  </div>
-                </fieldset>
-              ))}
-            </div>
-          ) : (
-            <div className="grid gap-3 sm:grid-cols-2">
-              {settings
-                .filter((s) => s.key.startsWith(`${group}.`))
-                .map((s) => field(s, t(`admin.settings.labels.${s.key}`)))}
-            </div>
-          )}
-        </Card>
+      {(Object.keys(SECTIONS) as (keyof typeof SECTIONS)[]).map((section) => (
+        <section key={section} className="grid gap-4" aria-labelledby={`settings-${section}`}>
+          <h2 id={`settings-${section}`} className="text-2xl font-extrabold uppercase italic">
+            {t(`admin.settings.sections.${section}`)}
+          </h2>
+          {SECTIONS[section].map((group) => (
+            <Card key={group} className="grid gap-4">
+              <div className="grid gap-1">
+                <CardTitle>{t(`admin.settings.groups.${group}.title`)}</CardTitle>
+                <p className="text-muted text-sm">{t(`admin.settings.groups.${group}.text`)}</p>
+              </div>
+              {group === 'activity' ? (
+                <div className="grid gap-4">
+                  {WORK.map((work) => (
+                    <fieldset key={work} className="grid gap-2">
+                      <legend className="mb-1 font-semibold">
+                        {t(`questionnaire.options.work.${work}`)}
+                      </legend>
+                      <div className="grid gap-3 sm:grid-cols-3">
+                        {BUCKETS.map((b) => {
+                          const setting = byKey[`activity.${work}.${b}`]
+                          return setting && field(setting, t(`admin.settings.buckets.${b}`))
+                        })}
+                      </div>
+                    </fieldset>
+                  ))}
+                </div>
+              ) : (
+                <div className="grid gap-3 sm:grid-cols-2">
+                  {settings
+                    .filter((s) => s.key.startsWith(`${group}.`))
+                    .map((s) => field(s, t(`admin.settings.labels.${s.key}`)))}
+                </div>
+              )}
+            </Card>
+          ))}
+        </section>
       ))}
 
       {error && <Alert tone="error">{error}</Alert>}

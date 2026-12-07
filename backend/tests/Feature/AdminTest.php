@@ -262,6 +262,34 @@ class AdminTest extends TestCase
         $this->assertDatabaseCount('app_settings', 0);
     }
 
+    public function test_training_settings_have_the_spec_defaults_and_ranges_stay_in_order(): void
+    {
+        $this->actingAs($this->admin())->fromSpa()->getJson('/api/admin/settings')
+            ->assertJsonFragment(['key' => 'sets.beginner.min', 'value' => 2, 'default' => 2, 'unit' => 'sets'])
+            ->assertJsonFragment(['key' => 'reps.maintain.max', 'value' => 12])
+            ->assertJsonFragment(['key' => 'rest.compound.max', 'value' => 120, 'unit' => 's'])
+            ->assertJsonFragment(['key' => 'exercises.75', 'value' => 7, 'max' => 7]);
+
+        // Min above max in the same request…
+        $this->putJson('/api/admin/settings', ['values' => [
+            ['key' => 'reps.lose_fat.min', 'value' => 16],
+            ['key' => 'reps.lose_fat.max', 'value' => 14],
+        ]])->assertJsonPath('errors', [
+            'values.0.value' => ['O mínimo não pode ser maior que o máximo.'],
+            'values.1.value' => ['O mínimo não pode ser maior que o máximo.'],
+        ]);
+        // …or against the value already saved.
+        $this->putJson('/api/admin/settings', ['values' => [['key' => 'sets.beginner.max', 'value' => 1]]])
+            ->assertJsonValidationErrors('values.0.value');
+        $this->assertDatabaseCount('app_settings', 0);
+
+        $this->putJson('/api/admin/settings', ['values' => [
+            ['key' => 'reps.lose_fat.min', 'value' => 12],
+            ['key' => 'reps.lose_fat.max', 'value' => 20],
+        ]])->assertOk();
+        $this->assertSame(12.0, Settings::get('reps.lose_fat.min'));
+    }
+
     public function test_activity_factor_table(): void
     {
         $this->assertSame(1.375, Settings::activityFactor('sedentary', 2));

@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\DB;
 use InvalidArgumentException;
 
 /**
- * Calculation parameters editable in the admin (SPEC 5.2; training ones from 5.5 arrive in phase 8.2).
+ * Calculation parameters editable in the admin: diet (SPEC 5.2) and training (SPEC 5.5).
  * Defaults live here; `app_settings` stores only values that differ. Labels: frontend locales
  * (admin.settings.labels.<key>).
  */
@@ -58,6 +58,31 @@ class Settings
         'fat.min_pct' => [20, 0, 50, 1, '%'],
 
         'split.training_day_extra_pct' => [10, 0, 30, 1, '%'],
+
+        // Training (SPEC 5.5). Pairs ending in .min/.max are ranges: min can never exceed max.
+        'sets.beginner.min' => [2, 1, 10, 1, 'sets'],
+        'sets.beginner.max' => [3, 1, 10, 1, 'sets'],
+        'sets.intermediate.min' => [3, 1, 10, 1, 'sets'],
+        'sets.intermediate.max' => [4, 1, 10, 1, 'sets'],
+        'sets.advanced.min' => [3, 1, 10, 1, 'sets'],
+        'sets.advanced.max' => [4, 1, 10, 1, 'sets'],
+
+        'reps.lose_fat.min' => [10, 1, 50, 1, 'reps'],
+        'reps.lose_fat.max' => [15, 1, 50, 1, 'reps'],
+        'reps.maintain.min' => [8, 1, 50, 1, 'reps'],
+        'reps.maintain.max' => [12, 1, 50, 1, 'reps'],
+        'reps.gain_muscle.min' => [8, 1, 50, 1, 'reps'],
+        'reps.gain_muscle.max' => [12, 1, 50, 1, 'reps'],
+
+        'rest.compound.min' => [90, 15, 600, 5, 's'],
+        'rest.compound.max' => [120, 15, 600, 5, 's'],
+        'rest.isolation' => [60, 15, 600, 5, 's'],
+
+        // Exercises per session by available time (75 = 75 min or more). At most 7: a template day has up to 7 slots.
+        'exercises.30' => [4, 1, 7, 1, null],
+        'exercises.45' => [5, 1, 7, 1, null],
+        'exercises.60' => [6, 1, 7, 1, null],
+        'exercises.75' => [7, 1, 7, 1, null],
     ];
 
     /** @return array<string, float> every parameter with its current value */

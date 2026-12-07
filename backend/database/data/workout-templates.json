@@ -1,0 +1,2072 @@
+[
+  {
+    "frequency": 2,
+    "goal": "lose_fat",
+    "days": [
+      {
+        "name": "A — Corpo inteiro",
+        "slots": [
+          {
+            "pattern": "squat",
+            "muscle": null
+          },
+          {
+            "pattern": "horizontal_push",
+            "muscle": "chest"
+          },
+          {
+            "pattern": "vertical_pull",
+            "muscle": "back"
+          },
+          {
+            "pattern": "hinge",
+            "muscle": null
+          },
+          {
+            "pattern": "vertical_push",
+            "muscle": "shoulders"
+          },
+          {
+            "pattern": "core",
+            "muscle": "abs"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "glutes"
+          }
+        ]
+      },
+      {
+        "name": "B — Corpo inteiro",
+        "slots": [
+          {
+            "pattern": "hinge",
+            "muscle": null
+          },
+          {
+            "pattern": "horizontal_pull",
+            "muscle": "back"
+          },
+          {
+            "pattern": "vertical_push",
+            "muscle": "shoulders"
+          },
+          {
+            "pattern": "squat",
+            "muscle": null
+          },
+          {
+            "pattern": "horizontal_push",
+            "muscle": "chest"
+          },
+          {
+            "pattern": "core",
+            "muscle": "abs"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "shoulders"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "frequency": 2,
+    "goal": "maintain",
+    "days": [
+      {
+        "name": "A — Corpo inteiro",
+        "slots": [
+          {
+            "pattern": "squat",
+            "muscle": null
+          },
+          {
+            "pattern": "horizontal_push",
+            "muscle": "chest"
+          },
+          {
+            "pattern": "vertical_pull",
+            "muscle": "back"
+          },
+          {
+            "pattern": "hinge",
+            "muscle": null
+          },
+          {
+            "pattern": "vertical_push",
+            "muscle": "shoulders"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "biceps"
+          },
+          {
+            "pattern": "core",
+            "muscle": "abs"
+          }
+        ]
+      },
+      {
+        "name": "B — Corpo inteiro",
+        "slots": [
+          {
+            "pattern": "hinge",
+            "muscle": null
+          },
+          {
+            "pattern": "horizontal_pull",
+            "muscle": "back"
+          },
+          {
+            "pattern": "horizontal_push",
+            "muscle": "chest"
+          },
+          {
+            "pattern": "squat",
+            "muscle": null
+          },
+          {
+            "pattern": "vertical_push",
+            "muscle": "shoulders"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "triceps"
+          },
+          {
+            "pattern": "core",
+            "muscle": "abs"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "frequency": 2,
+    "goal": "gain_muscle",
+    "days": [
+      {
+        "name": "A — Corpo inteiro",
+        "slots": [
+          {
+            "pattern": "squat",
+            "muscle": null
+          },
+          {
+            "pattern": "horizontal_push",
+            "muscle": "chest"
+          },
+          {
+            "pattern": "vertical_pull",
+            "muscle": "back"
+          },
+          {
+            "pattern": "hinge",
+            "muscle": null
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "shoulders"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "biceps"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "triceps"
+          }
+        ]
+      },
+      {
+        "name": "B — Corpo inteiro",
+        "slots": [
+          {
+            "pattern": "hinge",
+            "muscle": null
+          },
+          {
+            "pattern": "horizontal_pull",
+            "muscle": "back"
+          },
+          {
+            "pattern": "vertical_push",
+            "muscle": "shoulders"
+          },
+          {
+            "pattern": "squat",
+            "muscle": null
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "chest"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "triceps"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "biceps"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "frequency": 3,
+    "goal": "lose_fat",
+    "days": [
+      {
+        "name": "A — Corpo inteiro",
+        "slots": [
+          {
+            "pattern": "squat",
+            "muscle": null
+          },
+          {
+            "pattern": "horizontal_push",
+            "muscle": "chest"
+          },
+          {
+            "pattern": "vertical_pull",
+            "muscle": "back"
+          },
+          {
+            "pattern": "hinge",
+            "muscle": null
+          },
+          {
+            "pattern": "vertical_push",
+            "muscle": "shoulders"
+          },
+          {
+            "pattern": "core",
+            "muscle": "abs"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "glutes"
+          }
+        ]
+      },
+      {
+        "name": "B — Corpo inteiro",
+        "slots": [
+          {
+            "pattern": "hinge",
+            "muscle": null
+          },
+          {
+            "pattern": "vertical_push",
+            "muscle": "shoulders"
+          },
+          {
+            "pattern": "horizontal_pull",
+            "muscle": "back"
+          },
+          {
+            "pattern": "squat",
+            "muscle": null
+          },
+          {
+            "pattern": "horizontal_push",
+            "muscle": "chest"
+          },
+          {
+            "pattern": "core",
+            "muscle": "abs"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "shoulders"
+          }
+        ]
+      },
+      {
+        "name": "C — Corpo inteiro",
+        "slots": [
+          {
+            "pattern": "squat",
+            "muscle": null
+          },
+          {
+            "pattern": "horizontal_pull",
+            "muscle": "back"
+          },
+          {
+            "pattern": "horizontal_push",
+            "muscle": "chest"
+          },
+          {
+            "pattern": "hinge",
+            "muscle": null
+          },
+          {
+            "pattern": "vertical_pull",
+            "muscle": "back"
+          },
+          {
+            "pattern": "core",
+            "muscle": "abs"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "calves"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "frequency": 3,
+    "goal": "maintain",
+    "days": [
+      {
+        "name": "A — Corpo inteiro",
+        "slots": [
+          {
+            "pattern": "squat",
+            "muscle": null
+          },
+          {
+            "pattern": "horizontal_push",
+            "muscle": "chest"
+          },
+          {
+            "pattern": "vertical_pull",
+            "muscle": "back"
+          },
+          {
+            "pattern": "hinge",
+            "muscle": null
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "shoulders"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "biceps"
+          },
+          {
+            "pattern": "core",
+            "muscle": "abs"
+          }
+        ]
+      },
+      {
+        "name": "B — Corpo inteiro",
+        "slots": [
+          {
+            "pattern": "hinge",
+            "muscle": null
+          },
+          {
+            "pattern": "vertical_push",
+            "muscle": "shoulders"
+          },
+          {
+            "pattern": "horizontal_pull",
+            "muscle": "back"
+          },
+          {
+            "pattern": "squat",
+            "muscle": null
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "chest"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "triceps"
+          },
+          {
+            "pattern": "core",
+            "muscle": "abs"
+          }
+        ]
+      },
+      {
+        "name": "C — Corpo inteiro",
+        "slots": [
+          {
+            "pattern": "squat",
+            "muscle": null
+          },
+          {
+            "pattern": "horizontal_pull",
+            "muscle": "back"
+          },
+          {
+            "pattern": "horizontal_push",
+            "muscle": "chest"
+          },
+          {
+            "pattern": "hinge",
+            "muscle": null
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "hamstrings"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "calves"
+          },
+          {
+            "pattern": "core",
+            "muscle": "abs"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "frequency": 3,
+    "goal": "gain_muscle",
+    "days": [
+      {
+        "name": "A — Corpo inteiro",
+        "slots": [
+          {
+            "pattern": "squat",
+            "muscle": null
+          },
+          {
+            "pattern": "horizontal_push",
+            "muscle": "chest"
+          },
+          {
+            "pattern": "vertical_pull",
+            "muscle": "back"
+          },
+          {
+            "pattern": "hinge",
+            "muscle": null
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "shoulders"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "biceps"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "triceps"
+          }
+        ]
+      },
+      {
+        "name": "B — Corpo inteiro",
+        "slots": [
+          {
+            "pattern": "hinge",
+            "muscle": null
+          },
+          {
+            "pattern": "vertical_push",
+            "muscle": "shoulders"
+          },
+          {
+            "pattern": "horizontal_pull",
+            "muscle": "back"
+          },
+          {
+            "pattern": "squat",
+            "muscle": null
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "chest"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "triceps"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "calves"
+          }
+        ]
+      },
+      {
+        "name": "C — Corpo inteiro",
+        "slots": [
+          {
+            "pattern": "squat",
+            "muscle": null
+          },
+          {
+            "pattern": "horizontal_pull",
+            "muscle": "back"
+          },
+          {
+            "pattern": "horizontal_push",
+            "muscle": "chest"
+          },
+          {
+            "pattern": "hinge",
+            "muscle": null
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "hamstrings"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "biceps"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "shoulders"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "frequency": 4,
+    "goal": "lose_fat",
+    "days": [
+      {
+        "name": "Superior A",
+        "slots": [
+          {
+            "pattern": "horizontal_push",
+            "muscle": "chest"
+          },
+          {
+            "pattern": "vertical_pull",
+            "muscle": "back"
+          },
+          {
+            "pattern": "vertical_push",
+            "muscle": "shoulders"
+          },
+          {
+            "pattern": "horizontal_pull",
+            "muscle": "back"
+          },
+          {
+            "pattern": "core",
+            "muscle": "abs"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "shoulders"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "biceps"
+          }
+        ]
+      },
+      {
+        "name": "Inferior A",
+        "slots": [
+          {
+            "pattern": "squat",
+            "muscle": null
+          },
+          {
+            "pattern": "hinge",
+            "muscle": null
+          },
+          {
+            "pattern": "squat",
+            "muscle": null
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "hamstrings"
+          },
+          {
+            "pattern": "core",
+            "muscle": "abs"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "glutes"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "calves"
+          }
+        ]
+      },
+      {
+        "name": "Superior B",
+        "slots": [
+          {
+            "pattern": "vertical_push",
+            "muscle": "shoulders"
+          },
+          {
+            "pattern": "horizontal_pull",
+            "muscle": "back"
+          },
+          {
+            "pattern": "horizontal_push",
+            "muscle": "chest"
+          },
+          {
+            "pattern": "vertical_pull",
+            "muscle": "back"
+          },
+          {
+            "pattern": "core",
+            "muscle": "abs"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "triceps"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "chest"
+          }
+        ]
+      },
+      {
+        "name": "Inferior B",
+        "slots": [
+          {
+            "pattern": "hinge",
+            "muscle": null
+          },
+          {
+            "pattern": "squat",
+            "muscle": null
+          },
+          {
+            "pattern": "hinge",
+            "muscle": null
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "quadriceps"
+          },
+          {
+            "pattern": "core",
+            "muscle": "abs"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "glutes"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "calves"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "frequency": 4,
+    "goal": "maintain",
+    "days": [
+      {
+        "name": "Superior A",
+        "slots": [
+          {
+            "pattern": "horizontal_push",
+            "muscle": "chest"
+          },
+          {
+            "pattern": "vertical_pull",
+            "muscle": "back"
+          },
+          {
+            "pattern": "vertical_push",
+            "muscle": "shoulders"
+          },
+          {
+            "pattern": "horizontal_pull",
+            "muscle": "back"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "biceps"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "triceps"
+          },
+          {
+            "pattern": "core",
+            "muscle": "abs"
+          }
+        ]
+      },
+      {
+        "name": "Inferior A",
+        "slots": [
+          {
+            "pattern": "squat",
+            "muscle": null
+          },
+          {
+            "pattern": "hinge",
+            "muscle": null
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "quadriceps"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "hamstrings"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "calves"
+          },
+          {
+            "pattern": "core",
+            "muscle": "abs"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "glutes"
+          }
+        ]
+      },
+      {
+        "name": "Superior B",
+        "slots": [
+          {
+            "pattern": "vertical_push",
+            "muscle": "shoulders"
+          },
+          {
+            "pattern": "horizontal_pull",
+            "muscle": "back"
+          },
+          {
+            "pattern": "horizontal_push",
+            "muscle": "chest"
+          },
+          {
+            "pattern": "vertical_pull",
+            "muscle": "back"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "shoulders"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "chest"
+          },
+          {
+            "pattern": "core",
+            "muscle": "abs"
+          }
+        ]
+      },
+      {
+        "name": "Inferior B",
+        "slots": [
+          {
+            "pattern": "hinge",
+            "muscle": null
+          },
+          {
+            "pattern": "squat",
+            "muscle": null
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "glutes"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "hamstrings"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "quadriceps"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "calves"
+          },
+          {
+            "pattern": "core",
+            "muscle": "abs"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "frequency": 4,
+    "goal": "gain_muscle",
+    "days": [
+      {
+        "name": "Superior A",
+        "slots": [
+          {
+            "pattern": "horizontal_push",
+            "muscle": "chest"
+          },
+          {
+            "pattern": "vertical_pull",
+            "muscle": "back"
+          },
+          {
+            "pattern": "vertical_push",
+            "muscle": "shoulders"
+          },
+          {
+            "pattern": "horizontal_pull",
+            "muscle": "back"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "biceps"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "triceps"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "shoulders"
+          }
+        ]
+      },
+      {
+        "name": "Inferior A",
+        "slots": [
+          {
+            "pattern": "squat",
+            "muscle": null
+          },
+          {
+            "pattern": "hinge",
+            "muscle": null
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "quadriceps"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "hamstrings"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "calves"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "glutes"
+          },
+          {
+            "pattern": "core",
+            "muscle": "abs"
+          }
+        ]
+      },
+      {
+        "name": "Superior B",
+        "slots": [
+          {
+            "pattern": "vertical_push",
+            "muscle": "shoulders"
+          },
+          {
+            "pattern": "horizontal_pull",
+            "muscle": "back"
+          },
+          {
+            "pattern": "horizontal_push",
+            "muscle": "chest"
+          },
+          {
+            "pattern": "vertical_pull",
+            "muscle": "back"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "chest"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "biceps"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "triceps"
+          }
+        ]
+      },
+      {
+        "name": "Inferior B",
+        "slots": [
+          {
+            "pattern": "hinge",
+            "muscle": null
+          },
+          {
+            "pattern": "squat",
+            "muscle": null
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "glutes"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "hamstrings"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "quadriceps"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "calves"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "adductors"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "frequency": 5,
+    "goal": "lose_fat",
+    "days": [
+      {
+        "name": "Empurrar",
+        "slots": [
+          {
+            "pattern": "horizontal_push",
+            "muscle": "chest"
+          },
+          {
+            "pattern": "vertical_push",
+            "muscle": "shoulders"
+          },
+          {
+            "pattern": "horizontal_push",
+            "muscle": "chest"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "shoulders"
+          },
+          {
+            "pattern": "core",
+            "muscle": "abs"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "triceps"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "chest"
+          }
+        ]
+      },
+      {
+        "name": "Puxar",
+        "slots": [
+          {
+            "pattern": "vertical_pull",
+            "muscle": "back"
+          },
+          {
+            "pattern": "horizontal_pull",
+            "muscle": "back"
+          },
+          {
+            "pattern": "vertical_pull",
+            "muscle": "back"
+          },
+          {
+            "pattern": "core",
+            "muscle": "abs"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "shoulders"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "biceps"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "back"
+          }
+        ]
+      },
+      {
+        "name": "Pernas",
+        "slots": [
+          {
+            "pattern": "squat",
+            "muscle": null
+          },
+          {
+            "pattern": "hinge",
+            "muscle": null
+          },
+          {
+            "pattern": "squat",
+            "muscle": null
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "glutes"
+          },
+          {
+            "pattern": "core",
+            "muscle": "abs"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "hamstrings"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "calves"
+          }
+        ]
+      },
+      {
+        "name": "Superior",
+        "slots": [
+          {
+            "pattern": "horizontal_push",
+            "muscle": "chest"
+          },
+          {
+            "pattern": "horizontal_pull",
+            "muscle": "back"
+          },
+          {
+            "pattern": "vertical_push",
+            "muscle": "shoulders"
+          },
+          {
+            "pattern": "vertical_pull",
+            "muscle": "back"
+          },
+          {
+            "pattern": "core",
+            "muscle": "abs"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "biceps"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "triceps"
+          }
+        ]
+      },
+      {
+        "name": "Inferior",
+        "slots": [
+          {
+            "pattern": "hinge",
+            "muscle": null
+          },
+          {
+            "pattern": "squat",
+            "muscle": null
+          },
+          {
+            "pattern": "hinge",
+            "muscle": null
+          },
+          {
+            "pattern": "core",
+            "muscle": "abs"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "glutes"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "quadriceps"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "calves"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "frequency": 5,
+    "goal": "maintain",
+    "days": [
+      {
+        "name": "Empurrar",
+        "slots": [
+          {
+            "pattern": "horizontal_push",
+            "muscle": "chest"
+          },
+          {
+            "pattern": "vertical_push",
+            "muscle": "shoulders"
+          },
+          {
+            "pattern": "horizontal_push",
+            "muscle": "chest"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "shoulders"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "triceps"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "chest"
+          },
+          {
+            "pattern": "core",
+            "muscle": "abs"
+          }
+        ]
+      },
+      {
+        "name": "Puxar",
+        "slots": [
+          {
+            "pattern": "vertical_pull",
+            "muscle": "back"
+          },
+          {
+            "pattern": "horizontal_pull",
+            "muscle": "back"
+          },
+          {
+            "pattern": "vertical_pull",
+            "muscle": "back"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "shoulders"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "biceps"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "back"
+          },
+          {
+            "pattern": "core",
+            "muscle": "abs"
+          }
+        ]
+      },
+      {
+        "name": "Pernas",
+        "slots": [
+          {
+            "pattern": "squat",
+            "muscle": null
+          },
+          {
+            "pattern": "hinge",
+            "muscle": null
+          },
+          {
+            "pattern": "squat",
+            "muscle": null
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "quadriceps"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "hamstrings"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "calves"
+          },
+          {
+            "pattern": "core",
+            "muscle": "abs"
+          }
+        ]
+      },
+      {
+        "name": "Superior",
+        "slots": [
+          {
+            "pattern": "horizontal_push",
+            "muscle": "chest"
+          },
+          {
+            "pattern": "horizontal_pull",
+            "muscle": "back"
+          },
+          {
+            "pattern": "vertical_push",
+            "muscle": "shoulders"
+          },
+          {
+            "pattern": "vertical_pull",
+            "muscle": "back"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "biceps"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "triceps"
+          },
+          {
+            "pattern": "core",
+            "muscle": "abs"
+          }
+        ]
+      },
+      {
+        "name": "Inferior",
+        "slots": [
+          {
+            "pattern": "hinge",
+            "muscle": null
+          },
+          {
+            "pattern": "squat",
+            "muscle": null
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "glutes"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "hamstrings"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "quadriceps"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "calves"
+          },
+          {
+            "pattern": "core",
+            "muscle": "abs"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "frequency": 5,
+    "goal": "gain_muscle",
+    "days": [
+      {
+        "name": "Empurrar",
+        "slots": [
+          {
+            "pattern": "horizontal_push",
+            "muscle": "chest"
+          },
+          {
+            "pattern": "vertical_push",
+            "muscle": "shoulders"
+          },
+          {
+            "pattern": "horizontal_push",
+            "muscle": "chest"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "shoulders"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "triceps"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "chest"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "triceps"
+          }
+        ]
+      },
+      {
+        "name": "Puxar",
+        "slots": [
+          {
+            "pattern": "vertical_pull",
+            "muscle": "back"
+          },
+          {
+            "pattern": "horizontal_pull",
+            "muscle": "back"
+          },
+          {
+            "pattern": "vertical_pull",
+            "muscle": "back"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "shoulders"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "biceps"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "back"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "biceps"
+          }
+        ]
+      },
+      {
+        "name": "Pernas",
+        "slots": [
+          {
+            "pattern": "squat",
+            "muscle": null
+          },
+          {
+            "pattern": "hinge",
+            "muscle": null
+          },
+          {
+            "pattern": "squat",
+            "muscle": null
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "quadriceps"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "hamstrings"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "calves"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "adductors"
+          }
+        ]
+      },
+      {
+        "name": "Superior",
+        "slots": [
+          {
+            "pattern": "horizontal_push",
+            "muscle": "chest"
+          },
+          {
+            "pattern": "horizontal_pull",
+            "muscle": "back"
+          },
+          {
+            "pattern": "vertical_push",
+            "muscle": "shoulders"
+          },
+          {
+            "pattern": "vertical_pull",
+            "muscle": "back"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "biceps"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "triceps"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "shoulders"
+          }
+        ]
+      },
+      {
+        "name": "Inferior",
+        "slots": [
+          {
+            "pattern": "hinge",
+            "muscle": null
+          },
+          {
+            "pattern": "squat",
+            "muscle": null
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "glutes"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "hamstrings"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "quadriceps"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "calves"
+          },
+          {
+            "pattern": "core",
+            "muscle": "abs"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "frequency": 6,
+    "goal": "lose_fat",
+    "days": [
+      {
+        "name": "Empurrar A",
+        "slots": [
+          {
+            "pattern": "horizontal_push",
+            "muscle": "chest"
+          },
+          {
+            "pattern": "vertical_push",
+            "muscle": "shoulders"
+          },
+          {
+            "pattern": "horizontal_push",
+            "muscle": "chest"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "shoulders"
+          },
+          {
+            "pattern": "core",
+            "muscle": "abs"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "triceps"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "chest"
+          }
+        ]
+      },
+      {
+        "name": "Puxar A",
+        "slots": [
+          {
+            "pattern": "vertical_pull",
+            "muscle": "back"
+          },
+          {
+            "pattern": "horizontal_pull",
+            "muscle": "back"
+          },
+          {
+            "pattern": "vertical_pull",
+            "muscle": "back"
+          },
+          {
+            "pattern": "core",
+            "muscle": "abs"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "shoulders"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "biceps"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "back"
+          }
+        ]
+      },
+      {
+        "name": "Pernas A",
+        "slots": [
+          {
+            "pattern": "squat",
+            "muscle": null
+          },
+          {
+            "pattern": "hinge",
+            "muscle": null
+          },
+          {
+            "pattern": "squat",
+            "muscle": null
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "glutes"
+          },
+          {
+            "pattern": "core",
+            "muscle": "abs"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "hamstrings"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "calves"
+          }
+        ]
+      },
+      {
+        "name": "Empurrar B",
+        "slots": [
+          {
+            "pattern": "vertical_push",
+            "muscle": "shoulders"
+          },
+          {
+            "pattern": "horizontal_push",
+            "muscle": "chest"
+          },
+          {
+            "pattern": "horizontal_push",
+            "muscle": "chest"
+          },
+          {
+            "pattern": "core",
+            "muscle": "abs"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "chest"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "shoulders"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "triceps"
+          }
+        ]
+      },
+      {
+        "name": "Puxar B",
+        "slots": [
+          {
+            "pattern": "horizontal_pull",
+            "muscle": "back"
+          },
+          {
+            "pattern": "vertical_pull",
+            "muscle": "back"
+          },
+          {
+            "pattern": "horizontal_pull",
+            "muscle": "back"
+          },
+          {
+            "pattern": "core",
+            "muscle": "abs"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "back"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "shoulders"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "biceps"
+          }
+        ]
+      },
+      {
+        "name": "Pernas B",
+        "slots": [
+          {
+            "pattern": "hinge",
+            "muscle": null
+          },
+          {
+            "pattern": "squat",
+            "muscle": null
+          },
+          {
+            "pattern": "hinge",
+            "muscle": null
+          },
+          {
+            "pattern": "core",
+            "muscle": "abs"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "quadriceps"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "glutes"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "calves"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "frequency": 6,
+    "goal": "maintain",
+    "days": [
+      {
+        "name": "Empurrar A",
+        "slots": [
+          {
+            "pattern": "horizontal_push",
+            "muscle": "chest"
+          },
+          {
+            "pattern": "vertical_push",
+            "muscle": "shoulders"
+          },
+          {
+            "pattern": "horizontal_push",
+            "muscle": "chest"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "shoulders"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "triceps"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "chest"
+          },
+          {
+            "pattern": "core",
+            "muscle": "abs"
+          }
+        ]
+      },
+      {
+        "name": "Puxar A",
+        "slots": [
+          {
+            "pattern": "vertical_pull",
+            "muscle": "back"
+          },
+          {
+            "pattern": "horizontal_pull",
+            "muscle": "back"
+          },
+          {
+            "pattern": "vertical_pull",
+            "muscle": "back"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "shoulders"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "biceps"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "back"
+          },
+          {
+            "pattern": "core",
+            "muscle": "abs"
+          }
+        ]
+      },
+      {
+        "name": "Pernas A",
+        "slots": [
+          {
+            "pattern": "squat",
+            "muscle": null
+          },
+          {
+            "pattern": "hinge",
+            "muscle": null
+          },
+          {
+            "pattern": "squat",
+            "muscle": null
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "quadriceps"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "hamstrings"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "calves"
+          },
+          {
+            "pattern": "core",
+            "muscle": "abs"
+          }
+        ]
+      },
+      {
+        "name": "Empurrar B",
+        "slots": [
+          {
+            "pattern": "vertical_push",
+            "muscle": "shoulders"
+          },
+          {
+            "pattern": "horizontal_push",
+            "muscle": "chest"
+          },
+          {
+            "pattern": "horizontal_push",
+            "muscle": "chest"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "chest"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "shoulders"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "triceps"
+          },
+          {
+            "pattern": "core",
+            "muscle": "abs"
+          }
+        ]
+      },
+      {
+        "name": "Puxar B",
+        "slots": [
+          {
+            "pattern": "horizontal_pull",
+            "muscle": "back"
+          },
+          {
+            "pattern": "vertical_pull",
+            "muscle": "back"
+          },
+          {
+            "pattern": "horizontal_pull",
+            "muscle": "back"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "back"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "shoulders"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "biceps"
+          },
+          {
+            "pattern": "core",
+            "muscle": "abs"
+          }
+        ]
+      },
+      {
+        "name": "Pernas B",
+        "slots": [
+          {
+            "pattern": "hinge",
+            "muscle": null
+          },
+          {
+            "pattern": "squat",
+            "muscle": null
+          },
+          {
+            "pattern": "hinge",
+            "muscle": null
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "hamstrings"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "glutes"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "calves"
+          },
+          {
+            "pattern": "core",
+            "muscle": "abs"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "frequency": 6,
+    "goal": "gain_muscle",
+    "days": [
+      {
+        "name": "Empurrar A",
+        "slots": [
+          {
+            "pattern": "horizontal_push",
+            "muscle": "chest"
+          },
+          {
+            "pattern": "vertical_push",
+            "muscle": "shoulders"
+          },
+          {
+            "pattern": "horizontal_push",
+            "muscle": "chest"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "shoulders"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "triceps"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "chest"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "triceps"
+          }
+        ]
+      },
+      {
+        "name": "Puxar A",
+        "slots": [
+          {
+            "pattern": "vertical_pull",
+            "muscle": "back"
+          },
+          {
+            "pattern": "horizontal_pull",
+            "muscle": "back"
+          },
+          {
+            "pattern": "vertical_pull",
+            "muscle": "back"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "shoulders"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "biceps"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "back"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "biceps"
+          }
+        ]
+      },
+      {
+        "name": "Pernas A",
+        "slots": [
+          {
+            "pattern": "squat",
+            "muscle": null
+          },
+          {
+            "pattern": "hinge",
+            "muscle": null
+          },
+          {
+            "pattern": "squat",
+            "muscle": null
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "quadriceps"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "hamstrings"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "calves"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "adductors"
+          }
+        ]
+      },
+      {
+        "name": "Empurrar B",
+        "slots": [
+          {
+            "pattern": "vertical_push",
+            "muscle": "shoulders"
+          },
+          {
+            "pattern": "horizontal_push",
+            "muscle": "chest"
+          },
+          {
+            "pattern": "horizontal_push",
+            "muscle": "chest"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "chest"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "shoulders"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "triceps"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "shoulders"
+          }
+        ]
+      },
+      {
+        "name": "Puxar B",
+        "slots": [
+          {
+            "pattern": "horizontal_pull",
+            "muscle": "back"
+          },
+          {
+            "pattern": "vertical_pull",
+            "muscle": "back"
+          },
+          {
+            "pattern": "horizontal_pull",
+            "muscle": "back"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "back"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "shoulders"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "biceps"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "forearms"
+          }
+        ]
+      },
+      {
+        "name": "Pernas B",
+        "slots": [
+          {
+            "pattern": "hinge",
+            "muscle": null
+          },
+          {
+            "pattern": "squat",
+            "muscle": null
+          },
+          {
+            "pattern": "hinge",
+            "muscle": null
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "hamstrings"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "glutes"
+          },
+          {
+            "pattern": "isolation",
+            "muscle": "calves"
+          },
+          {
+            "pattern": "core",
+            "muscle": "abs"
+          }
+        ]
+      }
+    ]
+  }
+]

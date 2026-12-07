@@ -1,4 +1,5 @@
 import { api } from '../../lib/api'
+import type { Muscle, Pattern } from '../workout/exerciseOptions'
 import type { Exercise, ExerciseInput } from '../workout/exercisesApi'
 
 export type Metrics = {
@@ -58,7 +59,23 @@ export type Setting = {
   min: number
   max: number
   step: number
-  unit: '%' | 'kcal' | 'g/kg' | 'bmi' | null
+  unit: '%' | 'kcal' | 'g/kg' | 'bmi' | 'sets' | 'reps' | 's' | null
+}
+
+export type TemplateGoal = 'lose_fat' | 'maintain' | 'gain_muscle'
+
+export type TemplateSlot = { pattern: Pattern; muscle: Muscle | null }
+
+export type TemplateDay = { name: string; slots: TemplateSlot[] }
+
+/** One version of a workout template (SPEC 5.5 item 3). */
+export type WorkoutTemplate = {
+  frequency: number
+  goal: TemplateGoal
+  version: number
+  days: TemplateDay[]
+  author: string | null
+  created_at: string | null
 }
 
 export const adminApi = {
@@ -98,6 +115,18 @@ export const adminApi = {
 
   removeExerciseImage: (id: number) =>
     api.delete<{ data: Exercise; message: string }>(`/api/admin/exercises/${id}/image`),
+
+  workoutTemplates: async () =>
+    (await api.get<{ data: WorkoutTemplate[] }>('/api/admin/workout-templates')).data,
+
+  templateVersions: async (frequency: number, goal: TemplateGoal) =>
+    (await api.get<{ data: WorkoutTemplate[] }>(`/api/admin/workout-templates/${frequency}/${goal}/versions`))
+      .data,
+
+  saveTemplate: (frequency: number, goal: TemplateGoal, days: TemplateDay[]) =>
+    api.put<{ data: WorkoutTemplate; message: string }>(`/api/admin/workout-templates/${frequency}/${goal}`, {
+      days,
+    }),
 }
 
 /**
