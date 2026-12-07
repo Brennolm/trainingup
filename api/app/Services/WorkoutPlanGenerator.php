@@ -121,7 +121,7 @@ class WorkoutPlanGenerator
     }
 
     /** @return Collection<int, Exercise> */
-    private function availableExercises(Questionnaire $q): Collection
+    public function availableExercises(Questionnaire $q): Collection
     {
         $equipment = [...ExerciseOptions::LOCATION_EQUIPMENT[$q->training_location]['always'], ...($q->equipment ?? [])];
         $maxLevel = array_search($q->experience, ExerciseOptions::LEVELS, true);

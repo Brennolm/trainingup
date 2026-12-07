@@ -16,6 +16,7 @@ use App\Http\Controllers\Auth\TwoFactorChallengeController;
 use App\Http\Controllers\ConsentController;
 use App\Http\Controllers\ExerciseController;
 use App\Http\Controllers\ExerciseMediaController;
+use App\Http\Controllers\ExerciseProgressController;
 use App\Http\Controllers\ImpersonationController;
 use App\Http\Controllers\MeController;
 use App\Http\Controllers\PasswordController;
@@ -23,6 +24,7 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\QuestionnaireController;
 use App\Http\Controllers\TwoFactorController;
 use App\Http\Controllers\WorkoutPlanController;
+use App\Http\Controllers\WorkoutSessionController;
 use App\Support\QuestionnaireOptions;
 use Illuminate\Support\Facades\Route;
 
@@ -107,7 +109,21 @@ Route::middleware(['auth:sanctum', 'verified.email'])->group(function () {
 
     // Training (SPEC 5.5, 6.4).
     Route::get('/exercises', [ExerciseController::class, 'index']);
+    Route::get('/workout-plans', [WorkoutPlanController::class, 'index']);
+    Route::get('/workout-plans/current', [WorkoutPlanController::class, 'current']);
     Route::post('/workout-plans/generate', [WorkoutPlanController::class, 'generate']);
+    Route::put('/workout-plans/manual', [WorkoutPlanController::class, 'saveManual']);
+    Route::post('/workout-plans/{plan}/activate', [WorkoutPlanController::class, 'activate']);
+    Route::get('/workout-plan-exercises/{item}/alternatives', [WorkoutPlanController::class, 'alternatives']);
+    Route::patch('/workout-plan-exercises/{item}', [WorkoutPlanController::class, 'swap']);
+
+    // Workout log (SPEC 5.7) and history (8.7). Ids are UUIDs made by the app (offline sync).
+    Route::get('/workout-sessions', [WorkoutSessionController::class, 'index']);
+    Route::get('/workout-sessions/{id}', [WorkoutSessionController::class, 'show'])->whereUuid('id');
+    Route::put('/workout-sessions/{id}', [WorkoutSessionController::class, 'store'])->whereUuid('id');
+    Route::put('/cardio-logs/{id}', [WorkoutSessionController::class, 'storeCardio'])->whereUuid('id');
+    Route::get('/exercise-progress', [ExerciseProgressController::class, 'index']);
+    Route::get('/exercise-progress/{exercise}', [ExerciseProgressController::class, 'show']);
 
     Route::middleware('throttle:two-factor')->group(function () {
         Route::post('/profile/two-factor', [TwoFactorController::class, 'store']);
