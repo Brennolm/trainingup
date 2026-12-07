@@ -11,7 +11,7 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 /** SPEC 6.3: the user's answers. One row per version; the latest one is the current. */
 #[Fillable([
     'version', 'sex', 'height_cm', 'weight_kg', 'work_activity', 'goal', 'goal_pace',
-    'experience', 'training_days', 'session_minutes', 'training_location', 'wants_cardio', 'cardio_preference',
+    'experience', 'training_days', 'session_minutes', 'training_location', 'equipment', 'injuries', 'wants_cardio', 'cardio_preference',
     'diet_restrictions', 'meals_per_day', 'diet_split', 'disclaimer_accepted_at', 'completed_at',
 ])]
 class Questionnaire extends Model
@@ -19,7 +19,7 @@ class Questionnaire extends Model
     /** Answer columns copied into a new version on reassessment. */
     public const ANSWER_FIELDS = [
         'sex', 'height_cm', 'weight_kg', 'work_activity', 'goal', 'goal_pace',
-        'experience', 'training_days', 'session_minutes', 'training_location', 'wants_cardio', 'cardio_preference',
+        'experience', 'training_days', 'session_minutes', 'training_location', 'equipment', 'injuries', 'wants_cardio', 'cardio_preference',
         'diet_restrictions', 'meals_per_day', 'diet_split',
     ];
 
@@ -30,6 +30,8 @@ class Questionnaire extends Model
             'height_cm' => 'float',
             'weight_kg' => 'float',
             'training_days' => 'array',
+            'equipment' => 'array',
+            'injuries' => 'array',
             'session_minutes' => 'integer',
             'wants_cardio' => 'boolean',
             'diet_restrictions' => 'array',
@@ -68,6 +70,7 @@ class Questionnaire extends Model
             'goal' => $this->goal !== null && ($this->goal === 'maintain' || $this->goal_pace !== null),
             'training' => $this->experience !== null && $this->training_days !== null
                 && $this->session_minutes !== null && $this->training_location !== null
+                && $this->equipment !== null && $this->injuries !== null
                 && $this->wants_cardio !== null && (! $this->wants_cardio || $this->cardio_preference !== null),
             'diet' => $this->diet_restrictions !== null && $this->meals_per_day !== null && $this->diet_split !== null,
         ];

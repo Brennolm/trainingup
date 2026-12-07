@@ -22,6 +22,7 @@ use App\Http\Controllers\PasswordController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\QuestionnaireController;
 use App\Http\Controllers\TwoFactorController;
+use App\Http\Controllers\WorkoutPlanController;
 use App\Support\QuestionnaireOptions;
 use Illuminate\Support\Facades\Route;
 
@@ -106,6 +107,7 @@ Route::middleware(['auth:sanctum', 'verified.email'])->group(function () {
 
     // Training (SPEC 5.5, 6.4).
     Route::get('/exercises', [ExerciseController::class, 'index']);
+    Route::post('/workout-plans/generate', [WorkoutPlanController::class, 'generate']);
 
     Route::middleware('throttle:two-factor')->group(function () {
         Route::post('/profile/two-factor', [TwoFactorController::class, 'store']);

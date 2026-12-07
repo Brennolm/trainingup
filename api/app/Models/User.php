@@ -91,6 +91,12 @@ class User extends Authenticatable
         return $this->questionnaires()->with('healthScreening')->orderByDesc('version')->first();
     }
 
+    /** @return HasMany<WorkoutPlan, $this> */
+    public function workoutPlans(): HasMany
+    {
+        return $this->hasMany(WorkoutPlan::class);
+    }
+
     /** @return HasOne<EmailVerificationCode, $this> */
     public function emailVerificationCode(): HasOne
     {

@@ -83,6 +83,15 @@ class Settings
         'exercises.45' => [5, 1, 7, 1, null],
         'exercises.60' => [6, 1, 7, 1, null],
         'exercises.75' => [7, 1, 7, 1, null],
+
+        // Cardio suggested by goal (SPEC 5.5 item 8; approved by Brenno). Intensity is fixed by goal
+        // (WorkoutPlanGenerator::CARDIO_INTENSITY): moderate, except light when gaining muscle.
+        'cardio.lose_fat.sessions' => [3, 1, 7, 1, 'per_week'],
+        'cardio.lose_fat.minutes' => [30, 10, 120, 5, 'min'],
+        'cardio.maintain.sessions' => [2, 1, 7, 1, 'per_week'],
+        'cardio.maintain.minutes' => [30, 10, 120, 5, 'min'],
+        'cardio.gain_muscle.sessions' => [2, 1, 7, 1, 'per_week'],
+        'cardio.gain_muscle.minutes' => [20, 10, 120, 5, 'min'],
     ];
 
     /** @return array<string, float> every parameter with its current value */
