@@ -18,7 +18,7 @@ class ExerciseImporter
 {
     public const COLUMNS = [
         'slug', 'name', 'primary_muscle', 'secondary_muscles', 'movement_pattern', 'equipment', 'level',
-        'contraindications',
+        'contraindications', 'caution',
     ];
 
     /** @return array{created: int, skipped: int} */
@@ -80,6 +80,7 @@ class ExerciseImporter
                 'equipment' => $this->list($raw['equipment']),
                 'level' => $raw['level'],
                 'contraindications' => $this->list($raw['contraindications']),
+                'caution' => $raw['caution'] !== '' ? $raw['caution'] : null,
             ];
 
             $validator = Validator::make($row, ExerciseRules::rules(uniqueName: false) + [

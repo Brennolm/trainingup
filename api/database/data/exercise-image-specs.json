@@ -1465,5 +1465,32 @@
     "end": "walks forward with short steps, torso upright and level, not leaning toward the dumbbell",
     "rule": "The torso stays upright and does not lean toward the weight.",
     "checks": "Tronco reto sem inclinar para o lado do peso, ombros nivelados, passos curtos"
+  },
+  "remada-invertida-mesa": {
+    "name": "inverted row under a sturdy table",
+    "scene": "a heavy sturdy wooden table in the gym area",
+    "view": "side",
+    "start": "lying on the back on the floor under the table, hands gripping the edge of the tabletop shoulder-width apart, arms straight, knees bent with feet flat on the floor, hips lifted so the body is straight from knees to shoulders",
+    "end": "pulls the chest up toward the edge of the table by bending the elbows, elbows close to the body, body still straight from knees to shoulders",
+    "rule": "The table does not move; the hips never sag.",
+    "checks": "Mesa firme, corpo alinhado, cotovelos junto ao corpo"
+  },
+  "remada-toalha-porta": {
+    "name": "towel row on a closed door",
+    "scene": "a closed interior door with a towel looped around both door handles",
+    "view": "side",
+    "start": "standing facing the closed door, holding both ends of the towel looped around the handles, feet close to the door, leaning back with arms straight and body straight from heels to head",
+    "end": "pulls the chest toward the door by bending the elbows and squeezing the shoulder blades, body still straight",
+    "rule": "The door stays closed; the body moves as one straight line.",
+    "checks": "Porta fechada, corpo reto, escápulas aproximadas"
+  },
+  "elevacao-y-deitado": {
+    "name": "prone Y raise",
+    "scene": null,
+    "view": "three-quarter",
+    "start": "lying face down flat on the floor, legs straight and together with the tops of the feet resting on the floor, both arms stretched overhead past the head at about 45 degrees apart so the arms and body form the letter Y, arms, hands and forehead resting on the floor, thumbs pointing up",
+    "end": "the same Y position with legs still flat on the floor, but both straight arms lifted a hand-width off the floor, shoulder blades squeezed together, forehead still close to the floor",
+    "rule": "The arms point overhead in a Y (never out to the sides in a T); the legs stay straight and on the floor; only the arms lift.",
+    "checks": "Braços em Y acima da cabeça, pernas no chão, lombar neutra"
   }
 }

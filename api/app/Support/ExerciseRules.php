@@ -26,6 +26,8 @@ class ExerciseRules
             'level' => ['required', Rule::in(ExerciseOptions::LEVELS)],
             'contraindications' => ['present', 'array'],
             'contraindications.*' => ['distinct', Rule::in(ExerciseOptions::INJURIES)],
+            // Safety note shown with the exercise (e.g. "use a firm table").
+            'caution' => ['nullable', 'string', 'max:200'],
             'is_active' => ['sometimes', 'boolean'],
         ];
     }
