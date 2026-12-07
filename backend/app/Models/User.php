@@ -97,6 +97,24 @@ class User extends Authenticatable
         return $this->hasMany(WorkoutPlan::class);
     }
 
+    /** @return HasMany<WorkoutSession, $this> */
+    public function workoutSessions(): HasMany
+    {
+        return $this->hasMany(WorkoutSession::class);
+    }
+
+    /** @return HasMany<CardioLog, $this> */
+    public function cardioLogs(): HasMany
+    {
+        return $this->hasMany(CardioLog::class);
+    }
+
+    /** The plan in use (generated or manual), if any. */
+    public function activeWorkoutPlan(): ?WorkoutPlan
+    {
+        return $this->workoutPlans()->where('is_active', true)->latest('id')->first();
+    }
+
     /** @return HasOne<EmailVerificationCode, $this> */
     public function emailVerificationCode(): HasOne
     {

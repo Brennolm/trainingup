@@ -8,6 +8,7 @@ use App\Models\HealthScreening;
 use App\Models\Questionnaire;
 use App\Models\User;
 use App\Models\WorkoutPlan;
+use App\Models\WorkoutSession;
 use Illuminate\Http\JsonResponse;
 
 /** SPEC 6.5: sign-ups, weekly active users, plans and sessions (null until those phases exist). */
@@ -30,7 +31,7 @@ class MetricsController extends Controller
                 ->count(),
             // Workout plans so far; diet plans join in phase 10.
             'plans_generated' => WorkoutPlan::where('source', WorkoutPlan::GENERATED)->count(),
-            'sessions_logged' => null, // phase 8.5
+            'sessions_logged' => WorkoutSession::count(),
             'open_alerts' => AdminAlert::whereNull('resolved_at')->count(),
         ]]);
     }

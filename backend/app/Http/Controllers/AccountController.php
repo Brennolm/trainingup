@@ -3,12 +3,15 @@
 namespace App\Http\Controllers;
 
 use App\Models\AdminImpersonationLog;
+use App\Models\CardioLog;
 use App\Models\Consent;
 use App\Models\HealthScreeningRectification;
 use App\Models\Questionnaire;
+use App\Models\SessionSet;
 use App\Models\WorkoutPlan;
 use App\Models\WorkoutPlanDay;
 use App\Models\WorkoutPlanExercise;
+use App\Models\WorkoutSession;
 use App\Services\TwoFactorService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -102,6 +105,25 @@ class AccountController extends Controller
                         ]),
                     ]),
                     'created_at' => $p->created_at?->toIso8601String(),
+                ]),
+            // Logged workouts with every set, and cardio (inside a session or on its own).
+            'workout_sessions' => $user->workoutSessions()->with('sets.exercise')->orderBy('started_at')->get()
+                ->map(fn (WorkoutSession $s) => [
+                    'id' => $s->id,
+                    'name' => $s->name,
+                    'source' => $s->source,
+                    'started_at' => $s->started_at->toIso8601String(),
+                    'finished_at' => $s->finished_at->toIso8601String(),
+                    'notes' => $s->notes,
+                    'sets' => $s->sets->map(fn (SessionSet $set) => [
+                        'exercise' => $set->exercise->name,
+                        ...$set->only(['set_number', 'load_kg', 'reps', 'completed']),
+                    ]),
+                ]),
+            'cardio_logs' => $user->cardioLogs()->orderBy('performed_on')->get()
+                ->map(fn (CardioLog $c) => [
+                    ...WorkoutSessionController::cardio($c),
+                    'workout_session_id' => $c->workout_session_id,
                 ]),
         ];
 

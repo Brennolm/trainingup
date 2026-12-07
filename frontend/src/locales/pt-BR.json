@@ -373,7 +373,8 @@
       "resumeTitle": "Continue de onde parou",
       "resumeText": "Você já respondeu {{filled}} de {{total}} partes do questionário.",
       "plansSoonTitle": "Respostas salvas",
-      "plansSoonText": "Seus planos de treino e dieta estão chegando. Assim que estiverem prontos, eles aparecem aqui no Hoje."
+      "plansSoonText": "Seu plano de treino está na aba Treino: veja os treinos da semana, comece o de hoje ou marque como feito. O plano alimentar chega em breve.",
+      "openWorkout": "Ir para o Treino"
     },
     "soon": {
       "title": "Em breve",
@@ -621,7 +622,9 @@
         },
         {
           "title": "9. Seus direitos",
-          "body": ["Pela LGPD (art. 18), você pode, a qualquer momento:"],
+          "body": [
+            "Pela LGPD (art. 18), você pode, a qualquer momento:"
+          ],
           "items": [
             "Confirmar que tratamos seus dados e acessá-los: Perfil → Privacidade → Exportar meus dados.",
             "Corrigir dados: pelo Perfil.",
@@ -638,7 +641,9 @@
         },
         {
           "title": "11. Cookies",
-          "body": ["Usamos apenas cookies essenciais. Os detalhes estão na Política de Cookies."]
+          "body": [
+            "Usamos apenas cookies essenciais. Os detalhes estão na Política de Cookies."
+          ]
         },
         {
           "title": "12. Mudanças nesta Política",
@@ -1374,7 +1379,6 @@
       "history": "Histórico",
       "library": "Exercícios"
     },
-    "soon": "Seu plano de treino e o histórico das sessões chegam nas próximas etapas. Enquanto isso, conheça os exercícios.",
     "library": {
       "search": "Buscar exercício",
       "muscle": "Grupo muscular",
@@ -1387,6 +1391,199 @@
       "empty": "Nenhum exercício encontrado com esses filtros.",
       "caution": "Evite ou fale com um profissional se tiver dor ou lesão em: {{list}}.",
       "imageAlt": "Imagem de exemplo: {{name}}"
+    },
+    "plan": {
+      "emptyTitle": "Seu plano de treino",
+      "emptyGenerate": "Seu questionário está concluído. Gere seu plano de treino com base nas suas respostas.",
+      "emptyQuestionnaire": "Responda o questionário para receber um plano de treino montado para você, ou monte sua própria ficha.",
+      "generate": "Gerar meu plano",
+      "answerTraining": "Responder equipamentos e lesões",
+      "answerQuestionnaire": "Responder o questionário",
+      "buildManual": "Montar ficha manual",
+      "offline": "Sem conexão: mostrando a última cópia salva no aparelho. Você pode treinar normalmente; o registro é enviado quando a internet voltar.",
+      "days": "Treinos da semana",
+      "source": {
+        "generated": "Plano gerado",
+        "manual": "Ficha manual"
+      },
+      "use": {
+        "generated": "Usar o plano gerado",
+        "manual": "Usar a ficha manual"
+      },
+      "switched": "Plano trocado.",
+      "editManual": "Editar ficha",
+      "copyToManual": "Criar ficha manual a partir deste plano",
+      "perWeek_one": "{{count}} treino por semana",
+      "perWeek_other": "{{count}} treinos por semana",
+      "today": "Hoje",
+      "prescription": "{{sets}} × {{reps}} · descanso {{rest}} s",
+      "targetLoad": "Carga-alvo: {{load}}",
+      "swap": "Trocar",
+      "swapExercise": "Trocar {{name}}",
+      "swapTitle": "Trocar exercício",
+      "swapText": "Opções no lugar de {{name}}: mesmo movimento e grupo muscular, com o seu equipamento e respeitando suas lesões. Séries, repetições e descanso continuam iguais.",
+      "swapNone": "Não há outro exercício que sirva para você nesta vaga.",
+      "swapped": "Exercício trocado.",
+      "start": "Iniciar treino",
+      "quickCheck": "Treino feito",
+      "quickChecked": "{{name}} marcado como feito."
+    },
+    "cardio": {
+      "title": "Cardio",
+      "summary_one": "{{type}} · {{count}} vez por semana · {{minutes}} min · intensidade {{intensity}}",
+      "summary_other": "{{type}} · {{count}} vezes por semana · {{minutes}} min · intensidade {{intensity}}",
+      "days": "Sugestão de dias: {{days}}.",
+      "intensity": {
+        "light": "leve",
+        "moderate": "moderada"
+      },
+      "types": {
+        "walking": "Caminhada",
+        "running": "Corrida",
+        "cycling": "Bicicleta",
+        "elliptical": "Elíptico"
+      },
+      "log": "Registrar cardio",
+      "logTitle": "Registrar cardio de hoje",
+      "type": "Tipo",
+      "minutes": "Duração",
+      "minutesError": "Informe de 1 a 600 minutos.",
+      "logged": "Cardio registrado."
+    },
+    "manual": {
+      "title": "Ficha manual",
+      "intro": "Monte seus treinos com exercícios da nossa base. Salvar deixa esta ficha como o seu plano em uso.",
+      "dayName": "Treino {{letter}}",
+      "untitled": "Treino sem nome",
+      "name": "Nome do treino",
+      "nameRequired": "Dê um nome ao treino.",
+      "weekday": "Dia da semana",
+      "anyDay": "Qualquer dia",
+      "removeDay": "Remover o treino {{name}}",
+      "noExercises": "Adicione pelo menos um exercício.",
+      "addExercise": "Adicionar exercício",
+      "addDay": "Adicionar treino",
+      "moveUp": "Subir {{name}}",
+      "moveDown": "Descer {{name}}",
+      "removeExercise": "Remover {{name}}",
+      "sets": "Séries",
+      "repsMin": "Reps mín.",
+      "repsMax": "Reps máx.",
+      "rest": "Descanso",
+      "load": "Carga-alvo",
+      "optional": "Opcional",
+      "range": "Entre {{min}} e {{max}}.",
+      "repsOrder": "Maior ou igual ao mínimo, até 50.",
+      "loadError": "Informe um número.",
+      "fixErrors": "Corrija os campos destacados.",
+      "save": "Salvar ficha",
+      "saved": "Ficha salva e em uso.",
+      "pickTitle": "Escolher exercício"
+    },
+    "session": {
+      "title": "Treino em andamento",
+      "leave": "Sair do treino",
+      "leaveTitle": "Sair do treino?",
+      "leaveText": "O que você marcou fica salvo no aparelho e você pode continuar depois.",
+      "later": "Continuar depois",
+      "discard": "Descartar treino",
+      "elapsed": "Tempo de treino",
+      "finish": "Finalizar",
+      "exercises": "Exercícios do treino",
+      "goTo": "Exercício {{index}}: {{name}}",
+      "position": "Exercício {{index}} de {{total}}",
+      "lastTime": "Última vez",
+      "firstTime": "Primeira vez com este exercício.",
+      "addLoad": "Você chegou ao topo das repetições em todas as séries: tente subir a carga hoje.",
+      "sets": "Séries",
+      "set": "Série",
+      "setN": "Série {{n}}",
+      "load": "Carga ({{unit}})",
+      "reps": "Reps",
+      "bodyweightShort": "Corpo",
+      "check": "Marcar a série {{n}} como feita",
+      "uncheck": "Desmarcar a série {{n}}",
+      "record": "Recorde!",
+      "addSet": "Adicionar série",
+      "previous": "Anterior",
+      "next": "Próximo",
+      "notes": "Observação",
+      "addCardio": "Adicionar cardio",
+      "removeCardio": "Remover",
+      "rest": "Descanso",
+      "plus15": "+15 s",
+      "skipRest": "Pular",
+      "setValue": "{{load}} × {{reps}}",
+      "repsOnly": "{{reps}} reps",
+      "emptyTitle": "Nenhuma série marcada",
+      "emptyText": "Você não marcou nenhuma série. Quer finalizar mesmo assim?",
+      "keepGoing": "Voltar ao treino",
+      "finishAnyway": "Finalizar",
+      "conflictTitle": "Treino em andamento",
+      "conflictText": "Você tem o treino {{name}} em andamento.",
+      "resume": "Continuar {{name}}",
+      "discardAndStart": "Descartar e começar {{name}}",
+      "filledTitle": "Contar como feitas?",
+      "filledText_one": "{{count}} série tem carga e repetições preenchidas, mas não foi marcada com ✓. Só as séries feitas entram na \"última vez\", no volume e nos recordes.",
+      "filledText_other": "{{count}} séries têm carga e repetições preenchidas, mas não foram marcadas com ✓. Só as séries feitas entram na \"última vez\", no volume e nos recordes.",
+      "filledMark": "Contar como feitas",
+      "filledKeep": "Não, finalizar assim"
+    },
+    "summary": {
+      "title": "Treino concluído!",
+      "duration": "Duração",
+      "volume": "Volume",
+      "sets": "Séries",
+      "records_one": "{{count}} recorde pessoal",
+      "records_other": "{{count}} recordes pessoais",
+      "queued": "Sem conexão: o treino ficou salvo no aparelho e será enviado quando a internet voltar.",
+      "back": "Voltar ao Treino"
+    },
+    "duration": {
+      "minutes": "{{minutes}} min",
+      "hours": "{{hours}} h {{minutes}} min"
+    },
+    "sync": {
+      "pending_one": "{{count}} registro de treino aguardando internet para ser enviado.",
+      "pending_other": "{{count}} registros de treino aguardando internet para serem enviados."
+    },
+    "history": {
+      "view": "Mostrar",
+      "sessions": "Sessões",
+      "loads": "Cargas",
+      "calendar": "Dias treinados no mês",
+      "previousMonth": "Mês anterior",
+      "nextMonth": "Próximo mês",
+      "weekdayShort": {
+        "mon": "S",
+        "tue": "T",
+        "wed": "Q",
+        "thu": "Q",
+        "fri": "S",
+        "sat": "S",
+        "sun": "D"
+      },
+      "trained": "treinou",
+      "empty": "Nenhum treino registrado neste mês.",
+      "untitled": "Treino",
+      "sessionLine": "{{date}} · {{duration}} · {{volume}}",
+      "quickLine": "{{date}} · check rápido",
+      "cardioLine": "{{type}} · {{minutes}} min",
+      "detailLine": "{{duration}} · volume {{volume}} · {{sets}} séries feitas",
+      "setLine": "Série {{n}}: {{value}}",
+      "exercise": "Exercício",
+      "loadsEmpty": "Registre um treino completo para acompanhar a evolução das cargas.",
+      "noLoads": "Sem cargas registradas para este exercício (só peso do corpo).",
+      "maxLoad": "Maior carga",
+      "bestSet": "Melhor série",
+      "chartTitle": "{{name}}: maior carga por treino ({{unit}})",
+      "chartLabel_one": "Gráfico da maior carga em {{count}} treino",
+      "chartLabel_other": "Gráfico da maior carga em {{count}} treinos",
+      "date": "Data",
+      "tipMax": "Maior carga: {{value}}",
+      "tipBest": "Melhor série: {{value}}",
+      "showTable": "Ver em tabela",
+      "showChart": "Ver gráfico"
     }
   },
   "pagination": {

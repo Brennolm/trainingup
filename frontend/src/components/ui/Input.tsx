@@ -32,13 +32,15 @@ export function Input({
   const isPassword = type === 'password'
 
   return (
-    <div className={cn('grid gap-1.5', className)}>
+    // min-w-0: inside a grid or flex row the field shrinks to its column instead of keeping the
+    // input's natural width (~20 characters) and spilling into the next one.
+    <div className={cn('grid min-w-0 gap-1.5', className)}>
       <label htmlFor={inputId} className="text-text text-sm font-medium">
         {label}
       </label>
       <div
         className={cn(
-          'bg-surface-2 ring-border focus-within:ring-primary flex h-12 items-center rounded-xl ring-1 transition-shadow ring-inset focus-within:ring-2',
+          'bg-surface-2 ring-border focus-within:ring-primary flex h-12 min-w-0 items-center rounded-xl ring-1 transition-shadow ring-inset focus-within:ring-2',
           error && 'ring-danger focus-within:ring-danger',
         )}
       >
@@ -50,7 +52,7 @@ export function Input({
           className="text-text placeholder:text-muted h-full min-w-0 flex-1 bg-transparent px-4 text-base focus:outline-none"
           {...props}
         />
-        {suffix && <span className="text-muted pr-4 text-sm">{suffix}</span>}
+        {suffix && <span className="text-muted shrink-0 pr-4 text-sm">{suffix}</span>}
         {isPassword && (
           <button
             type="button"

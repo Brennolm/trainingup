@@ -7,6 +7,7 @@ import { useMe } from '../../features/auth/useAuth'
 import { BlockedNotice } from '../../features/questionnaire/BlockedNotice'
 import { SECTIONS } from '../../features/questionnaire/options'
 import { useQuestionnaire } from '../../features/questionnaire/questionnaireApi'
+import { PendingSyncNotice } from '../../features/workout/PendingSyncNotice'
 import { ROUTES } from '../../routes'
 
 function greetingKey(hour: number) {
@@ -29,6 +30,9 @@ function QuestionnaireCard() {
         <CheckCircle2 className="text-success size-8" aria-hidden />
         <h2 className="text-2xl font-extrabold uppercase italic">{t('appPages.today.plansSoonTitle')}</h2>
         <p className="text-muted">{t('appPages.today.plansSoonText')}</p>
+        <ButtonLink to={ROUTES.workout} size="lg" className="w-full sm:w-fit">
+          {t('appPages.today.openWorkout')}
+        </ButtonLink>
       </Card>
     )
   }
@@ -75,6 +79,7 @@ export function TodayPage() {
           )}
         </p>
       </header>
+      <PendingSyncNotice />
       <QuestionnaireCard />
     </div>
   )

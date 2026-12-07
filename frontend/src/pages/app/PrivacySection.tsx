@@ -1,3 +1,4 @@
+import { idbClear } from '../../lib/idb'
 import { useQueryClient } from '@tanstack/react-query'
 import { ChevronRight, Download, Trash2 } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
@@ -76,6 +77,7 @@ export function PrivacySection({ user }: { user: User }) {
         ...(user.has_password ? { password } : { confirmation: word.trim() }),
         ...(user.two_factor_enabled ? { code } : {}),
       })
+      await idbClear()
       toast({ title: t('privacy.deleted') })
       await navigate(ROUTES.home, { replace: true })
       queryClient.removeQueries() // the user and every cached answer

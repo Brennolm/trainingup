@@ -4,13 +4,23 @@ import { makeExercise, sampleExercises } from '../../test/exerciseFixtures'
 import { makeUser, mockApi, signedIn } from '../../test/mockApi'
 import { renderRoute } from '../../test/render'
 
-function setup() {
+const noPlan = {
+  'GET /api/workout-plans/current': { body: { data: null } },
+  'GET /api/questionnaire': { body: { data: null, health_consent: false } },
+}
+
+/** Opens Treino and switches to the Exercícios tab (the page opens on Meu plano). */
+async function openLibrary(exercises = sampleExercises) {
   mockApi({
     'GET /api/user': signedIn(makeUser()),
-    'GET /api/exercises': { body: { data: sampleExercises } },
+    'GET /api/exercises': { body: { data: exercises } },
+    ...noPlan,
   })
-  return renderRoute('/treino')
+  const result = renderRoute('/treino')
+  await result.user.click(await screen.findByRole('tab', { name: 'Exercícios' }))
+  return result
 }
+const setup = () => openLibrary()
 
 const names = (list: HTMLElement) =>
   within(list)
@@ -18,17 +28,20 @@ const names = (list: HTMLElement) =>
     .map((b) => b.querySelector('.font-semibold')?.textContent)
 
 describe('Treino → Exercícios', () => {
-  it('opens on the library while the plan is not ready', async () => {
-    setup()
+  it('opens on Meu plano, with Histórico and Exercícios beside it', async () => {
+    mockApi({ 'GET /api/user': signedIn(makeUser()), ...noPlan })
+    renderRoute('/treino')
 
     expect(await screen.findByRole('heading', { name: 'Treino' })).toBeInTheDocument()
-    expect(screen.getByRole('tab', { name: 'Exercícios' })).toHaveAttribute('aria-selected', 'true')
-    expect(screen.getByRole('tab', { name: 'Meu plano' })).toBeInTheDocument()
+    expect(screen.getByRole('tab', { name: 'Meu plano' })).toHaveAttribute('aria-selected', 'true')
+    expect(screen.getByRole('tab', { name: 'Histórico' })).toBeInTheDocument()
+
+    await setup()
     expect(await screen.findByText('3 exercícios')).toBeInTheDocument()
   })
 
   it('searches ignoring accents and filters by muscle and equipment', async () => {
-    const { user } = setup()
+    const { user } = await setup()
     const list = await screen.findByRole('list', { name: 'Exercícios' })
 
     await user.type(screen.getByLabelText('Buscar exercício'), 'flexao')
@@ -49,7 +62,7 @@ describe('Treino → Exercícios', () => {
   })
 
   it('shows the details and the caution about injuries', async () => {
-    const { user } = setup()
+    const { user } = await setup()
 
     const item = await screen.findByRole('button', { name: /Agachamento livre com barra/ })
     expect(item).toHaveAttribute('aria-expanded', 'false')
@@ -66,15 +79,10 @@ describe('Treino → Exercícios', () => {
   })
 
   it('shows the example image in the details, and nothing when there is none', async () => {
-    mockApi({
-      'GET /api/user': signedIn(makeUser()),
-      'GET /api/exercises': {
-        body: {
-          data: [{ ...sampleExercises[0], image_url: 'https://api.example.com/a.jpg' }, sampleExercises[1]],
-        },
-      },
-    })
-    const { user } = renderRoute('/treino')
+    const { user } = await openLibrary([
+      { ...sampleExercises[0], image_url: 'https://api.example.com/a.jpg' },
+      sampleExercises[1],
+    ])
 
     await user.click(await screen.findByRole('button', { name: /Supino reto com halteres/ }))
     expect(screen.getByAltText('Imagem de exemplo: Supino reto com halteres')).toHaveAttribute(
@@ -96,16 +104,13 @@ describe('Treino → Exercícios pagination', () => {
       primary_muscle: i < 3 ? 'abs' : 'chest',
     }),
   )
-  const setupMany = () => {
-    mockApi({ 'GET /api/user': signedIn(makeUser()), 'GET /api/exercises': { body: { data: many } } })
-    return renderRoute('/treino')
-  }
+  const setupMany = () => openLibrary(many)
   const list = () => screen.getByRole('list', { name: 'Exercícios' })
 
   beforeEach(() => localStorage.clear())
 
   it('shows 4 per page and starts again from page 1 when a filter changes', async () => {
-    const { user } = setupMany()
+    const { user } = await setupMany()
 
     await screen.findByRole('list', { name: 'Exercícios' })
     expect(screen.getByText('23 exercícios')).toBeInTheDocument()
@@ -128,7 +133,7 @@ describe('Treino → Exercícios pagination', () => {
   })
 
   it('lets the person show more per page and remembers the choice', async () => {
-    const { user, unmount } = setupMany()
+    const { user, unmount } = await setupMany()
 
     await screen.findByRole('list', { name: 'Exercícios' })
     await user.click(screen.getByRole('button', { name: 'Próxima' }))
@@ -142,7 +147,7 @@ describe('Treino → Exercícios pagination', () => {
     expect(screen.queryByRole('navigation', { name: 'Páginas' })).not.toBeInTheDocument()
 
     unmount()
-    setupMany()
+    await setupMany()
     await screen.findByRole('list', { name: 'Exercícios' })
     expect(screen.getByLabelText('Por página')).toHaveValue('50')
     expect(names(list())).toHaveLength(23)

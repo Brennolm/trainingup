@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /** An exercise of a plan day with its sets, rep range and rest (SPEC 5.5 item 4). */
-#[Fillable(['exercise_id', 'position', 'sets', 'reps_min', 'reps_max', 'rest_seconds'])]
+#[Fillable(['exercise_id', 'position', 'sets', 'reps_min', 'reps_max', 'rest_seconds', 'target_load_kg'])]
 class WorkoutPlanExercise extends Model
 {
     protected function casts(): array
@@ -18,6 +18,7 @@ class WorkoutPlanExercise extends Model
             'reps_min' => 'integer',
             'reps_max' => 'integer',
             'rest_seconds' => 'integer',
+            'target_load_kg' => 'float',
         ];
     }
 

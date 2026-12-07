@@ -16,6 +16,8 @@ import { applyFieldErrors, errorMessage } from '../../features/auth/errors'
 import { profileSchema, type ProfileValues } from '../../features/auth/schemas'
 import type { LengthUnit, Preferences, WeightUnit } from '../../features/auth/types'
 import { useMe, useSetMe } from '../../features/auth/useAuth'
+import { flushOutbox } from '../../features/workout/offline'
+import { idbClear } from '../../lib/idb'
 import { ROUTES } from '../../routes'
 import { useTheme, type Theme } from '../../theme/themeContext'
 import { PrivacySection } from './PrivacySection'
@@ -75,7 +77,10 @@ export function ProfilePage() {
 
   const signOut = async () => {
     setSigningOut(true)
+    // Workouts still on the device go first (when online); then nothing of this account stays.
+    if (user) await flushOutbox(user.id).catch(() => 0)
     await authApi.logout().catch(() => undefined)
+    await idbClear()
     // Remove (not null) the cached user: screens still mounted during the transition keep their
     // data, so the auth guard does not redirect to sign-in; the next protected page asks the API.
     // Everything else cached (questionnaire = health data) goes too, so the next account on this

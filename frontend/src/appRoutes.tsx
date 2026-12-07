@@ -16,6 +16,8 @@ import { ProfilePage } from './pages/app/ProfilePage'
 import { QuestionnairePage } from './pages/app/QuestionnairePage'
 import { TodayPage } from './pages/app/TodayPage'
 import { WorkoutPage } from './pages/app/WorkoutPage'
+import { ManualPlanPage } from './pages/app/ManualPlanPage'
+import { SessionPage } from './pages/app/SessionPage'
 import { CompleteSignUpPage } from './pages/auth/CompleteSignUpPage'
 import { ForgotPasswordPage } from './pages/auth/ForgotPasswordPage'
 import { ResetPasswordPage } from './pages/auth/ResetPasswordPage'
@@ -60,6 +62,7 @@ export const routes: RouteObject[] = [
                 children: [
                   { path: ROUTES.today, element: <TodayPage /> },
                   { path: ROUTES.workout, element: <WorkoutPage /> },
+                  { path: ROUTES.manualPlan, element: <ManualPlanPage /> },
                   { path: ROUTES.diet, element: <AppSoonPage titleKey="nav.diet" /> },
                   { path: ROUTES.progress, element: <AppSoonPage titleKey="nav.progress" /> },
                   { path: ROUTES.profile, element: <ProfilePage /> },
@@ -69,6 +72,8 @@ export const routes: RouteObject[] = [
                   { path: ROUTES.myDataSection, element: <MyDataSectionPage /> },
                 ],
               },
+              // Active session: full screen, no navigation (SPEC 6.4).
+              { path: ROUTES.session, element: <SessionPage /> },
               {
                 element: <AdminLayout />,
                 children: [

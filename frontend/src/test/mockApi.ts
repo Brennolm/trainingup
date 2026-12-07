@@ -1,7 +1,8 @@
 import { vi } from 'vitest'
 import type { User } from '../features/auth/types'
 
-type Reply = { status?: number; body?: unknown }
+/** `network: true` makes fetch fail as if the device were offline. */
+type Reply = { status?: number; body?: unknown; network?: boolean }
 type Handler = Reply | ((body: Record<string, unknown> | undefined) => Reply)
 
 export type ApiCall = {
@@ -12,7 +13,8 @@ export type ApiCall = {
 }
 
 /**
- * Replaces fetch with a fake Laravel API. Keys are "METHOD /path".
+ * Replaces fetch with a fake Laravel API. Keys are "METHOD /path"; a "*" segment matches any one
+ * segment (e.g. "PUT /api/workout-sessions/*").
  * The Sanctum CSRF endpoint is handled automatically.
  */
 export function mockApi(handlers: Record<string, Handler>) {
@@ -32,11 +34,13 @@ export function mockApi(handlers: Record<string, Handler>) {
           : undefined
     calls.push({ method, path: pathname, body, headers: (init.headers ?? {}) as Record<string, string> })
 
-    const handler = handlers[`${method} ${pathname}`]
+    const handler =
+      handlers[`${method} ${pathname}`] ?? handlers[wildcardKey(handlers, method, pathname) ?? '']
     if (!handler) {
       return new Response(JSON.stringify({ message: `Not mocked: ${method} ${pathname}` }), { status: 500 })
     }
     const reply = typeof handler === 'function' ? handler(body) : handler
+    if (reply.network) throw new TypeError('Failed to fetch')
     return new Response(reply.body === undefined ? '' : JSON.stringify(reply.body), {
       status: reply.status ?? 200,
       headers: { 'Content-Type': 'application/json' },
@@ -44,6 +48,17 @@ export function mockApi(handlers: Record<string, Handler>) {
   })
   vi.stubGlobal('fetch', fetchMock)
   return { calls, fetchMock, callsTo: (key: string) => calls.filter((c) => `${c.method} ${c.path}` === key) }
+}
+
+function wildcardKey(handlers: Record<string, Handler>, method: string, pathname: string) {
+  const parts = pathname.split('/')
+  return Object.keys(handlers).find((key) => {
+    const [m, path] = key.split(' ')
+    const pattern = path.split('/')
+    return (
+      m === method && pattern.length === parts.length && pattern.every((p, i) => p === '*' || p === parts[i])
+    )
+  })
 }
 
 export function makeUser(overrides: Partial<User> = {}): User {

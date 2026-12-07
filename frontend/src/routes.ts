@@ -21,6 +21,8 @@ export const ROUTES = {
   questionnaire: '/questionario',
   myData: '/perfil/meus-dados',
   myDataSection: '/perfil/meus-dados/:section',
+  manualPlan: '/treino/ficha',
+  session: '/treino/sessao',
   // Admin panel (role admin)
   admin: '/admin',
   adminUsers: '/admin/usuarios',
