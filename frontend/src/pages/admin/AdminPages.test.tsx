@@ -14,7 +14,7 @@ const metrics = {
   active_7d: 310,
   questionnaires_completed: 800,
   screenings_blocked: 35,
-  plans_generated: null,
+  plans_generated: 42,
   sessions_logged: null,
   open_alerts: 2,
 }
@@ -44,7 +44,8 @@ describe('Painel admin', () => {
 
     expect(await screen.findByText('1,3 mil')).toBeInTheDocument() // compact
     expect(screen.getByText('de 1284')).toBeInTheDocument()
-    expect(screen.getAllByText('Em breve')).toHaveLength(2)
+    expect(screen.getAllByText('Em breve')).toHaveLength(1) // sessions (8.5)
+    expect(screen.getByText('42')).toBeInTheDocument() // plans generated
     expect(screen.getByRole('link', { name: '2 alertas abertos' })).toHaveAttribute('href', '/admin/alertas')
   })
 
@@ -231,6 +232,8 @@ describe('Painel admin', () => {
     const reps: Setting[] = [
       { key: 'reps.lose_fat.min', value: 10, default: 10, min: 1, max: 50, step: 1, unit: 'reps' },
       { key: 'reps.lose_fat.max', value: 15, default: 15, min: 1, max: 50, step: 1, unit: 'reps' },
+      { key: 'cardio.lose_fat.sessions', value: 3, default: 3, min: 1, max: 7, step: 1, unit: 'per_week' },
+      { key: 'cardio.lose_fat.minutes', value: 30, default: 30, min: 10, max: 120, step: 5, unit: 'min' },
     ]
     const { callsTo } = mockApi({
       'GET /api/user': signedIn(admin),
@@ -241,6 +244,8 @@ describe('Painel admin', () => {
 
     const training = await screen.findByRole('region', { name: 'Treino' })
     expect(within(training).getByText('Repetições por série')).toBeInTheDocument()
+    expect(within(training).getByLabelText('Perder gordura · vezes por semana')).toHaveValue('3')
+    expect(within(training).getByLabelText('Perder gordura · duração')).toHaveValue('30')
     const min = within(training).getByLabelText('Perder gordura · mínimo')
     expect(screen.getByRole('region', { name: 'Dieta' })).toBeInTheDocument()
 

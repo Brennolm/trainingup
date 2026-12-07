@@ -7,6 +7,7 @@ use App\Models\AdminAlert;
 use App\Models\HealthScreening;
 use App\Models\Questionnaire;
 use App\Models\User;
+use App\Models\WorkoutPlan;
 use Illuminate\Http\JsonResponse;
 
 /** SPEC 6.5: sign-ups, weekly active users, plans and sessions (null until those phases exist). */
@@ -27,7 +28,8 @@ class MetricsController extends Controller
             'screenings_blocked' => HealthScreening::where('result', HealthScreening::BLOCKED)
                 ->whereIn('questionnaire_id', Questionnaire::selectRaw('max(id)')->groupBy('user_id'))
                 ->count(),
-            'plans_generated' => null, // phases 8 and 10
+            // Workout plans so far; diet plans join in phase 10.
+            'plans_generated' => WorkoutPlan::where('source', WorkoutPlan::GENERATED)->count(),
             'sessions_logged' => null, // phase 8.5
             'open_alerts' => AdminAlert::whereNull('resolved_at')->count(),
         ]]);

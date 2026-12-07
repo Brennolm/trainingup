@@ -819,8 +819,13 @@
       "minutesValue": "{{minutes}} min",
       "minutesMax": "75 min ou mais",
       "location": "Onde você vai treinar?",
-      "equipmentSoon": "Equipamentos e lesões",
-      "equipmentSoonText": "Em breve você vai poder informar os equipamentos que tem e lesões ou limitações, para o treino evitar exercícios que não servem para você.",
+      "equipment": "Quais destes equipamentos você tem?",
+      "equipmentHint": {
+        "building_gym": "Halteres e banco já contam. Marque o que mais tiver.",
+        "home": "Exercícios com o peso do corpo já contam. Marque o que tiver em casa."
+      },
+      "injuries": "Tem alguma lesão ou limitação?",
+      "injuriesHint": "Opcional. Os exercícios que forçam essas regiões ficam fora do seu treino.",
       "cardio": "Quer incluir cardio?",
       "cardioPreference": "Qual cardio você prefere?"
     },
@@ -937,6 +942,10 @@
       "pregnant": "Gestante ou amamentando",
       "conditions": "Condições de saúde",
       "days": "Dias de treino",
+      "equipment": "Equipamentos",
+      "allEquipment": "Todos",
+      "injuries": "Lesões ou limitações",
+      "noInjuries": "Nenhuma",
       "cardio": "Cardio",
       "restrictions": "Restrições",
       "noRestrictions": "Nenhuma",
@@ -955,7 +964,11 @@
     },
     "finished": {
       "title": "Tudo certo!",
-      "text": "Suas respostas foram salvas. Seus planos de treino e dieta estarão disponíveis em breve e vão aparecer no Hoje.",
+      "text": "Os exercícios do seu treino vão aparecer em Treino → Meu plano na próxima atualização do app, e o plano alimentar chega em seguida.",
+      "workoutReady_one": "Seu plano de treino está pronto: {{count}} treino por semana ({{days}}).",
+      "workoutReady_other": "Seu plano de treino está pronto: {{count}} treinos por semana ({{days}}).",
+      "workoutFailed": "Suas respostas foram salvas, mas não conseguimos gerar o plano de treino.",
+      "retry": "Tentar de novo",
       "savedTitle": "Respostas salvas",
       "today": "Ir para o Hoje"
     }
@@ -1070,7 +1083,9 @@
         "bmi": "IMC",
         "sets": "séries",
         "reps": "reps",
-        "s": "s"
+        "s": "s",
+        "per_week": "×/semana",
+        "min": "min"
       },
       "buckets": {
         "low": "2–3 treinos/semana",
@@ -1121,6 +1136,10 @@
         "exercises": {
           "title": "Exercícios por sessão",
           "text": "Quantas vagas do molde entram conforme o tempo disponível; as primeiras vagas têm prioridade."
+        },
+        "cardio": {
+          "title": "Cardio",
+          "text": "Sugerido a quem quer cardio, conforme o objetivo, de preferência nos dias sem musculação. Intensidade moderada; leve para quem quer ganhar massa."
         }
       },
       "labels": {
@@ -1200,6 +1219,20 @@
           "45": "45 min",
           "60": "60 min",
           "75": "75 min ou mais"
+        },
+        "cardio": {
+          "lose_fat": {
+            "sessions": "Perder gordura · vezes por semana",
+            "minutes": "Perder gordura · duração"
+          },
+          "maintain": {
+            "sessions": "Manter o peso · vezes por semana",
+            "minutes": "Manter o peso · duração"
+          },
+          "gain_muscle": {
+            "sessions": "Ganhar massa · vezes por semana",
+            "minutes": "Ganhar massa · duração"
+          }
         }
       },
       "minAboveMax": "O mínimo não pode ser maior que o máximo.",

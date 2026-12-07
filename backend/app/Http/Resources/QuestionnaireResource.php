@@ -37,6 +37,8 @@ class QuestionnaireResource extends JsonResource
                 'training_days' => $this->training_days,
                 'session_minutes' => $this->session_minutes,
                 'training_location' => $this->training_location,
+                'equipment' => $this->equipment,
+                'injuries' => $this->injuries,
                 'wants_cardio' => $this->wants_cardio,
                 'cardio_preference' => $this->cardio_preference,
             ],

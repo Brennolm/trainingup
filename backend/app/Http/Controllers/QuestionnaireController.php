@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Resources\QuestionnaireResource;
 use App\Models\Questionnaire;
 use App\Services\HealthScreeningService;
+use App\Support\ExerciseOptions;
 use App\Support\LegalConsent;
 use App\Support\QuestionnaireOptions as O;
 use Illuminate\Http\JsonResponse;
@@ -181,6 +182,11 @@ class QuestionnaireController extends Controller
                 'training_days.*' => ['string', 'distinct', Rule::in(O::WEEKDAYS)],
                 'session_minutes' => ['required', 'integer', Rule::in(O::SESSION_MINUTES)],
                 'training_location' => ['required', Rule::in(O::TRAINING_LOCATIONS)],
+                // Only the optional items of the chosen location (the rest it always has).
+                'equipment' => ['present', 'array'],
+                'equipment.*' => ['string', 'distinct', Rule::in(ExerciseOptions::LOCATION_EQUIPMENT[$request->string('training_location')->value()]['optional'] ?? [])],
+                'injuries' => ['present', 'array'],
+                'injuries.*' => ['string', 'distinct', Rule::in(ExerciseOptions::INJURIES)],
                 'wants_cardio' => ['required', 'boolean'],
                 'cardio_preference' => [Rule::requiredIf($request->boolean('wants_cardio')), 'nullable', Rule::in(O::CARDIO_PREFERENCES)],
             ],
@@ -206,6 +212,8 @@ class QuestionnaireController extends Controller
                 ...$data,
                 // Week order, whatever order the days were tapped in.
                 'training_days' => array_values(array_intersect(O::WEEKDAYS, $data['training_days'])),
+                'equipment' => array_values(array_intersect(ExerciseOptions::EQUIPMENT, $data['equipment'])),
+                'injuries' => array_values(array_intersect(ExerciseOptions::INJURIES, $data['injuries'])),
                 'wants_cardio' => (bool) $data['wants_cardio'],
                 'cardio_preference' => $data['wants_cardio'] ? $data['cardio_preference'] : null,
             ],

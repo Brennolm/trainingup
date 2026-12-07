@@ -20,6 +20,7 @@ import {
 } from '../../features/questionnaire/questionnaireApi'
 import { describeSection, firstMissingStep, STEP_COMPONENTS } from '../../features/questionnaire/sections'
 import type { Questionnaire } from '../../features/questionnaire/types'
+import { workoutPlansApi, type WorkoutPlan } from '../../features/workout/workoutPlansApi'
 import { ROUTES } from '../../routes'
 
 const TOTAL_STEPS = SECTIONS.length + 1 // + Resumo
@@ -29,7 +30,7 @@ export function QuestionnairePage() {
   const query = useQuestionnaire()
   const { data: user } = useMe()
   const [step, setStep] = useState<number | null>(null)
-  const [finished, setFinished] = useState<Questionnaire | null>(null)
+  const [finished, setFinished] = useState<Finish | null>(null)
   const headingRef = useRef<HTMLHeadingElement>(null)
 
   useEffect(() => {
@@ -55,7 +56,7 @@ export function QuestionnairePage() {
   }
   if (query.isError) return <Alert tone="error">{errorMessage(query.error, t)}</Alert>
 
-  if (finished) return <Finished questionnaire={finished} />
+  if (finished) return <Finished {...finished} />
 
   const { data: questionnaire, health_consent: consent } = query.data
   const draft = questionnaire && !questionnaire.completed_at ? questionnaire : null
@@ -124,6 +125,9 @@ export function QuestionnairePage() {
     </div>
   )
 }
+
+/** Completed questionnaire and, unless blocked, the generated workout plan (or why it failed). */
+type Finish = { questionnaire: Questionnaire; plan: WorkoutPlan | null; planError: unknown }
 
 /** After saving a step, go to the next one (or jump to the summary when everything is filled). */
 function nextStep(q: Questionnaire, current: number): number {
@@ -228,7 +232,7 @@ function Summary({
   user: User
   onEdit: (step: number) => void
   onBack: () => void
-  onFinished: (q: Questionnaire) => void
+  onFinished: (finish: Finish) => void
 }) {
   const { t } = useTranslation()
   const setQuestionnaire = useSetQuestionnaire()
@@ -247,7 +251,17 @@ function Summary({
     try {
       const done = await questionnaireApi.complete(!blocked && accepted)
       setQuestionnaire({ data: done })
-      onFinished(done)
+      if (blocked) {
+        onFinished({ questionnaire: done, plan: null, planError: null })
+        return
+      }
+      // The answers are saved even if the plan fails: the next screen offers to try again.
+      try {
+        const plan = await workoutPlansApi.generate()
+        onFinished({ questionnaire: done, plan, planError: null })
+      } catch (planError) {
+        onFinished({ questionnaire: done, plan: null, planError })
+      }
     } catch (e) {
       setError(errorMessage(e, t))
       setLoading(false)
@@ -311,9 +325,29 @@ function Summary({
   )
 }
 
-/** After step 7. Plan generation arrives in phases 8 (training) and 10 (diet). */
-function Finished({ questionnaire }: { questionnaire: Questionnaire }) {
+/** After step 7: the workout plan was generated (viewing it: phase 8.4); diet: phase 10. */
+function Finished({ questionnaire, plan: generated, planError }: Finish) {
   const { t } = useTranslation()
+  const [plan, setPlan] = useState(generated)
+  const [error, setError] = useState(planError)
+  const [retrying, setRetrying] = useState(false)
+
+  const retry = async () => {
+    setRetrying(true)
+    try {
+      setPlan(await workoutPlansApi.generate())
+      setError(null)
+    } catch (e) {
+      setError(e)
+    } finally {
+      setRetrying(false)
+    }
+  }
+
+  const weekdays = plan?.days
+    .map((d) => (d.weekday ? t(`questionnaire.options.weekday.${d.weekday}`) : null))
+    .filter(Boolean)
+    .join(', ')
   return (
     <div className="mx-auto grid max-w-2xl gap-6">
       {questionnaire.blocked ? (
@@ -327,6 +361,21 @@ function Finished({ questionnaire }: { questionnaire: Questionnaire }) {
         <Card className="grid gap-3">
           <CheckCircle2 className="text-success size-10" aria-hidden />
           <h1 className="text-3xl font-extrabold uppercase italic">{t('questionnaire.finished.title')}</h1>
+          {plan && (
+            <p className="font-semibold">
+              {t('questionnaire.finished.workoutReady', { count: plan.days.length, days: weekdays })}
+            </p>
+          )}
+          {error != null && (
+            <div className="grid gap-3">
+              <Alert tone="error">
+                {t('questionnaire.finished.workoutFailed')} {errorMessage(error, t)}
+              </Alert>
+              <Button variant="secondary" size="lg" onClick={retry} loading={retrying} className="sm:w-fit">
+                {t('questionnaire.finished.retry')}
+              </Button>
+            </div>
+          )}
           <p className="text-muted">{t('questionnaire.finished.text')}</p>
         </Card>
       )}

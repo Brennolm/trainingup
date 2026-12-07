@@ -1,6 +1,15 @@
 # Changelog
 
-**Fase atual:** 8 — Treino; próxima etapa: 8.3 (geração do plano). Etapas 8.1 (2026-11-23; imagens em validação por um profissional) e 8.2 (2026-12-06) publicadas. Fases 3 a 7 publicadas em 2026-11-22.
+**Fase atual:** 8 — Treino; próxima etapa: 8.4 (Meu plano e ficha manual). Etapas 8.3 (2026-12-07), 8.1 (2026-11-23; imagens em validação por um profissional) e 8.2 (2026-12-06) publicadas. Fases 3 a 7 publicadas em 2026-11-22.
+
+## 2026-12-07
+- Fase 8.3 — Geração do plano de treino (publicada em 2026-12-07; testada pelo Brenno localmente):
+  - Questionário → Treino: no lugar do "Em breve", pergunta os equipamentos conforme o local (academia de prédio: polia, máquinas, barra fixa; em casa: halteres, elástico, kettlebell, barra fixa, banco; academia completa não pergunta) e as lesões ou limitações (ombro, cotovelo, punho, lombar, pescoço, quadril, joelho, tornozelo). O Resumo e Meus dados mostram os dois. Quem concluiu antes precisa responder de novo o passo Treino para gerar o plano.
+  - "Gerar meus planos" conclui o questionário e gera o plano de treino (SPEC 5.5): molde atual da frequência e do objetivo, exercícios filtrados por nível, equipamento e contraindicações, quantidade pelo tempo, séries/repetições/descanso pelos parâmetros, dias da semana escolhidos e cardio sugerido. A tela final confirma ("N treinos por semana (dias)") e oferece "Tentar de novo" se a geração falhar. Ver o plano fica para a 8.4.
+  - Gerar de novo deixa o plano anterior no histórico (inativo). O plano guarda a versão do molde e a versão do questionário usadas.
+  - Admin → Parâmetros → Treino: novo grupo Cardio (vezes por semana e duração por objetivo). Métricas: "Planos gerados" passa a contar os planos de treino.
+  - Exportar dados inclui os planos de treino; excluir a conta apaga os planos.
+  - API: `POST /api/workout-plans/generate`. Banco: `questionnaires.equipment/injuries`, `workout_plans`, `workout_plan_days`, `workout_plan_exercises`. Testes: 191 no backend, 168 no frontend.
 
 ## 2026-11-23
 - Fase 8.2 — Moldes de treino e parâmetros (publicada em 2026-12-06; testada pelo Brenno localmente):

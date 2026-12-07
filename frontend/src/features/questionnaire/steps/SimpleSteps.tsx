@@ -17,6 +17,7 @@ import {
   WORK_ACTIVITY,
 } from '../options'
 import { StepForm, type StepProps } from '../StepForm'
+import { INJURIES, LOCATION_EQUIPMENT, type Equipment, type Injury } from '../../workout/exerciseOptions'
 import type {
   CardioPreference,
   DietRestriction,
@@ -29,7 +30,7 @@ import type {
   WorkActivity,
 } from '../types'
 
-/** Questions that arrive with later phases (equipment/injuries: 8; foods: 10). */
+/** Questions that arrive with later phases (foods: 10). */
 export function ComingSoonNote({ title, text }: { title: string; text: string }) {
   const { t } = useTranslation()
   return (
@@ -126,7 +127,7 @@ export function GoalStep(props: StepProps) {
   )
 }
 
-/** Step 5 · Treino. Equipment and injuries arrive with the exercise base (phase 8). */
+/** Step 5 · Treino. Equipment: only the optional items of the chosen location. */
 export function TrainingStep(props: StepProps) {
   const { t } = useTranslation()
   const saved = props.questionnaire.training
@@ -134,6 +135,8 @@ export function TrainingStep(props: StepProps) {
   const [days, setDays] = useState<Weekday[]>(saved.training_days ?? [])
   const [minutes, setMinutes] = useState<number | null>(saved.session_minutes)
   const [location, setLocation] = useState<TrainingLocation | null>(saved.training_location)
+  const [equipment, setEquipment] = useState<Equipment[]>(saved.equipment ?? [])
+  const [injuries, setInjuries] = useState<Injury[]>(saved.injuries ?? [])
   const [cardio, setCardio] = useState<boolean | null>(saved.wants_cardio)
   const [cardioPref, setCardioPref] = useState<CardioPreference | null>(saved.cardio_preference)
   const { missing, error } = useRequired()
@@ -148,6 +151,9 @@ export function TrainingStep(props: StepProps) {
       training_days: WEEKDAYS.filter((d) => days.includes(d)),
       session_minutes: minutes,
       training_location: location,
+      // Items of another location (picked before changing it) are dropped.
+      equipment: LOCATION_EQUIPMENT[location].optional.filter((e) => equipment.includes(e)),
+      injuries: INJURIES.filter((i) => injuries.includes(i)),
       wants_cardio: cardio,
       cardio_preference: cardio ? cardioPref : null,
     }
@@ -199,9 +205,26 @@ export function TrainingStep(props: StepProps) {
         }))}
         error={error(!location)}
       />
-      <ComingSoonNote
-        title={t('questionnaire.training.equipmentSoon')}
-        text={t('questionnaire.training.equipmentSoonText')}
+      {location && LOCATION_EQUIPMENT[location].optional.length > 0 && (
+        <MultiChoice<Equipment>
+          label={t('questionnaire.training.equipment')}
+          hint={t(`questionnaire.training.equipmentHint.${location}`)}
+          values={equipment}
+          onChange={setEquipment}
+          layout="grid"
+          options={LOCATION_EQUIPMENT[location].optional.map((v) => ({
+            value: v,
+            label: t(`exercise.equipment.${v}`),
+          }))}
+        />
+      )}
+      <MultiChoice<Injury>
+        label={t('questionnaire.training.injuries')}
+        hint={t('questionnaire.training.injuriesHint')}
+        values={injuries}
+        onChange={setInjuries}
+        layout="grid"
+        options={INJURIES.map((v) => ({ value: v, label: t(`exercise.injuries.${v}`) }))}
       />
       <ChoiceGroup<boolean>
         label={t('questionnaire.training.cardio')}

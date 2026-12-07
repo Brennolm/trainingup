@@ -1,3 +1,4 @@
+import type { Equipment, Injury } from '../workout/exerciseOptions'
 import type {
   CARDIO_PREFERENCES,
   DIET_RESTRICTIONS,
@@ -44,6 +45,9 @@ export type Questionnaire = {
     training_days: Weekday[] | null
     session_minutes: number | null
     training_location: TrainingLocation | null
+    /** Optional items of the location the person has (null: not answered yet, before phase 8.3). */
+    equipment: Equipment[] | null
+    injuries: Injury[] | null
     wants_cardio: boolean | null
     cardio_preference: CardioPreference | null
   }

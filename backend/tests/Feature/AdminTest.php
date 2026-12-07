@@ -68,7 +68,7 @@ class AdminTest extends TestCase
             ->assertJsonPath('data.users_verified', 2)
             ->assertJsonPath('data.signups_7d', 2)
             ->assertJsonPath('data.active_7d', 1) // the admin's own access is saved after the response
-            ->assertJsonPath('data.plans_generated', null)
+            ->assertJsonPath('data.plans_generated', 0)
             ->assertJsonPath('data.open_alerts', 1);
     }
 

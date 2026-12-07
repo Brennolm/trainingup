@@ -52,3 +52,16 @@ export type Injury = (typeof INJURIES)[number]
 
 /** Filter value for exercises with no equipment. */
 export const BODYWEIGHT = 'bodyweight'
+
+/**
+ * Equipment per training location (keep in sync with ExerciseOptions::LOCATION_EQUIPMENT):
+ * `always` is there for sure; the questionnaire asks only about `optional`.
+ */
+export const LOCATION_EQUIPMENT: Record<
+  'gym' | 'building_gym' | 'home',
+  { always: readonly Equipment[]; optional: readonly Equipment[] }
+> = {
+  gym: { always: EQUIPMENT, optional: [] },
+  building_gym: { always: ['dumbbell', 'bench'], optional: ['cable', 'machine', 'pull_up_bar'] },
+  home: { always: [], optional: ['dumbbell', 'band', 'kettlebell', 'pull_up_bar', 'bench'] },
+}

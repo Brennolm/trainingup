@@ -6,6 +6,9 @@ use App\Models\AdminImpersonationLog;
 use App\Models\Consent;
 use App\Models\HealthScreeningRectification;
 use App\Models\Questionnaire;
+use App\Models\WorkoutPlan;
+use App\Models\WorkoutPlanDay;
+use App\Models\WorkoutPlanExercise;
 use App\Services\TwoFactorService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -82,6 +85,23 @@ class AccountController extends Controller
                     'completed_at' => $q->completed_at?->toIso8601String(),
                     'created_at' => $q->created_at?->toIso8601String(),
                     'updated_at' => $q->updated_at?->toIso8601String(),
+                ]),
+            // Every workout plan (active and history), with the exercises by name.
+            'workout_plans' => $user->workoutPlans()->with('days.exercises.exercise', 'template')->orderBy('id')->get()
+                ->map(fn (WorkoutPlan $p) => [
+                    'source' => $p->source,
+                    'is_active' => $p->is_active,
+                    'template_version' => $p->template?->version,
+                    'cardio' => $p->cardio,
+                    'days' => $p->days->map(fn (WorkoutPlanDay $d) => [
+                        'name' => $d->name,
+                        'weekday' => $d->weekday,
+                        'exercises' => $d->exercises->map(fn (WorkoutPlanExercise $e) => [
+                            'exercise' => $e->exercise->name,
+                            ...$e->only(['sets', 'reps_min', 'reps_max', 'rest_seconds']),
+                        ]),
+                    ]),
+                    'created_at' => $p->created_at?->toIso8601String(),
                 ]),
         ];
 

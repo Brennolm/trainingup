@@ -2,6 +2,7 @@ import type { TFunction } from 'i18next'
 import type { ComponentType } from 'react'
 import { formatLength, formatWeight } from '../../lib/units'
 import type { User } from '../auth/types'
+import { LOCATION_EQUIPMENT } from '../workout/exerciseOptions'
 import { SECTIONS, WEEKDAYS, type Section } from './options'
 import type { StepProps } from './StepForm'
 import { HealthStep } from './steps/HealthStep'
@@ -36,8 +37,13 @@ export function describeSection(
   const dash = '—'
   const opt = (group: string, value: string | null) =>
     value === null ? dash : t(`questionnaire.options.${group}.${value}`)
+  // `group` of questionnaire.options, or a full key prefix (exercise.equipment).
   const list = (group: string, values: string[] | null, empty: string) =>
-    values === null ? dash : values.length ? values.map((v) => opt(group, v)).join(', ') : empty
+    values === null
+      ? dash
+      : values.length
+        ? values.map((v) => (group.includes('.') ? t(`${group}.${v}`) : opt(group, v))).join(', ')
+        : empty
 
   switch (section) {
     case 'personal': {
@@ -91,6 +97,15 @@ export function describeSection(
     case 'training': {
       const tr = q.training
       const days = tr.training_days ? WEEKDAYS.filter((d) => tr.training_days?.includes(d)) : null
+      // What the person has: the location's fixed items plus the ticked ones (none = body weight).
+      const has =
+        tr.training_location && tr.equipment
+          ? [...LOCATION_EQUIPMENT[tr.training_location].always, ...tr.equipment]
+          : null
+      const equipmentText =
+        tr.training_location === 'gym' && tr.equipment
+          ? t('questionnaire.summary.allEquipment')
+          : list('exercise.equipment', has, t('exercise.bodyweight'))
       return [
         { label: t('questionnaire.training.experience'), value: opt('experience', tr.experience) },
         {
@@ -112,6 +127,11 @@ export function describeSection(
                 ),
         },
         { label: t('questionnaire.training.location'), value: opt('location', tr.training_location) },
+        { label: t('questionnaire.summary.equipment'), value: equipmentText },
+        {
+          label: t('questionnaire.summary.injuries'),
+          value: list('exercise.injuries', tr.injuries, t('questionnaire.summary.noInjuries')),
+        },
         {
           label: t('questionnaire.summary.cardio'),
           value:

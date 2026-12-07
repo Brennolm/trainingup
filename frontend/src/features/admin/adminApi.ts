@@ -59,7 +59,7 @@ export type Setting = {
   min: number
   max: number
   step: number
-  unit: '%' | 'kcal' | 'g/kg' | 'bmi' | 'sets' | 'reps' | 's' | null
+  unit: '%' | 'kcal' | 'g/kg' | 'bmi' | 'sets' | 'reps' | 's' | 'per_week' | 'min' | null
 }
 
 export type TemplateGoal = 'lose_fat' | 'maintain' | 'gain_muscle'

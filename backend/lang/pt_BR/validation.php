@@ -108,6 +108,8 @@ return [
         'level' => 'o nível',
         'contraindications' => 'as contraindicações',
         'contraindications.*' => 'a contraindicação',
+        'injuries' => 'as lesões ou limitações',
+        'injuries.*' => 'a lesão ou limitação',
         'is_active' => 'o status',
         'slug' => 'o identificador',
         'file' => 'o arquivo',

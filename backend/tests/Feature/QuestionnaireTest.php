@@ -23,7 +23,8 @@ class QuestionnaireTest extends TestCase
         'goal' => ['goal' => 'lose_fat', 'goal_pace' => 'moderate'],
         'training' => [
             'experience' => 'beginner', 'training_days' => ['fri', 'mon', 'wed'], 'session_minutes' => 60,
-            'training_location' => 'gym', 'wants_cardio' => true, 'cardio_preference' => 'walking',
+            'training_location' => 'gym', 'equipment' => [], 'injuries' => [],
+            'wants_cardio' => true, 'cardio_preference' => 'walking',
         ],
         'diet' => ['diet_restrictions' => ['lactose_free'], 'meals_per_day' => 5, 'diet_split' => 'single'],
     ];
@@ -140,6 +141,46 @@ class QuestionnaireTest extends TestCase
         $this->putJson('/api/questionnaire/sections/diet', ['diet_restrictions' => ['keto'], 'meals_per_day' => 7, 'diet_split' => 'x'])
             ->assertJsonValidationErrors(['diet_restrictions.0', 'meals_per_day', 'diet_split']);
         $this->putJson('/api/questionnaire/sections/unknown', [])->assertNotFound();
+    }
+
+    public function test_equipment_depends_on_the_location_and_injuries_come_from_the_list(): void
+    {
+        $this->filled();
+        $training = self::SECTIONS['training'];
+
+        // Only the optional items of the chosen location; saved in a fixed order.
+        $this->putJson('/api/questionnaire/sections/training', [
+            ...$training, 'training_location' => 'home', 'equipment' => ['bench', 'dumbbell'], 'injuries' => ['knee', 'shoulder'],
+        ])->assertOk()
+            ->assertJsonPath('data.training.equipment', ['dumbbell', 'bench'])
+            ->assertJsonPath('data.training.injuries', ['shoulder', 'knee']);
+
+        $this->putJson('/api/questionnaire/sections/training', [...$training, 'training_location' => 'home', 'equipment' => ['machine']])
+            ->assertJsonValidationErrors('equipment.0');
+        $this->putJson('/api/questionnaire/sections/training', [...$training, 'training_location' => 'building_gym', 'equipment' => ['band']])
+            ->assertJsonValidationErrors('equipment.0');
+        $this->putJson('/api/questionnaire/sections/training', [...$training, 'equipment' => ['cable']])
+            ->assertJsonValidationErrors('equipment.0');
+        $this->putJson('/api/questionnaire/sections/training', [...$training, 'training_location' => 'building_gym', 'equipment' => ['cable', 'pull_up_bar']])
+            ->assertOk()->assertJsonPath('data.training.equipment', ['cable', 'pull_up_bar']);
+
+        $this->putJson('/api/questionnaire/sections/training', [...$training, 'injuries' => ['back']])
+            ->assertJsonValidationErrors('injuries.0');
+        $this->putJson('/api/questionnaire/sections/training', [...$training, 'injuries' => ['knee', 'knee']])
+            ->assertJsonValidationErrors('injuries.0');
+        $response = $this->putJson('/api/questionnaire/sections/training', collect($training)->except(['equipment', 'injuries'])->all())
+            ->assertJsonValidationErrors(['equipment', 'injuries']);
+        $this->assertStringContainsString('lesões', $response->json('errors.injuries.0'));
+    }
+
+    public function test_training_without_equipment_and_injuries_is_not_filled(): void
+    {
+        // Answered before phase 8.3: the training step has to be answered again.
+        $user = $this->filled();
+        $user->questionnaires()->latest('version')->first()->update(['equipment' => null, 'injuries' => null]);
+
+        $this->getJson('/api/questionnaire')
+            ->assertJsonPath('data.filled_sections', ['personal', 'health', 'routine', 'goal', 'diet']);
     }
 
     public function test_health_needs_about_you_first_and_pregnancy_only_for_women(): void

@@ -6,6 +6,7 @@ import type { Questionnaire } from '../../features/questionnaire/types'
 import { makeUser, mockApi, signedIn } from '../../test/mockApi'
 import { blockedHealth, emptyQuestionnaire, filledQuestionnaire } from '../../test/questionnaireFixtures'
 import { renderRoute } from '../../test/render'
+import { generatedPlan } from '../../test/workoutFixtures'
 
 type User = ReturnType<typeof userEvent.setup>
 
@@ -57,6 +58,10 @@ function questionnaireApi(initial: Questionnaire | null, consent = true) {
         current = { ...(current as Questionnaire), completed_at: '2026-11-22T13:00:00Z' }
         return { body: { data: current } }
       },
+      'POST /api/workout-plans/generate': () => ({
+        status: 201,
+        body: { data: generatedPlan(current?.training.training_days ?? []) },
+      }),
     },
   }
 }
@@ -135,13 +140,20 @@ describe('Questionário', () => {
       goal_pace: 'light',
     })
 
-    // 5 · Treino: 2 to 6 days, equipment "em breve"
+    // 5 · Treino: 2 to 6 days, equipment by location, injuries
     await screen.findByRole('heading', { name: 'Treino' })
-    expect(screen.getByText('Equipamentos e lesões')).toBeInTheDocument()
+    expect(screen.queryByRole('group', { name: /equipamentos você tem/ })).not.toBeInTheDocument()
     await pick(user, /experiência/, /Intermediário/)
     await tick(user, /dias você pode treinar/, 'Sexta')
     await pick(user, /tempo por treino/, '45 min')
+    await pick(user, /Onde você vai treinar/, /Academia de prédio/)
+    await tick(user, /equipamentos você tem/, 'Polia')
     await pick(user, /Onde você vai treinar/, /Em casa/)
+    expect(within(group(/equipamentos você tem/)).queryByRole('checkbox', { name: 'Polia' })).toBeNull()
+    await tick(user, /equipamentos você tem/, 'Elástico')
+    await tick(user, /equipamentos você tem/, 'Halteres')
+    await tick(user, /lesão ou limitação/, 'Joelho')
+    await tick(user, /lesão ou limitação/, 'Ombro')
     await pick(user, 'Quer incluir cardio?', 'Não')
     await next(user)
     expect(screen.getByText('Escolha de 2 a 6 dias.')).toBeInTheDocument()
@@ -152,6 +164,8 @@ describe('Questionário', () => {
       training_days: ['mon', 'fri'],
       session_minutes: 45,
       training_location: 'home',
+      equipment: ['dumbbell', 'band'],
+      injuries: ['shoulder', 'knee'],
       wants_cardio: false,
       cardio_preference: null,
       confirm_correct: false,
@@ -171,6 +185,8 @@ describe('Questionário', () => {
     expect(screen.getByText('178 cm')).toBeInTheDocument()
     expect(screen.getByText('80,5 kg')).toBeInTheDocument()
     expect(screen.getByText('2× · Segunda, Sexta')).toBeInTheDocument()
+    expect(screen.getByText('Halteres, Elástico')).toBeInTheDocument()
+    expect(screen.getByText('Ombro, Joelho')).toBeInTheDocument()
     expect(screen.getByText('Vegano')).toBeInTheDocument()
 
     await user.click(screen.getByRole('button', { name: 'Gerar meus planos' }))
@@ -184,6 +200,42 @@ describe('Questionário', () => {
 
     expect(await screen.findByRole('heading', { name: 'Tudo certo!' })).toBeInTheDocument()
     expect(callsTo('POST /api/questionnaire/complete')[0].body).toEqual({ accept_disclaimer: true })
+    expect(callsTo('POST /api/workout-plans/generate')).toHaveLength(1)
+    expect(
+      screen.getByText('Seu plano de treino está pronto: 2 treinos por semana (Segunda, Sexta).'),
+    ).toBeInTheDocument()
+  })
+
+  it('keeps the answers and offers to try again when the plan fails', async () => {
+    const draft = filledQuestionnaire()
+    let fail = true
+    const { callsTo } = mockApi({
+      'GET /api/user': signedIn(makeUser()),
+      ...questionnaireApi(draft).handlers,
+      'POST /api/workout-plans/generate': () =>
+        fail
+          ? { status: 500, body: { message: 'Erro no servidor.' } }
+          : { status: 201, body: { data: generatedPlan() } },
+    })
+    const { user } = renderRoute('/questionario')
+
+    await screen.findByRole('heading', { name: 'Resumo' })
+    expect(screen.getByText('Todos')).toBeInTheDocument()
+    await user.click(screen.getByRole('checkbox', { name: /sugestões e estimativas/ }))
+    await user.click(screen.getByRole('button', { name: 'Gerar meus planos' }))
+
+    expect(await screen.findByRole('heading', { name: 'Tudo certo!' })).toBeInTheDocument()
+    expect(screen.getByText(/não conseguimos gerar o plano de treino/)).toBeInTheDocument()
+
+    fail = false
+    await user.click(screen.getByRole('button', { name: 'Tentar de novo' }))
+    expect(
+      await screen.findByText(
+        'Seu plano de treino está pronto: 3 treinos por semana (Segunda, Quarta, Sexta).',
+      ),
+    ).toBeInTheDocument()
+    expect(screen.queryByText(/não conseguimos gerar/)).not.toBeInTheDocument()
+    expect(callsTo('POST /api/workout-plans/generate')).toHaveLength(2)
   })
 
   it('resumes a draft at the first missing step and can go back', async () => {
@@ -274,6 +326,7 @@ describe('Questionário', () => {
     expect(await screen.findByRole('heading', { name: 'Respostas salvas' })).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Ficha de treino' })).toHaveAttribute('href', '/treino')
     expect(callsTo('POST /api/questionnaire/complete')[0].body).toEqual({ accept_disclaimer: false })
+    expect(callsTo('POST /api/workout-plans/generate')).toHaveLength(0)
   })
 
   it('offers a new version when the questionnaire was already completed', async () => {
