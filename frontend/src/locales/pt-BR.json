@@ -622,9 +622,7 @@
         },
         {
           "title": "9. Seus direitos",
-          "body": [
-            "Pela LGPD (art. 18), você pode, a qualquer momento:"
-          ],
+          "body": ["Pela LGPD (art. 18), você pode, a qualquer momento:"],
           "items": [
             "Confirmar que tratamos seus dados e acessá-los: Perfil → Privacidade → Exportar meus dados.",
             "Corrigir dados: pelo Perfil.",
@@ -641,9 +639,7 @@
         },
         {
           "title": "11. Cookies",
-          "body": [
-            "Usamos apenas cookies essenciais. Os detalhes estão na Política de Cookies."
-          ]
+          "body": ["Usamos apenas cookies essenciais. Os detalhes estão na Política de Cookies."]
         },
         {
           "title": "12. Mudanças nesta Política",
