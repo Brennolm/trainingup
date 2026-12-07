@@ -9,7 +9,7 @@ use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 
-/** SPEC 5.2: calculation parameters. Changes apply only to plans generated afterwards. */
+/** SPEC 5.2 and 5.5: calculation parameters. Changes apply only to plans generated afterwards. */
 class SettingsController extends Controller
 {
     public function index(): JsonResponse
@@ -34,6 +34,20 @@ class SettingsController extends Controller
                 $errors["values.{$i}.value"] = __('admin.settings.range', ['min' => $min, 'max' => $max]);
             }
             $values[$key] = (float) $value;
+        }
+        if ($errors) {
+            throw ValidationException::withMessages($errors);
+        }
+
+        // A range (x.min / x.max) must stay in order, counting the values not sent as they are now.
+        $merged = $values + Settings::all();
+        $index = array_flip(array_column($data['values'], 'key'));
+        foreach ($values as $key => $value) {
+            if (str_ends_with($key, '.min') && $value > $merged[substr($key, 0, -4).'.max']) {
+                $errors["values.{$index[$key]}.value"] = __('admin.settings.min_above_max');
+            } elseif (str_ends_with($key, '.max') && $value < $merged[substr($key, 0, -4).'.min']) {
+                $errors["values.{$index[$key]}.value"] = __('admin.settings.min_above_max');
+            }
         }
         if ($errors) {
             throw ValidationException::withMessages($errors);

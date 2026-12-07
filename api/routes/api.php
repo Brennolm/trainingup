@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\ExerciseController as AdminExerciseController;
 use App\Http\Controllers\Admin\MetricsController;
 use App\Http\Controllers\Admin\SettingsController;
 use App\Http\Controllers\Admin\UserController as AdminUserController;
+use App\Http\Controllers\Admin\WorkoutTemplateController;
 use App\Http\Controllers\Auth\EmailVerificationController;
 use App\Http\Controllers\Auth\GoogleAccountController;
 use App\Http\Controllers\Auth\LoginController;
@@ -21,6 +22,7 @@ use App\Http\Controllers\PasswordController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\QuestionnaireController;
 use App\Http\Controllers\TwoFactorController;
+use App\Support\QuestionnaireOptions;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/health', fn () => response()->json([
@@ -81,6 +83,11 @@ Route::middleware(['auth:sanctum', 'verified.email', 'admin'])->prefix('admin')-
     Route::put('/exercises/{exercise}', [AdminExerciseController::class, 'update']);
     Route::post('/exercises/{exercise}/image', [AdminExerciseController::class, 'storeImage']);
     Route::delete('/exercises/{exercise}/image', [AdminExerciseController::class, 'destroyImage']);
+    Route::get('/workout-templates', [WorkoutTemplateController::class, 'index']);
+    Route::get('/workout-templates/{frequency}/{goal}/versions', [WorkoutTemplateController::class, 'versions'])
+        ->whereIn('frequency', ['2', '3', '4', '5', '6'])->whereIn('goal', QuestionnaireOptions::GOALS);
+    Route::put('/workout-templates/{frequency}/{goal}', [WorkoutTemplateController::class, 'update'])
+        ->whereIn('frequency', ['2', '3', '4', '5', '6'])->whereIn('goal', QuestionnaireOptions::GOALS);
 });
 
 // The app itself: signed in and e-mail confirmed.
