@@ -4,6 +4,11 @@ import type { TemplateSlot, WorkoutTemplate } from '../../features/admin/adminAp
 import { makeUser, mockApi, signedIn } from '../../test/mockApi'
 import { renderRoute } from '../../test/render'
 
+// Shown in the local time zone (São Paulo on our machines, UTC in CI).
+const savedAt = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeStyle: 'short' }).format(
+  new Date('2026-11-23T12:00:00Z'),
+)
+
 const admin = makeUser({ id: 9, name: 'Brenno Leite', role: 'admin' })
 
 const slots: TemplateSlot[] = [
@@ -49,7 +54,7 @@ describe('Admin → Moldes de treino', () => {
     await user.click((await screen.findAllByRole('link', { name: 'Moldes' }))[0])
     expect(router.state.location.pathname).toBe('/admin/moldes-de-treino')
     expect(await screen.findByRole('heading', { name: 'Versão 1' })).toBeInTheDocument()
-    expect(await screen.findAllByText('Molde inicial, criado em 23/11/2026, 09:00')).toHaveLength(2) // header + history
+    expect(await screen.findAllByText(`Molde inicial, criado em ${savedAt}`)).toHaveLength(2) // header + history
     expect(screen.getAllByLabelText(/Nome do dia/)).toHaveLength(3)
     expect(within(day('Dia 1')).getAllByRole('listitem')).toHaveLength(4)
   })
@@ -66,10 +71,7 @@ describe('Admin → Moldes de treino', () => {
       within(history)
         .getAllByRole('listitem')
         .map((li) => li.textContent),
-    ).toEqual([
-      'Versão 2Salva em 23/11/2026, 09:00 por Brenno Leite',
-      'Versão 1Molde inicial, criado em 23/11/2026, 09:00',
-    ])
+    ).toEqual([`Versão 2Salva em ${savedAt} por Brenno Leite`, `Versão 1Molde inicial, criado em ${savedAt}`])
 
     await user.click(screen.getByRole('radio', { name: '2×' }))
     await user.click(screen.getByRole('radio', { name: 'Manter o peso' }))
