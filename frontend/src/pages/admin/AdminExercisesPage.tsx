@@ -3,6 +3,7 @@ import { Pencil, Plus, Search } from 'lucide-react'
 import { useDeferredValue, useMemo, useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Alert } from '../../components/ui/Alert'
+import { Textarea } from '../../components/ui/Textarea'
 import { Button } from '../../components/ui/Button'
 import { Card } from '../../components/ui/Card'
 import { Checkbox } from '../../components/ui/Checkbox'
@@ -119,6 +120,7 @@ const EMPTY: ExerciseInput = {
   equipment: [],
   level: 'beginner',
   contraindications: [],
+  caution: null,
   is_active: true,
 }
 
@@ -249,6 +251,15 @@ function ExerciseFormModal({ exercise, onClose }: { exercise: Exercise | null; o
           options={INJURIES.map((i) => ({ value: i, label: t(`exercise.injuries.${i}`) }))}
           error={fieldError('contraindications')}
         />
+        <Textarea
+          label={t('exercise.fields.caution')}
+          hint={t('admin.exercises.cautionHint')}
+          value={form.caution ?? ''}
+          maxLength={200}
+          rows={2}
+          onChange={(e) => set('caution', e.target.value)}
+          error={fieldError('caution')}
+        />
         {current ? (
           <ExerciseMediaFields exercise={current} onChange={setCurrent} />
         ) : (
@@ -285,6 +296,7 @@ const FIELDS = [
   'equipment',
   'level',
   'contraindications',
+  'caution',
 ]
 
 function hasKnownField(error: ApiError) {

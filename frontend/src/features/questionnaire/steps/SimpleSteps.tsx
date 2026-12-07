@@ -1,6 +1,7 @@
 import { Clock } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { Alert } from '../../../components/ui/Alert'
 import { ChoiceGroup, MultiChoice } from '../../../components/ui/ChoiceGroup'
 import {
   CARDIO_PREFERENCES,
@@ -217,6 +218,9 @@ export function TrainingStep(props: StepProps) {
             label: t(`exercise.equipment.${v}`),
           }))}
         />
+      )}
+      {location === 'home' && !LOCATION_EQUIPMENT.home.optional.some((e) => equipment.includes(e)) && (
+        <Alert tone="info">{t('questionnaire.training.noEquipment')}</Alert>
       )}
       <MultiChoice<Injury>
         label={t('questionnaire.training.injuries')}

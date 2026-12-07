@@ -70,6 +70,7 @@ describe('Admin → Exercícios', () => {
         name: 'Ombro',
       }),
     )
+    await user.type(within(dialog).getByLabelText('Segurança'), 'Mantenha o quadril alinhado.')
     await user.click(within(dialog).getByRole('button', { name: 'Salvar' }))
 
     expect(await screen.findByText('Exercício criado.')).toBeInTheDocument()
@@ -81,6 +82,7 @@ describe('Admin → Exercícios', () => {
       equipment: [],
       level: 'intermediate',
       contraindications: ['shoulder'],
+      caution: 'Mantenha o quadril alinhado.',
       is_active: true,
     })
     // It stays open as an edit, so the image can be sent right away.

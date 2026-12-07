@@ -146,6 +146,27 @@ class WorkoutPlanGeneratorTest extends TestCase
         $this->assertTrue($equipment->contains('barbell'));
     }
 
+    public function test_home_without_equipment_still_trains_the_back_on_pull_days(): void
+    {
+        $this->seedCatalog();
+        foreach ([5, 6] as $frequency) {
+            foreach (['beginner', 'advanced'] as $experience) {
+                $plan = $this->build([
+                    'training_location' => 'home', 'equipment' => [], 'experience' => $experience, 'session_minutes' => 30,
+                    'training_days' => array_slice(self::ALL_DAYS, 0, $frequency),
+                ]);
+                foreach ($plan['days'] as $day) {
+                    if (! str_starts_with($day['name'], 'Puxar')) {
+                        continue;
+                    }
+                    $patterns = array_map(fn ($e) => $e['exercise']->movement_pattern, $day['exercises']);
+                    $this->assertContains('horizontal_pull', $patterns, "{$frequency}× {$experience} {$day['name']}");
+                    $this->assertNotSame(['core'], array_values(array_unique($patterns)));
+                }
+            }
+        }
+    }
+
     public function test_injuries_exclude_contraindicated_exercises(): void
     {
         $this->seedCatalog();

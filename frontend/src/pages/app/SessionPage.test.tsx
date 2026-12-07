@@ -56,6 +56,19 @@ describe('Treino → Sessão ativa', () => {
     expect(screen.queryByLabelText('Série 3 · Reps')).not.toBeInTheDocument()
   })
 
+  it('shows the safety note of the exercise', async () => {
+    const day = trainingDay()
+    day.exercises[0] = {
+      ...day.exercises[0],
+      exercise: { ...day.exercises[0].exercise, caution: 'Use uma mesa firme.' },
+    }
+    setup('/treino/sessao?dia=11', {
+      'GET /api/workout-plans/current': { body: { data: fullPlan({ days: [day] }) } },
+    })
+
+    expect(await screen.findByText('Use uma mesa firme.')).toBeInTheDocument()
+  })
+
   it('checking a set starts the rest timer, which can be extended or skipped', async () => {
     const { user } = setup()
 

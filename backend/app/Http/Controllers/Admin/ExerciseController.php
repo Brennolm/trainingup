@@ -73,6 +73,7 @@ class ExerciseController extends Controller
     private function clean(array $data): array
     {
         $data['name'] = trim($data['name']);
+        $data['caution'] = trim($data['caution'] ?? '') ?: null;
         foreach (['secondary_muscles', 'equipment', 'contraindications'] as $list) {
             $data[$list] = array_values($data[$list]);
         }

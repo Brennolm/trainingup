@@ -1,6 +1,13 @@
 # Changelog
 
-**Fase atual:** 8 — Treino; etapas 8.1 a 8.7 publicadas (8.4 a 8.7 em 2026-12-07; imagens da 8.1 em validação por um profissional). Próximo passo: ver a SPEC (fase 9). Pendente: decisão do dia "Puxar" em casa só com peso do corpo. Fases 3 a 7 publicadas em 2026-11-22.
+**Fase atual:** 8 — Treino; etapas 8.1 a 8.7 publicadas (8.4 a 8.7 em 2026-12-07; imagens da 8.1 em validação por um profissional). Ajuste do dia "Puxar" em casa pronto localmente. Próxima: fase 9 (Peso e medidas). Fases 3 a 7 publicadas em 2026-11-22.
+
+## 2026-12-08
+- Ajuste da fase 8 — dia "Puxar" em casa sem equipamento (local, não publicado):
+  - 3 exercícios novos sem equipamento: remada invertida embaixo da mesa, remada com toalha na porta e elevação em Y deitado no chão (a base vai para 166). Os planos de 5× e 6× de quem treina em casa sem equipamento passam a ter costas no dia Puxar.
+  - Nota de segurança por exercício ("Segurança"): campo no admin, mostrada na biblioteca e na sessão de treino.
+  - Questionário → Treino: em casa sem equipamento marcado, sugere um elástico ou barra fixa de porta.
+  - Banco: `exercises.caution`. Testes: 214 no backend, 212 no frontend.
 
 ## 2026-12-07
 - Fases 8.4 a 8.7 — Meu plano, registro, offline e histórico (feitas juntas a pedido do Brenno; testadas pelo Brenno localmente; publicadas em 2026-12-07):

@@ -150,7 +150,10 @@ describe('Questionário', () => {
     await tick(user, /equipamentos você tem/, 'Polia')
     await pick(user, /Onde você vai treinar/, /Em casa/)
     expect(within(group(/equipamentos você tem/)).queryByRole('checkbox', { name: 'Polia' })).toBeNull()
+    // At home with nothing ticked: suggests a band or a pull-up bar (back training is limited).
+    expect(screen.getByText(/Um elástico ou uma barra fixa de porta custam pouco/)).toBeInTheDocument()
     await tick(user, /equipamentos você tem/, 'Elástico')
+    expect(screen.queryByText(/Um elástico ou uma barra fixa de porta custam pouco/)).not.toBeInTheDocument()
     await tick(user, /equipamentos você tem/, 'Halteres')
     await tick(user, /lesão ou limitação/, 'Joelho')
     await tick(user, /lesão ou limitação/, 'Ombro')

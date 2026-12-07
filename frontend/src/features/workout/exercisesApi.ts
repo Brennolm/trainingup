@@ -12,6 +12,8 @@ export type Exercise = {
   equipment: Equipment[]
   level: Level
   contraindications: Injury[]
+  /** Safety note shown with the exercise (e.g. "use a firm table"). */
+  caution: string | null
   /** Example image, start and end positions side by side (null until there is one). */
   image_url: string | null
   is_active: boolean

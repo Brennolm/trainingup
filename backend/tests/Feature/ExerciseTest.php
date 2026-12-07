@@ -69,6 +69,8 @@ class ExerciseTest extends TestCase
         $this->assertSame(['knee', 'hip', 'lower_back'], $squat->contraindications);
         $this->assertSame([], Exercise::where('slug', 'prancha')->first()->contraindications);
         $this->assertSame([], Exercise::where('slug', 'flexao')->first()->equipment);
+        $this->assertNull($squat->caution);
+        $this->assertStringContainsString('mesa firme', Exercise::where('slug', 'remada-invertida-mesa')->first()->caution);
 
         // Every movement pattern has exercises for the generator (8.3).
         foreach (ExerciseOptions::PATTERNS as $pattern) {
@@ -195,6 +197,27 @@ class ExerciseTest extends TestCase
             'equipment' => [],
             'contraindications' => [],
         ]))->assertCreated()->assertJsonPath('data.equipment', []);
+    }
+
+    public function test_admin_sets_and_clears_the_safety_note(): void
+    {
+        $admin = User::factory()->create(['role' => Role::Admin]);
+        $exercise = $this->exercise(['slug' => 'remada', 'name' => 'Remada']);
+
+        $this->actingAs($admin)->putJson("/api/admin/exercises/{$exercise->id}", $this->payload([
+            'name' => 'Remada', 'caution' => '  Use uma mesa firme.  ',
+        ]))->assertOk()->assertJsonPath('data.caution', 'Use uma mesa firme.');
+
+        $this->actingAs(User::factory()->create())->getJson('/api/exercises')
+            ->assertJsonPath('data.0.caution', 'Use uma mesa firme.');
+
+        $this->actingAs($admin)->putJson("/api/admin/exercises/{$exercise->id}", $this->payload([
+            'name' => 'Remada', 'caution' => '   ',
+        ]))->assertOk()->assertJsonPath('data.caution', null);
+
+        $this->putJson("/api/admin/exercises/{$exercise->id}", $this->payload([
+            'name' => 'Remada', 'caution' => str_repeat('a', 201),
+        ]))->assertJsonValidationErrors('caution');
     }
 
     public function test_admin_edits_and_deactivates_an_exercise(): void

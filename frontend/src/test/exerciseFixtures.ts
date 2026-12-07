@@ -11,6 +11,7 @@ export function makeExercise(overrides: Partial<Exercise> = {}): Exercise {
     equipment: ['dumbbell', 'bench'],
     level: 'beginner',
     contraindications: ['shoulder'],
+    caution: null,
     image_url: null,
     is_active: true,
     ...overrides,

@@ -1,4 +1,4 @@
-﻿slug;name;primary_muscle;secondary_muscles;movement_pattern;equipment;level;contraindications
+﻿slug;name;primary_muscle;secondary_muscles;movement_pattern;equipment;level;contraindications;caution
 supino-reto-barra;Supino reto com barra;chest;triceps|shoulders;horizontal_push;barbell|bench;beginner;shoulder|elbow|wrist
 supino-inclinado-barra;Supino inclinado com barra;chest;shoulders|triceps;horizontal_push;barbell|bench;intermediate;shoulder|elbow|wrist
 supino-declinado-barra;Supino declinado com barra;chest;triceps;horizontal_push;barbell|bench;intermediate;shoulder|wrist
@@ -162,3 +162,6 @@ rotacao-russa;Rotação russa (russian twist);abs;;core;;intermediate;lower_back
 lenhador-polia;Lenhador na polia (wood chop);abs;shoulders;core;cable;intermediate;lower_back
 flexao-lateral-halter;Flexão lateral com halter;abs;;core;dumbbell;beginner;lower_back
 caminhada-peso-unilateral;Caminhada com peso de um lado (suitcase carry);abs;forearms;core;dumbbell;beginner;lower_back
+remada-invertida-mesa;Remada invertida embaixo da mesa;back;biceps|abs;horizontal_pull;;beginner;shoulder;Use uma mesa firme e pesada, que não tombe nem deslize. Teste antes de pendurar o peso do corpo.
+remada-toalha-porta;Remada com toalha na porta;back;biceps;horizontal_pull;;beginner;;Com a porta fechada e trancada, passe a toalha pelas duas maçanetas e fique do lado em que a porta abre para longe de você.
+elevacao-y-deitado;Elevação em Y deitado no chão;back;shoulders;isolation;;beginner;shoulder;

@@ -22,6 +22,7 @@ class ExerciseResource extends JsonResource
             'equipment' => $this->equipment,
             'level' => $this->level,
             'contraindications' => $this->contraindications,
+            'caution' => $this->caution,
             'image_url' => ExerciseMedia::url($this->image_path),
             'is_active' => $this->is_active,
         ];

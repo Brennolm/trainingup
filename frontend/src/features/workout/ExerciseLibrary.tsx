@@ -177,6 +177,14 @@ function ExerciseItem({ exercise: e }: { exercise: Exercise }) {
                   {e.secondary_muscles.map((m) => t(`exercise.muscles.${m}`)).join(', ')}
                 </Detail>
               )}
+              {e.caution && (
+                <div className="bg-warning/10 text-text mt-1 flex gap-2 rounded-xl p-3">
+                  <TriangleAlert className="text-warning mt-0.5 size-4 shrink-0" aria-hidden />
+                  <p>
+                    <span className="font-semibold">{t('exercise.fields.caution')}:</span> {e.caution}
+                  </p>
+                </div>
+              )}
               {e.contraindications.length > 0 && (
                 <div className="bg-warning/10 text-text mt-1 flex gap-2 rounded-xl p-3">
                   <TriangleAlert className="text-warning mt-0.5 size-4 shrink-0" aria-hidden />

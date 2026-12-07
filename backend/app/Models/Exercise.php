@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Model;
 /** SPEC 4/5.5: an exercise of the base (no user-made exercises, SPEC 8). */
 #[Fillable([
     'slug', 'name', 'primary_muscle', 'secondary_muscles', 'movement_pattern', 'equipment', 'level',
-    'contraindications', 'image_path', 'is_active',
+    'contraindications', 'caution', 'image_path', 'is_active',
 ])]
 class Exercise extends Model
 {

@@ -78,6 +78,16 @@ describe('Treino → Exercícios', () => {
     )
   })
 
+  it('shows the safety note in the details', async () => {
+    const { user } = await openLibrary([
+      makeExercise({ id: 9, name: 'Remada invertida embaixo da mesa', caution: 'Use uma mesa firme.' }),
+    ])
+
+    await user.click(await screen.findByRole('button', { name: /Remada invertida embaixo da mesa/ }))
+    expect(screen.getByText('Use uma mesa firme.')).toBeInTheDocument()
+    expect(screen.getByText('Segurança:')).toBeInTheDocument()
+  })
+
   it('shows the example image in the details, and nothing when there is none', async () => {
     const { user } = await openLibrary([
       { ...sampleExercises[0], image_url: 'https://api.example.com/a.jpg' },

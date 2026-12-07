@@ -828,7 +828,8 @@
       "injuries": "Tem alguma lesão ou limitação?",
       "injuriesHint": "Opcional. Os exercícios que forçam essas regiões ficam fora do seu treino.",
       "cardio": "Quer incluir cardio?",
-      "cardioPreference": "Qual cardio você prefere?"
+      "cardioPreference": "Qual cardio você prefere?",
+      "noEquipment": "Sem equipamento, o treino de costas fica com exercícios improvisados (mesa, toalha na porta). Um elástico ou uma barra fixa de porta custam pouco e ampliam bastante as opções."
     },
     "diet": {
       "restrictions": "Você segue alguma destas restrições?",
@@ -1274,7 +1275,8 @@
         "unreadable": "Não foi possível ler esta imagem. Tente outro arquivo.",
         "imageSaved": "Imagem enviada.",
         "imageRemoved": "Imagem removida."
-      }
+      },
+      "cautionHint": "Opcional, até 200 caracteres. Aparece na biblioteca e no treino (ex.: \"Use uma mesa firme\")."
     },
     "templates": {
       "title": "Moldes de treino",
@@ -1315,7 +1317,8 @@
       "pattern": "Padrão de movimento",
       "equipment": "Equipamentos",
       "level": "Nível",
-      "contraindications": "Contraindicações"
+      "contraindications": "Contraindicações",
+      "caution": "Segurança"
     },
     "muscles": {
       "chest": "Peito",

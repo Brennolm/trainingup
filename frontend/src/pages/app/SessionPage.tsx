@@ -1,5 +1,16 @@
 import { useQueryClient } from '@tanstack/react-query'
-import { Check, ChevronLeft, ChevronRight, Clock, Plus, Timer, TrendingUp, Trophy, X } from 'lucide-react'
+import {
+  Check,
+  ChevronLeft,
+  ChevronRight,
+  Clock,
+  Plus,
+  Timer,
+  TrendingUp,
+  TriangleAlert,
+  Trophy,
+  X,
+} from 'lucide-react'
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Navigate, useNavigate, useSearchParams } from 'react-router'
@@ -565,6 +576,14 @@ function ExerciseCard({
         </div>
       </div>
 
+      {item.exercise.caution && (
+        <p className="bg-warning/10 flex gap-2 rounded-xl p-3 text-sm">
+          <TriangleAlert className="text-warning mt-0.5 size-4 shrink-0" aria-hidden />
+          <span>
+            <span className="font-semibold">{t('exercise.fields.caution')}:</span> {item.exercise.caution}
+          </span>
+        </p>
+      )}
       <div className="bg-surface-2 grid gap-1 rounded-xl p-3 text-sm">
         <span className="text-muted text-xs font-semibold uppercase">{t('workout.session.lastTime')}</span>
         {item.last ? (
