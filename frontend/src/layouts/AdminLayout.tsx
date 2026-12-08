@@ -1,4 +1,13 @@
-import { ArrowLeft, BarChart3, BellRing, Dumbbell, ListOrdered, SlidersHorizontal, Users } from 'lucide-react'
+import {
+  ArrowLeft,
+  BarChart3,
+  BellRing,
+  Dumbbell,
+  ListOrdered,
+  Ruler,
+  SlidersHorizontal,
+  Users,
+} from 'lucide-react'
 import { Navigate, Outlet } from 'react-router'
 import type { NavItem } from '../components/navigation/navItems'
 import { AccountThemeSync } from '../features/auth/AccountThemeSync'
@@ -12,6 +21,7 @@ const ADMIN_NAV_ITEMS: NavItem[] = [
   { to: ROUTES.adminAlerts, labelKey: 'admin.nav.alerts', icon: BellRing },
   { to: ROUTES.adminExercises, labelKey: 'admin.nav.exercises', icon: Dumbbell },
   { to: ROUTES.adminTemplates, labelKey: 'admin.nav.templates', icon: ListOrdered },
+  { to: ROUTES.adminMeasurements, labelKey: 'admin.nav.measurements', icon: Ruler },
   { to: ROUTES.adminSettings, labelKey: 'admin.nav.settings', icon: SlidersHorizontal },
   { to: ROUTES.today, labelKey: 'admin.nav.backToApp', icon: ArrowLeft },
 ]

@@ -138,3 +138,55 @@ describe('plan copy and session draft', () => {
     expect(await planCache.load(USER)).toBeUndefined()
   })
 })
+
+describe('offline outbox: body weight and measurements (phase 9)', () => {
+  const weight = (date: string, weightKg: number | null): OutboxItem => ({
+    kind: 'weight',
+    id: `weight:${date}`,
+    date,
+    weightKg,
+  })
+  const measures = (date: string, values: Record<string, number | null>): OutboxItem => ({
+    kind: 'measurements',
+    id: `measurements:${date}`,
+    date,
+    values,
+  })
+
+  it('a newer change of the same day replaces (weight) or folds into (measurements) the queued one', async () => {
+    mockApi({
+      'PUT /api/body-weights/*': { network: true },
+      'PUT /api/body-measurements/*': { network: true },
+    })
+    await enqueue(USER, weight('2026-12-07', 80))
+    await enqueue(USER, measures('2026-12-07', { '1': 84, '3': 35 }))
+    await enqueue(USER, weight('2026-12-07', 79.5))
+    await enqueue(USER, measures('2026-12-07', { '3': null, '4': 100 }))
+
+    expect(await outboxItems(USER)).toEqual([
+      weight('2026-12-07', 79.5),
+      measures('2026-12-07', { '1': 84, '3': null, '4': 100 }),
+    ])
+  })
+
+  it('sends weights, deletions and measurements to their endpoints by day', async () => {
+    const { calls } = mockApi({
+      'PUT /api/body-weights/*': { body: { data: {} } },
+      'DELETE /api/body-weights/*': { body: {} },
+      'PUT /api/body-measurements/*': { body: { data: {} } },
+    })
+
+    await enqueue(USER, weight('2026-12-06', 80.2))
+    await enqueue(USER, weight('2026-12-05', null))
+    await enqueue(USER, measures('2026-12-06', { '1': 84 }))
+
+    expect(calls.map((c) => `${c.method} ${c.path}`)).toEqual([
+      'PUT /api/body-weights/2026-12-06',
+      'DELETE /api/body-weights/2026-12-05',
+      'PUT /api/body-measurements/2026-12-06',
+    ])
+    expect(calls[0].body).toEqual({ weight_kg: 80.2 })
+    expect(calls[2].body).toEqual({ values: { '1': 84 } })
+    expect(await ids()).toEqual([])
+  })
+})

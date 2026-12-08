@@ -1011,7 +1011,8 @@
       "settings": "Parâmetros",
       "backToApp": "App",
       "exercises": "Exercícios",
-      "templates": "Moldes"
+      "templates": "Moldes",
+      "measurements": "Medidas"
     },
     "impersonation": {
       "barLabel": "Acesso de suporte",
@@ -1318,6 +1319,21 @@
       "fixErrors": "Corrija os campos destacados.",
       "nameRequired": "Dê um nome ao dia.",
       "isolationMuscle": "Escolha o grupo muscular da vaga de isolado."
+    },
+    "measurements": {
+      "title": "Medidas corporais",
+      "intro": "As medidas que as pessoas podem lançar em Progresso → Medidas, nesta ordem. Uma medida desativada some do formulário, mas quem já lançou continua vendo o histórico dela.",
+      "add": "Nova medida",
+      "editTitle": "Editar medida",
+      "name": "Nome",
+      "nameHint": "Como aparece no app. Ex.: Panturrilha, Braço direito.",
+      "nameRequired": "Informe o nome da medida.",
+      "active": "Ativa (aparece no formulário)",
+      "inactive": "Desativada",
+      "inactiveHint": "Desativar não apaga nada: o histórico de quem já lançou esta medida continua lá.",
+      "moveUp": "Subir {{name}}",
+      "moveDown": "Descer {{name}}",
+      "edit": "Editar {{name}}"
     }
   },
   "exercise": {
@@ -1555,8 +1571,8 @@
       "hours": "{{hours}} h {{minutes}} min"
     },
     "sync": {
-      "pending_one": "{{count}} registro de treino aguardando internet para ser enviado.",
-      "pending_other": "{{count}} registros de treino aguardando internet para serem enviados."
+      "pending_one": "{{count}} registro aguardando internet para ser enviado.",
+      "pending_other": "{{count}} registros aguardando internet para serem enviados."
     },
     "history": {
       "view": "Mostrar",
@@ -1595,6 +1611,88 @@
       "tipBest": "Melhor série: {{value}}",
       "showTable": "Ver em tabela",
       "showChart": "Ver gráfico"
+    }
+  },
+  "progress": {
+    "tabs": {
+      "weight": "Peso",
+      "measurements": "Medidas",
+      "loads": "Cargas"
+    },
+    "date": "Data",
+    "save": "Salvar",
+    "update": "Atualizar",
+    "remove": "Excluir",
+    "entries": "Lançamentos",
+    "showMore": "Mostrar mais",
+    "editEntry": "Editar o lançamento de {{date}}",
+    "removeEntry": "Excluir o lançamento de {{date}}",
+    "noneInPeriod": "Nenhum lançamento neste período.",
+    "offline": "Sem internet: mostrando a última cópia salva no aparelho. O que você lançar agora é enviado quando a conexão voltar.",
+    "errors": {
+      "date": "Escolha uma data até hoje."
+    },
+    "period": {
+      "30": "30 dias",
+      "90": "90 dias",
+      "365": "1 ano",
+      "label": "Período",
+      "all": "Tudo"
+    },
+    "chart": {
+      "date": "Data",
+      "tipTrend": "Média de 7 dias: {{value}}",
+      "showTable": "Ver em tabela",
+      "showChart": "Ver gráfico"
+    },
+    "weight": {
+      "formTitle": "Lançar peso",
+      "label": "Peso",
+      "replaces": "Já há {{value}} nesta data: salvar substitui.",
+      "saved": "Peso salvo: {{value}}.",
+      "removed": "Lançamento excluído.",
+      "empty": "Lance seu peso para acompanhar a evolução. Pesar-se sempre no mesmo horário (de manhã, em jejum) deixa a comparação mais justa.",
+      "current": "Atual",
+      "average": "Média de 7 dias",
+      "averageHint": "Suaviza a variação do dia a dia",
+      "change": "Variação total",
+      "since": "desde {{date}}",
+      "firstOnly": "primeiro lançamento",
+      "daily": "Peso do dia",
+      "chartTitle": "Evolução do peso ({{unit}})",
+      "chartLabel_one": "Gráfico do peso: {{count}} lançamento e a média de 7 dias",
+      "chartLabel_other": "Gráfico do peso: {{count}} lançamentos e a média de 7 dias",
+      "listLabel": "Pesos lançados",
+      "removeTitle": "Excluir este peso?",
+      "removeText": "{{value}} em {{date}}.",
+      "errors": {
+        "required": "Informe o peso.",
+        "range": "Informe um peso entre {{min}} e {{max}} {{unit}}."
+      }
+    },
+    "measurements": {
+      "formTitle": "Lançar medidas",
+      "formHint": "Opcional. Preencha só as que quiser; meça sempre no mesmo ponto do corpo.",
+      "saved": "Medidas salvas.",
+      "removed": "Lançamento excluído.",
+      "nothing": "Preencha pelo menos uma medida.",
+      "range": "Entre {{min}} e {{max}} {{unit}}.",
+      "empty": "Nenhuma medida lançada ainda. Cintura, braço e coxa ajudam a ver mudanças que a balança não mostra.",
+      "chartTitle": "Evolução por medida",
+      "measure": "Medida",
+      "latest": "Última",
+      "chartLabel_one": "Gráfico de {{name}}: {{count}} lançamento",
+      "chartLabel_other": "Gráfico de {{name}}: {{count}} lançamentos",
+      "listLabel": "Medidas lançadas",
+      "removeTitle": "Excluir as medidas deste dia?",
+      "removeText": "Todas as medidas de {{date}}."
+    },
+    "today": {
+      "title": "Peso de hoje",
+      "label": "Seu peso hoje",
+      "previous": "Último: {{value}}",
+      "change": "Alterar",
+      "seeProgress": "Ver evolução"
     }
   },
   "pagination": {

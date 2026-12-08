@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\AdminImpersonationLog;
+use App\Models\BodyMeasurement;
+use App\Models\BodyWeight;
 use App\Models\CardioLog;
 use App\Models\Consent;
 use App\Models\HealthScreeningRectification;
@@ -124,6 +126,15 @@ class AccountController extends Controller
                 ->map(fn (CardioLog $c) => [
                     ...WorkoutSessionController::cardio($c),
                     'workout_session_id' => $c->workout_session_id,
+                ]),
+            // Body weight and measurements (phase 9), metric, by day.
+            'body_weights' => $user->bodyWeights()->orderBy('measured_on')->get()
+                ->map(fn (BodyWeight $w) => $w->toApi()),
+            'body_measurements' => $user->bodyMeasurements()->with('type')->orderBy('measured_on')->get()
+                ->map(fn (BodyMeasurement $m) => [
+                    'date' => $m->measured_on->toDateString(),
+                    'measurement' => $m->type->name,
+                    'value_cm' => $m->value_cm,
                 ]),
         ];
 

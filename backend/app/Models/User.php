@@ -109,6 +109,18 @@ class User extends Authenticatable
         return $this->hasMany(CardioLog::class);
     }
 
+    /** @return HasMany<BodyWeight, $this> */
+    public function bodyWeights(): HasMany
+    {
+        return $this->hasMany(BodyWeight::class);
+    }
+
+    /** @return HasMany<BodyMeasurement, $this> */
+    public function bodyMeasurements(): HasMany
+    {
+        return $this->hasMany(BodyMeasurement::class);
+    }
+
     /** The plan in use (generated or manual), if any. */
     public function activeWorkoutPlan(): ?WorkoutPlan
     {

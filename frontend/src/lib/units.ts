@@ -32,6 +32,22 @@ export function formatWeight(kg: number, unit: WeightUnit, locale = 'pt-BR'): st
   return `${new Intl.NumberFormat(locale, { maximumFractionDigits: 1 }).format(value)} ${unit}`
 }
 
+export const cmToIn = (cm: number) => cm / CM_PER_INCH
+export const inToCm = (inches: number) => inches * CM_PER_INCH
+
+/** A weight in the person's unit, as a number ("kg" stays, "lb" converts). */
+export const weightValue = (kg: number, unit: WeightUnit) => (unit === 'lb' ? kgToLb(kg) : kg)
+
+/** Body measurements (phase 9) use plain inches when the person picked ft/in. */
+export const measureUnit = (unit: LengthUnit) => (unit === 'ft_in' ? 'in' : 'cm')
+export const measureValue = (cm: number, unit: LengthUnit) => (unit === 'ft_in' ? cmToIn(cm) : cm)
+
+/** "84,5 cm" or "33,3 in". */
+export function formatMeasure(cm: number, unit: LengthUnit, locale = 'pt-BR'): string {
+  const value = new Intl.NumberFormat(locale, { maximumFractionDigits: 1 }).format(measureValue(cm, unit))
+  return `${value} ${measureUnit(unit)}`
+}
+
 /** "175 cm" or "5′ 9″". */
 export function formatLength(cm: number, unit: LengthUnit, locale = 'pt-BR'): string {
   if (unit === 'ft_in') {

@@ -116,9 +116,7 @@ describe('Treino → Meu plano', () => {
 
     await user.click((await dayCard()).getByRole('button', { name: 'Treino feito' }))
 
-    expect(
-      await screen.findByText('1 registro de treino aguardando internet para ser enviado.'),
-    ).toBeInTheDocument()
+    expect(await screen.findByText('1 registro aguardando internet para ser enviado.')).toBeInTheDocument()
     const queued = await outboxItems(ana.id)
     expect(queued).toHaveLength(1)
     expect(queued[0]).toMatchObject({ kind: 'session', payload: { source: 'quick_check' } })

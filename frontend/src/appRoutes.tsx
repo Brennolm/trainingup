@@ -4,6 +4,7 @@ import { AdminLayout } from './layouts/AdminLayout'
 import { AppLayout } from './layouts/AppLayout'
 import { AdminAlertsPage } from './pages/admin/AdminAlertsPage'
 import { AdminExercisesPage } from './pages/admin/AdminExercisesPage'
+import { AdminMeasurementTypesPage } from './pages/admin/AdminMeasurementTypesPage'
 import { AdminMetricsPage } from './pages/admin/AdminMetricsPage'
 import { AdminSettingsPage } from './pages/admin/AdminSettingsPage'
 import { AdminUsersPage } from './pages/admin/AdminUsersPage'
@@ -13,6 +14,7 @@ import { AppSoonPage } from './pages/app/AppSoonPage'
 import { ConsentsPage } from './pages/app/ConsentsPage'
 import { MyDataPage, MyDataSectionPage } from './pages/app/MyDataPage'
 import { ProfilePage } from './pages/app/ProfilePage'
+import { ProgressPage } from './pages/app/ProgressPage'
 import { QuestionnairePage } from './pages/app/QuestionnairePage'
 import { TodayPage } from './pages/app/TodayPage'
 import { WorkoutPage } from './pages/app/WorkoutPage'
@@ -64,7 +66,7 @@ export const routes: RouteObject[] = [
                   { path: ROUTES.workout, element: <WorkoutPage /> },
                   { path: ROUTES.manualPlan, element: <ManualPlanPage /> },
                   { path: ROUTES.diet, element: <AppSoonPage titleKey="nav.diet" /> },
-                  { path: ROUTES.progress, element: <AppSoonPage titleKey="nav.progress" /> },
+                  { path: ROUTES.progress, element: <ProgressPage /> },
                   { path: ROUTES.profile, element: <ProfilePage /> },
                   { path: ROUTES.consents, element: <ConsentsPage /> },
                   { path: ROUTES.questionnaire, element: <QuestionnairePage /> },
@@ -82,6 +84,7 @@ export const routes: RouteObject[] = [
                   { path: ROUTES.adminAlerts, element: <AdminAlertsPage /> },
                   { path: ROUTES.adminExercises, element: <AdminExercisesPage /> },
                   { path: ROUTES.adminTemplates, element: <AdminWorkoutTemplatesPage /> },
+                  { path: ROUTES.adminMeasurements, element: <AdminMeasurementTypesPage /> },
                   { path: ROUTES.adminSettings, element: <AdminSettingsPage /> },
                 ],
               },

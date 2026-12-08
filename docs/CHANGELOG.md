@@ -1,8 +1,17 @@
 # Changelog
 
-**Fase atual:** 8 — Treino; etapas 8.1 a 8.7 publicadas (8.4 a 8.7 em 2026-12-07; imagens da 8.1 em validação por um profissional). Card "Treino do dia" no Hoje publicado (adiantado da fase 11). Próxima: fase 9 (Peso e medidas). Fases 3 a 7 publicadas em 2026-11-22.
+**Fase atual:** 9 — Peso e medidas, publicada em 2026-12-08 (testada pelo Brenno localmente). Fase 8 publicada (imagens da 8.1 em validação por um profissional). Próxima: fase 10 (Dieta). Fases 3 a 7 publicadas em 2026-11-22.
 
 ## 2026-12-08
+- Fase 9 — Peso e medidas (publicada em 2026-12-08; testada pelo Brenno localmente):
+  - **Progresso** (`/progresso`) com as abas Peso, Medidas e Cargas (a mesma evolução de cargas de Treino → Histórico). Consistência fica para a fase 11.
+  - **Peso:** lançar o peso de um dia (hoje por padrão; um por dia, salvar de novo substitui), na unidade da pessoa (kg ou lb). Resumo com peso atual, média de 7 dias e variação total desde o primeiro lançamento. Gráfico com a média móvel de 7 dias em destaque (linha) e o peso de cada dia (pontos), eixo por data, período de 30 dias, 90 dias, 1 ano ou tudo, detalhes ao tocar num ponto e opção de ver em tabela. Lista dos lançamentos com editar e excluir.
+  - **Medidas (opcional):** lançar as medidas de um dia (só as preenchidas; esvaziar uma remove), em cm ou em polegadas para quem usa ft/in. Gráfico e variação por medida, lista por dia com editar e excluir.
+  - **Hoje → Peso de hoje:** lançamento rápido, com o último peso como referência; depois mostra o peso do dia com "Alterar" e "Ver evolução".
+  - **Sem internet:** peso e medidas entram na mesma fila do treino (aparecem na hora e são enviados quando a conexão volta; o aviso de pendências agora diz "registros", sem "de treino"). Os dados ficam salvos no aparelho e abrem offline, com aviso.
+  - **Admin → Medidas** (`/admin/medidas`): criar, renomear, ordenar (subir/descer) e desativar medidas. Começa com as 6 da SPEC (cintura, pescoço, braço, peito, quadril, coxa). Na barra inferior do celular, o menu do admin (8 itens) rola para o lado.
+  - Ver como usuário: Peso e Medidas aparecem sem os formulários e botões de ação. Exportar dados inclui pesos e medidas; excluir a conta apaga tudo.
+  - API: `GET /api/body-weights`, `PUT|DELETE /api/body-weights/{data}`, `GET /api/body-measurements`, `PUT /api/body-measurements/{data}`, `GET|POST /api/admin/measurement-types`, `PUT /api/admin/measurement-types/{id}`, `PUT /api/admin/measurement-types/order`. Banco: `measurement_types`, `body_weights`, `body_measurements`. Testes: 226 no backend, 247 no frontend.
 - Hoje → card "Treino do dia" (adiantado da fase 11 a pedido do Brenno; publicado em 2026-12-08):
   - Com plano: o treino do dia da semana (nome e lista de exercícios como no Meu plano, "Iniciar treino" e "Treino feito") no lugar de "Respostas salvas". Já treinou hoje (inclusive check feito sem internet): "Treino de hoje feito!". Sessão em andamento no aparelho: "Continuar treino". Dia sem treino: descanso e o próximo treino da semana. Ficha sem dias da semana: escolher qual treino iniciar.
   - Testes: 214 no backend, 221 no frontend.

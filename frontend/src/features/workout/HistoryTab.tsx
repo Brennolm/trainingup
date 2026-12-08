@@ -35,7 +35,7 @@ export function HistoryTab() {
           { value: 'loads', label: t('workout.history.loads') },
         ]}
       />
-      {view === 'sessions' ? <Sessions /> : <Loads />}
+      {view === 'sessions' ? <Sessions /> : <LoadProgress />}
     </div>
   )
 }
@@ -267,8 +267,11 @@ function SessionDetailModal({ id, unit, onClose }: { id: string; unit: WeightUni
   )
 }
 
-/** Load progress (phase 8.7): pick an exercise → heaviest load per session + personal records. */
-function Loads() {
+/**
+ * Load progress (phase 8.7): pick an exercise → heaviest load per session + personal records.
+ * Also the Cargas tab of Progresso (phase 9).
+ */
+export function LoadProgress() {
   const { t } = useTranslation()
   const { data: user } = useMe()
   const unit: WeightUnit = user?.preferences.weight_unit ?? 'kg'

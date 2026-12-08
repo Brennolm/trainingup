@@ -30,4 +30,5 @@ export const ROUTES = {
   adminSettings: '/admin/parametros',
   adminExercises: '/admin/exercicios',
   adminTemplates: '/admin/moldes-de-treino',
+  adminMeasurements: '/admin/medidas',
 } as const

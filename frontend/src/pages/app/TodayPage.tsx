@@ -7,6 +7,7 @@ import { useMe } from '../../features/auth/useAuth'
 import { BlockedNotice } from '../../features/questionnaire/BlockedNotice'
 import { SECTIONS } from '../../features/questionnaire/options'
 import { useQuestionnaire } from '../../features/questionnaire/questionnaireApi'
+import { TodayWeightCard } from '../../features/progress/TodayWeightCard'
 import { PendingSyncNotice } from '../../features/workout/PendingSyncNotice'
 import { TodayWorkoutCard } from '../../features/workout/TodayWorkoutCard'
 import { useCurrentPlan } from '../../features/workout/usePlan'
@@ -62,7 +63,8 @@ function QuestionnaireCard({ hasPlan }: { hasPlan: boolean }) {
   )
 }
 
-// "Hoje": greeting, today's workout (brought forward from phase 11) and the questionnaire status.
+// "Hoje": greeting, today's workout (brought forward from phase 11), the questionnaire status and
+// today's weight (phase 9).
 export function TodayPage() {
   const { t, i18n } = useTranslation()
   const { data: user } = useMe()
@@ -90,6 +92,7 @@ export function TodayPage() {
       <PendingSyncNotice />
       {current && <TodayWorkoutCard plan={current} />}
       {(plan.data || plan.isError) && <QuestionnaireCard hasPlan={current !== null} />}
+      <TodayWeightCard />
     </div>
   )
 }

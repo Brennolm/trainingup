@@ -1,4 +1,4 @@
-import { screen, within } from '@testing-library/react'
+import { screen, waitFor, within } from '@testing-library/react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { draftStore, outboxItems } from '../../features/workout/offline'
 import type { WorkoutPlan } from '../../features/workout/workoutPlansApi'
@@ -81,7 +81,7 @@ describe('Hoje → Treino do dia', () => {
 
     expect(await screen.findByRole('heading', { name: 'Treino de hoje feito!' })).toBeInTheDocument()
     expect(await outboxItems(ana.id)).toHaveLength(1)
-    expect(screen.getByText(/1 registro de treino aguardando internet/)).toBeInTheDocument()
+    expect(screen.getByText(/1 registro aguardando internet/)).toBeInTheDocument()
   })
 
   it('a workout already logged today shows as done', async () => {
@@ -153,5 +153,53 @@ describe('Hoje → Treino do dia', () => {
     expect(await screen.findByRole('heading', { name: 'Treino A' })).toBeInTheDocument()
     expect(screen.queryByRole('link', { name: 'Iniciar treino' })).not.toBeInTheDocument()
     expect(screen.queryByRole('button', { name: 'Treino feito' })).not.toBeInTheDocument()
+  })
+})
+
+describe('Hoje → Peso de hoje (phase 9)', () => {
+  beforeEach(() => {
+    vi.useFakeTimers({ toFake: ['Date'] })
+    vi.setSystemTime(TUESDAY)
+  })
+
+  it('logs today’s weight, showing the last one as a hint', async () => {
+    let weights = [{ date: '2026-12-05', weight_kg: 81 }]
+    const { user, callsTo } = setup(null, {
+      'GET /api/body-weights': () => ({ body: { data: weights } }),
+      'PUT /api/body-weights/*': (body) => {
+        weights = [...weights, { date: '2026-12-08', weight_kg: body?.weight_kg as number }]
+        return { body: { data: weights.at(-1) } }
+      },
+    })
+
+    expect(await screen.findByRole('heading', { name: 'Peso de hoje' })).toBeInTheDocument()
+    expect(screen.getByText('Último: 81 kg')).toBeInTheDocument()
+    await user.type(screen.getByLabelText('Seu peso hoje'), '80,6')
+    await user.click(screen.getByRole('button', { name: 'Salvar' }))
+
+    await waitFor(() => expect(callsTo('PUT /api/body-weights/2026-12-08')).toHaveLength(1))
+    expect(callsTo('PUT /api/body-weights/2026-12-08')[0].body).toEqual({ weight_kg: 80.6 })
+    expect(await screen.findByText('80,6 kg')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Alterar' })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Ver evolução' })).toHaveAttribute('href', '/progresso')
+  })
+
+  it('changes a weight already logged today', async () => {
+    const { user, callsTo } = setup(null, {
+      'GET /api/body-weights': { body: { data: [{ date: '2026-12-08', weight_kg: 80 }] } },
+      'PUT /api/body-weights/*': (body) => ({
+        body: { data: { date: '2026-12-08', weight_kg: body?.weight_kg } },
+      }),
+    })
+
+    await user.click(await screen.findByRole('button', { name: 'Alterar' }))
+    const field = screen.getByLabelText('Seu peso hoje')
+    expect(field).toHaveValue('80')
+    await user.clear(field)
+    await user.type(field, '79,8')
+    await user.click(screen.getByRole('button', { name: 'Salvar' }))
+
+    await waitFor(() => expect(callsTo('PUT /api/body-weights/2026-12-08')).toHaveLength(1))
+    expect(callsTo('PUT /api/body-weights/2026-12-08')[0].body).toEqual({ weight_kg: 79.8 })
   })
 })

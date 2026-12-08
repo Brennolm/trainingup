@@ -7,6 +7,7 @@ import { useQueryClient } from '@tanstack/react-query'
 import { useEffect, useSyncExternalStore } from 'react'
 import { ApiError } from '../../lib/api'
 import { idbDelete, idbGet, idbSet } from '../../lib/idb'
+import { bodyApi, type MeasurementValues } from '../progress/bodyApi'
 import { sessionsApi, type CardioPayload, type SessionPayload } from './sessionsApi'
 import type { CardioType, WorkoutPlan, WorkoutPlanExercise } from './workoutPlansApi'
 
@@ -46,11 +47,19 @@ export const draftStore = {
 
 // ---- Outbox -----------------------------------------------------------------------------------
 
+/**
+ * Waiting to be sent. Sessions and cardio have a UUID made here (the API stores each once). Body
+ * weight and measurements (phase 9) are keyed by day (`weight:<date>`, `measurements:<date>`):
+ * a newer change of the same day replaces the queued one, and the API keeps the last value.
+ */
 export type OutboxItem =
   | { kind: 'session'; id: string; payload: SessionPayload }
   | { kind: 'cardio'; id: string; payload: CardioPayload }
+  | { kind: 'weight'; id: string; date: string; weightKg: number | null }
+  | { kind: 'measurements'; id: string; date: string; values: MeasurementValues }
 
-const counts = new Map<number, number>()
+const EMPTY: OutboxItem[] = []
+const cache = new Map<number, OutboxItem[]>()
 const listeners = new Set<() => void>()
 const notify = () => listeners.forEach((l) => l())
 
@@ -60,22 +69,52 @@ async function readOutbox(userId: number): Promise<OutboxItem[]> {
 
 async function writeOutbox(userId: number, items: OutboxItem[]) {
   await idbSet(key('outbox', userId), items)
-  counts.set(userId, items.length)
+  cache.set(userId, items)
   notify()
 }
 
 export async function outboxItems(userId: number): Promise<OutboxItem[]> {
   const items = await readOutbox(userId)
-  counts.set(userId, items.length)
+  cache.set(userId, items)
   notify()
   return items
 }
 
-/** Queues a finished session or cardio and tries to send it right away (resolves with how many were sent). */
+/** A queued item with a change of the same day folded in (body data), or null to keep both. */
+function merge(queued: OutboxItem, item: OutboxItem): OutboxItem | null {
+  if (queued.id !== item.id) return null
+  if (queued.kind === 'measurements' && item.kind === 'measurements') {
+    return { ...item, values: { ...queued.values, ...item.values } }
+  }
+  return item.kind === 'weight' ? item : queued
+}
+
+/** Queues something to send and tries to send it right away (resolves with how many were sent). */
 export async function enqueue(userId: number, item: OutboxItem): Promise<number> {
   const items = await readOutbox(userId)
-  if (!items.some((i) => i.id === item.id)) await writeOutbox(userId, [...items, item])
+  const index = items.findIndex((i) => i.id === item.id)
+  if (index === -1) await writeOutbox(userId, [...items, item])
+  else
+    await writeOutbox(
+      userId,
+      items.map((queued, i) => (i === index ? (merge(queued, item) ?? queued) : queued)),
+    )
   return flushOutbox(userId)
+}
+
+async function send(item: OutboxItem) {
+  switch (item.kind) {
+    case 'session':
+      return sessionsApi.save(item.id, item.payload)
+    case 'cardio':
+      return sessionsApi.saveCardio(item.id, item.payload)
+    case 'weight':
+      return item.weightKg === null
+        ? bodyApi.deleteWeight(item.date)
+        : bodyApi.saveWeight(item.date, item.weightKg)
+    case 'measurements':
+      return bodyApi.saveMeasurements(item.date, item.values)
+  }
 }
 
 const flushing = new Map<number, Promise<number>>()
@@ -90,18 +129,20 @@ export function flushOutbox(userId: number): Promise<number> {
   if (running) return running
   const run = (async () => {
     let sent = 0
-    for (const item of await readOutbox(userId)) {
+    // Read again after each item: something queued while sending goes out in the same run.
+    for (let item = (await readOutbox(userId))[0]; item; item = (await readOutbox(userId))[0]) {
       try {
-        if (item.kind === 'session') await sessionsApi.save(item.id, item.payload)
-        else await sessionsApi.saveCardio(item.id, item.payload)
+        await send(item)
         sent++
       } catch (error) {
         const status = error instanceof ApiError ? error.status : 0
         if (status === 0 || status >= 500 || status === 401 || status === 419) break
       }
+      // Only this exact item: a newer change of the same day, queued meanwhile, stays (and is next).
+      const done = JSON.stringify(item)
       await writeOutbox(
         userId,
-        (await readOutbox(userId)).filter((i) => i.id !== item.id),
+        (await readOutbox(userId)).filter((i) => JSON.stringify(i) !== done),
       )
     }
     return sent
@@ -110,19 +151,30 @@ export function flushOutbox(userId: number): Promise<number> {
   return run
 }
 
-/** How many sessions/cardio wait to be sent (0 until the queue was read). */
+function subscribe(listener: () => void) {
+  listeners.add(listener)
+  return () => {
+    listeners.delete(listener)
+  }
+}
+
+/** Everything waiting to be sent (empty until the queue was read). */
+export function useOutboxItems(userId: number | undefined): OutboxItem[] {
+  return useSyncExternalStore(subscribe, () => (userId === undefined ? EMPTY : (cache.get(userId) ?? EMPTY)))
+}
+
+/** How many records wait to be sent (0 until the queue was read). */
 export function usePendingCount(userId: number | undefined): number {
-  return useSyncExternalStore(
-    (listener) => {
-      listeners.add(listener)
-      return () => listeners.delete(listener)
-    },
-    () => (userId === undefined ? 0 : (counts.get(userId) ?? 0)),
-  )
+  return useOutboxItems(userId).length
 }
 
 /** Query keys refreshed after the queue is sent. */
-export const WORKOUT_QUERY_KEYS = [['workout-plan'], ['workout-history'], ['exercise-progress']] as const
+export const WORKOUT_QUERY_KEYS = [
+  ['workout-plan'],
+  ['workout-history'],
+  ['exercise-progress'],
+  ['body'],
+] as const
 
 /** Mounted once in the signed-in area: sends the queue on start and whenever the device is back online. */
 export function useOutboxSync(userId: number | undefined) {
@@ -142,6 +194,6 @@ export function useOutboxSync(userId: number | undefined) {
 
 /** Test helper. */
 export function resetOutboxForTests() {
-  counts.clear()
+  cache.clear()
   flushing.clear()
 }

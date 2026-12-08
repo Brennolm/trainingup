@@ -16,10 +16,11 @@ export function BottomNav({ items, className }: Props) {
         className,
       )}
     >
-      {/* One column per item: the app has 5, the admin panel 7. */}
+      {/* One column per item: the app has 5, the admin panel 8. Columns keep at least 60px (room
+          for the label), so on a narrow phone the admin bar scrolls sideways. */}
       <ul
-        className="mx-auto grid max-w-lg"
-        style={{ gridTemplateColumns: `repeat(${items.length}, minmax(0, 1fr))` }}
+        className="mx-auto grid max-w-lg overflow-x-auto"
+        style={{ gridTemplateColumns: `repeat(${items.length}, minmax(60px, 1fr))` }}
       >
         {items.map(({ to, labelKey, icon: Icon, end }) => (
           <li key={to}>
