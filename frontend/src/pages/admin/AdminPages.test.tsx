@@ -15,6 +15,7 @@ const metrics = {
   questionnaires_completed: 800,
   screenings_blocked: 35,
   plans_generated: 42,
+  diet_plans_generated: 17,
   sessions_logged: null,
   open_alerts: 2,
 }
@@ -46,6 +47,9 @@ describe('Painel admin', () => {
     expect(screen.getByText('de 1284')).toBeInTheDocument()
     expect(screen.getAllByText('Em breve')).toHaveLength(1) // sessions (8.5)
     expect(screen.getByText('42')).toBeInTheDocument() // plans generated
+    expect(
+      within(screen.getByText('Planos alimentares gerados').parentElement!).getByText('17'),
+    ).toBeInTheDocument()
     expect(screen.getByRole('link', { name: '2 alertas abertos' })).toHaveAttribute('href', '/admin/alertas')
   })
 

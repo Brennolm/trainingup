@@ -4,14 +4,18 @@ import { AdminLayout } from './layouts/AdminLayout'
 import { AppLayout } from './layouts/AppLayout'
 import { AdminAlertsPage } from './pages/admin/AdminAlertsPage'
 import { AdminExercisesPage } from './pages/admin/AdminExercisesPage'
+import { AdminFoodsPage } from './pages/admin/AdminFoodsPage'
+import { AdminMealTemplatesPage } from './pages/admin/AdminMealTemplatesPage'
 import { AdminMeasurementTypesPage } from './pages/admin/AdminMeasurementTypesPage'
 import { AdminMetricsPage } from './pages/admin/AdminMetricsPage'
 import { AdminSettingsPage } from './pages/admin/AdminSettingsPage'
 import { AdminUsersPage } from './pages/admin/AdminUsersPage'
 import { AdminWorkoutTemplatesPage } from './pages/admin/AdminWorkoutTemplatesPage'
 import { RootLayout } from './layouts/RootLayout'
-import { AppSoonPage } from './pages/app/AppSoonPage'
 import { ConsentsPage } from './pages/app/ConsentsPage'
+import { DietManualPlanPage } from './pages/app/DietManualPlanPage'
+import { DietPage } from './pages/app/DietPage'
+import { MyFoodsPage } from './pages/app/MyFoodsPage'
 import { MyDataPage, MyDataSectionPage } from './pages/app/MyDataPage'
 import { ProfilePage } from './pages/app/ProfilePage'
 import { ProgressPage } from './pages/app/ProgressPage'
@@ -65,7 +69,9 @@ export const routes: RouteObject[] = [
                   { path: ROUTES.today, element: <TodayPage /> },
                   { path: ROUTES.workout, element: <WorkoutPage /> },
                   { path: ROUTES.manualPlan, element: <ManualPlanPage /> },
-                  { path: ROUTES.diet, element: <AppSoonPage titleKey="nav.diet" /> },
+                  { path: ROUTES.diet, element: <DietPage /> },
+                  { path: ROUTES.dietManual, element: <DietManualPlanPage /> },
+                  { path: ROUTES.myFoods, element: <MyFoodsPage /> },
                   { path: ROUTES.progress, element: <ProgressPage /> },
                   { path: ROUTES.profile, element: <ProfilePage /> },
                   { path: ROUTES.consents, element: <ConsentsPage /> },
@@ -85,6 +91,8 @@ export const routes: RouteObject[] = [
                   { path: ROUTES.adminExercises, element: <AdminExercisesPage /> },
                   { path: ROUTES.adminTemplates, element: <AdminWorkoutTemplatesPage /> },
                   { path: ROUTES.adminMeasurements, element: <AdminMeasurementTypesPage /> },
+                  { path: ROUTES.adminFoods, element: <AdminFoodsPage /> },
+                  { path: ROUTES.adminMealTemplates, element: <AdminMealTemplatesPage /> },
                   { path: ROUTES.adminSettings, element: <AdminSettingsPage /> },
                 ],
               },

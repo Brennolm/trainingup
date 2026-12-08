@@ -12,7 +12,7 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 #[Fillable([
     'version', 'sex', 'height_cm', 'weight_kg', 'work_activity', 'goal', 'goal_pace',
     'experience', 'training_days', 'session_minutes', 'training_location', 'equipment', 'injuries', 'wants_cardio', 'cardio_preference',
-    'diet_restrictions', 'meals_per_day', 'diet_split', 'disclaimer_accepted_at', 'completed_at',
+    'diet_restrictions', 'excluded_foods', 'meals_per_day', 'diet_split', 'disclaimer_accepted_at', 'completed_at',
 ])]
 class Questionnaire extends Model
 {
@@ -20,7 +20,7 @@ class Questionnaire extends Model
     public const ANSWER_FIELDS = [
         'sex', 'height_cm', 'weight_kg', 'work_activity', 'goal', 'goal_pace',
         'experience', 'training_days', 'session_minutes', 'training_location', 'equipment', 'injuries', 'wants_cardio', 'cardio_preference',
-        'diet_restrictions', 'meals_per_day', 'diet_split',
+        'diet_restrictions', 'excluded_foods', 'meals_per_day', 'diet_split',
     ];
 
     protected function casts(): array
@@ -35,6 +35,7 @@ class Questionnaire extends Model
             'session_minutes' => 'integer',
             'wants_cardio' => 'boolean',
             'diet_restrictions' => 'array',
+            'excluded_foods' => 'array',
             'meals_per_day' => 'integer',
             'disclaimer_accepted_at' => 'datetime',
             'completed_at' => 'datetime',

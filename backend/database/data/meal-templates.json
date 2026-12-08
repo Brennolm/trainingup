@@ -1,0 +1,197 @@
+[
+  {
+    "meals_per_day": 3,
+    "meals": [
+      {
+        "name": "Café da manhã",
+        "kcal_pct": 25,
+        "slots": [
+          { "group": "breads", "food": null },
+          { "group": "proteins", "food": "ovo-cozido" },
+          { "group": "dairy", "food": null },
+          { "group": "fruits", "food": null }
+        ]
+      },
+      {
+        "name": "Almoço",
+        "kcal_pct": 40,
+        "slots": [
+          { "group": "grains", "food": null },
+          { "group": "legumes", "food": null },
+          { "group": "proteins", "food": null },
+          { "group": "vegetables", "food": null },
+          { "group": "fats", "food": "azeite" }
+        ]
+      },
+      {
+        "name": "Jantar",
+        "kcal_pct": 35,
+        "slots": [
+          { "group": "grains", "food": null },
+          { "group": "proteins", "food": null },
+          { "group": "vegetables", "food": null },
+          { "group": "fats", "food": "azeite" }
+        ]
+      }
+    ]
+  },
+  {
+    "meals_per_day": 4,
+    "meals": [
+      {
+        "name": "Café da manhã",
+        "kcal_pct": 25,
+        "slots": [
+          { "group": "breads", "food": null },
+          { "group": "proteins", "food": "ovo-cozido" },
+          { "group": "dairy", "food": null },
+          { "group": "fruits", "food": null }
+        ]
+      },
+      {
+        "name": "Almoço",
+        "kcal_pct": 35,
+        "slots": [
+          { "group": "grains", "food": null },
+          { "group": "legumes", "food": null },
+          { "group": "proteins", "food": null },
+          { "group": "vegetables", "food": null },
+          { "group": "fats", "food": "azeite" }
+        ]
+      },
+      {
+        "name": "Lanche da tarde",
+        "kcal_pct": 15,
+        "slots": [
+          { "group": "breads", "food": null },
+          { "group": "dairy", "food": "iogurte-natural" },
+          { "group": "fruits", "food": null }
+        ]
+      },
+      {
+        "name": "Jantar",
+        "kcal_pct": 25,
+        "slots": [
+          { "group": "grains", "food": null },
+          { "group": "proteins", "food": null },
+          { "group": "vegetables", "food": null },
+          { "group": "fats", "food": "azeite" }
+        ]
+      }
+    ]
+  },
+  {
+    "meals_per_day": 5,
+    "meals": [
+      {
+        "name": "Café da manhã",
+        "kcal_pct": 20,
+        "slots": [
+          { "group": "breads", "food": null },
+          { "group": "proteins", "food": "ovo-cozido" },
+          { "group": "dairy", "food": null },
+          { "group": "fruits", "food": null }
+        ]
+      },
+      {
+        "name": "Lanche da manhã",
+        "kcal_pct": 10,
+        "slots": [
+          { "group": "fruits", "food": null },
+          { "group": "fats", "food": "castanha-do-para" }
+        ]
+      },
+      {
+        "name": "Almoço",
+        "kcal_pct": 30,
+        "slots": [
+          { "group": "grains", "food": null },
+          { "group": "legumes", "food": null },
+          { "group": "proteins", "food": null },
+          { "group": "vegetables", "food": null },
+          { "group": "fats", "food": "azeite" }
+        ]
+      },
+      {
+        "name": "Lanche da tarde",
+        "kcal_pct": 15,
+        "slots": [
+          { "group": "breads", "food": null },
+          { "group": "dairy", "food": "iogurte-natural" },
+          { "group": "fruits", "food": null }
+        ]
+      },
+      {
+        "name": "Jantar",
+        "kcal_pct": 25,
+        "slots": [
+          { "group": "grains", "food": null },
+          { "group": "proteins", "food": null },
+          { "group": "vegetables", "food": null },
+          { "group": "fats", "food": "azeite" }
+        ]
+      }
+    ]
+  },
+  {
+    "meals_per_day": 6,
+    "meals": [
+      {
+        "name": "Café da manhã",
+        "kcal_pct": 20,
+        "slots": [
+          { "group": "breads", "food": null },
+          { "group": "proteins", "food": "ovo-cozido" },
+          { "group": "dairy", "food": null },
+          { "group": "fruits", "food": null }
+        ]
+      },
+      {
+        "name": "Lanche da manhã",
+        "kcal_pct": 10,
+        "slots": [
+          { "group": "fruits", "food": null },
+          { "group": "fats", "food": "castanha-do-para" }
+        ]
+      },
+      {
+        "name": "Almoço",
+        "kcal_pct": 25,
+        "slots": [
+          { "group": "grains", "food": null },
+          { "group": "legumes", "food": null },
+          { "group": "proteins", "food": null },
+          { "group": "vegetables", "food": null },
+          { "group": "fats", "food": "azeite" }
+        ]
+      },
+      {
+        "name": "Lanche da tarde",
+        "kcal_pct": 15,
+        "slots": [
+          { "group": "breads", "food": null },
+          { "group": "dairy", "food": "iogurte-natural" },
+          { "group": "fruits", "food": null }
+        ]
+      },
+      {
+        "name": "Jantar",
+        "kcal_pct": 20,
+        "slots": [
+          { "group": "grains", "food": null },
+          { "group": "proteins", "food": null },
+          { "group": "vegetables", "food": null },
+          { "group": "fats", "food": "azeite" }
+        ]
+      },
+      {
+        "name": "Ceia",
+        "kcal_pct": 10,
+        "slots": [
+          { "group": "dairy", "food": "iogurte-natural" },
+          { "group": "breads", "food": "aveia-em-flocos" }
+        ]
+      }
+    ]
+  }
+]

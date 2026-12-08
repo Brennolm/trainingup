@@ -4,6 +4,7 @@ import { draftStore, outboxItems } from '../../features/workout/offline'
 import type { WorkoutPlan } from '../../features/workout/workoutPlansApi'
 import { makeUser, mockApi, signedIn } from '../../test/mockApi'
 import { filledQuestionnaire } from '../../test/questionnaireFixtures'
+import { dietPlan, splitDietPlan } from '../../test/dietFixtures'
 import { renderRoute } from '../../test/render'
 import { fullPlan, sessionSummary, trainingDay } from '../../test/workoutFixtures'
 
@@ -201,5 +202,51 @@ describe('Hoje → Peso de hoje (phase 9)', () => {
 
     await waitFor(() => expect(callsTo('PUT /api/body-weights/2026-12-08')).toHaveLength(1))
     expect(callsTo('PUT /api/body-weights/2026-12-08')[0].body).toEqual({ weight_kg: 79.8 })
+  })
+})
+
+describe('Hoje → Refeições do dia', () => {
+  beforeEach(() => {
+    vi.useFakeTimers({ toFake: ['Date'] })
+    vi.setSystemTime(TUESDAY)
+  })
+
+  it('lists the meals of today with "comi / não comi"', async () => {
+    const { user, callsTo } = setup(null, {
+      'GET /api/diet-plans/current': { body: { data: dietPlan() } },
+      'GET /api/meal-checks': {
+        body: { data: [{ date: '2026-12-08', meal_id: 11, meal_name: 'Café da manhã', status: 'eaten' }] },
+      },
+      'PUT /api/meal-checks/*/*': { body: { data: null } },
+    })
+
+    expect(await screen.findByText('Refeições do dia')).toBeInTheDocument()
+    expect(await screen.findByText('1 de 3 refeições feitas')).toBeInTheDocument()
+    const list = screen.getByRole('list', { name: 'Refeições de hoje' })
+    expect(within(list).getByText('Pão francês · Ovo cozido')).toBeInTheDocument()
+    expect(within(list).getByRole('button', { name: 'Comi: Café da manhã' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    )
+
+    await user.click(within(list).getByRole('button', { name: 'Não comi: Jantar' }))
+    await waitFor(() => expect(callsTo('PUT /api/meal-checks/2026-12-08/13')).toHaveLength(1))
+    expect(screen.getByRole('link', { name: 'Ver o plano alimentar' })).toHaveAttribute('href', '/dieta')
+  })
+
+  it('with training and rest days, shows the day of today', async () => {
+    setup(null, {
+      'GET /api/diet-plans/current': { body: { data: splitDietPlan() } },
+      'GET /api/meal-checks': { body: { data: [] } },
+    })
+
+    expect(await screen.findByText('Almoço de descanso')).toBeInTheDocument()
+    expect(screen.getByText('0 de 1 refeição feita · Dia de descanso')).toBeInTheDocument()
+  })
+
+  it('without a diet plan, there is no meals card', async () => {
+    setup(null, { 'GET /api/diet-plans/current': { body: { data: null } } })
+    expect(await screen.findByRole('heading', { name: 'Respostas salvas' })).toBeInTheDocument()
+    expect(screen.queryByText('Refeições do dia')).not.toBeInTheDocument()
   })
 })

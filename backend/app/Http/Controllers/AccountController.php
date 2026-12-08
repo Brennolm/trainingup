@@ -7,7 +7,13 @@ use App\Models\BodyMeasurement;
 use App\Models\BodyWeight;
 use App\Models\CardioLog;
 use App\Models\Consent;
+use App\Models\DietPlan;
+use App\Models\DietPlanDay;
+use App\Models\DietPlanItem;
+use App\Models\DietPlanMeal;
+use App\Models\Food;
 use App\Models\HealthScreeningRectification;
+use App\Models\MealCheck;
 use App\Models\Questionnaire;
 use App\Models\SessionSet;
 use App\Models\WorkoutPlan;
@@ -136,6 +142,30 @@ class AccountController extends Controller
                     'measurement' => $m->type->name,
                     'value_cm' => $m->value_cm,
                 ]),
+            // Diet (phase 10): every plan with its meals, the person's own foods and the meal checks.
+            'diet_plans' => $user->dietPlans()->with('days.meals.items.food', 'template')->orderBy('id')->get()
+                ->map(fn (DietPlan $p) => [
+                    'source' => $p->source,
+                    'is_active' => $p->is_active,
+                    'template_version' => $p->template?->version,
+                    'calculation' => $p->calculation,
+                    'training_weekdays' => $p->training_weekdays,
+                    'days' => $p->days->map(fn (DietPlanDay $d) => [
+                        'day_type' => $d->day_type,
+                        'targets' => $d->only(['target_kcal', 'target_protein_g', 'target_fat_g', 'target_carbs_g']),
+                        'meals' => $d->meals->map(fn (DietPlanMeal $m) => [
+                            'name' => $m->name,
+                            'items' => $m->items->map(fn (DietPlanItem $i) => ['food' => $i->food->name, 'grams' => $i->grams]),
+                        ]),
+                    ]),
+                    'created_at' => $p->created_at?->toIso8601String(),
+                ]),
+            'own_foods' => $user->ownFoods()->orderBy('id')->get()->map(fn (Food $f) => [
+                ...$f->only(['name', 'label_portion_g', 'kcal', 'protein_g', 'fat_g', 'carbs_g', 'fiber_g', 'sodium_mg', 'is_active']),
+                'per' => '100 g',
+            ]),
+            'meal_checks' => $user->mealChecks()->orderBy('checked_on')->orderBy('id')->get()
+                ->map(fn (MealCheck $c) => $c->toApi()),
         ];
 
         $filename = 'training-up-meus-dados-'.now()->format('Y-m-d').'.json';

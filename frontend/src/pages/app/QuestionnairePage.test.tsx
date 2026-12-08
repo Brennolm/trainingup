@@ -6,6 +6,7 @@ import type { Questionnaire } from '../../features/questionnaire/types'
 import { makeUser, mockApi, signedIn } from '../../test/mockApi'
 import { blockedHealth, emptyQuestionnaire, filledQuestionnaire } from '../../test/questionnaireFixtures'
 import { renderRoute } from '../../test/render'
+import { dietPlan, FOOD_GROUPS } from '../../test/dietFixtures'
 import { generatedPlan } from '../../test/workoutFixtures'
 
 type User = ReturnType<typeof userEvent.setup>
@@ -62,6 +63,8 @@ function questionnaireApi(initial: Questionnaire | null, consent = true) {
         status: 201,
         body: { data: generatedPlan(current?.training.training_days ?? []) },
       }),
+      'POST /api/diet-plans/generate': { status: 201, body: { data: dietPlan() } },
+      'GET /api/food-groups': { body: { data: FOOD_GROUPS } },
     },
   }
 }
@@ -179,10 +182,14 @@ describe('Questionário', () => {
       confirm_correct: false,
     })
 
-    // 6 · Alimentação: foods "em breve"
+    // 6 · Alimentação: restrictions and the foods the person doesn't eat, by group
     await screen.findByRole('heading', { name: 'Alimentação' })
-    expect(screen.getByText('Alimentos que você não come')).toBeInTheDocument()
     await tick(user, /restrições/, 'Vegano')
+    await user.click(await screen.findByText('Proteínas', { selector: 'summary' }))
+    // Vegan: egg and chicken are already out, so only tofu is offered.
+    expect(within(group('Proteínas')).getAllByRole('checkbox')).toHaveLength(1)
+    await tick(user, 'Proteínas', 'Tofu')
+    expect(screen.getByText('1 marcado')).toBeInTheDocument()
     await pick(user, /refeições por dia/, '4')
     await pick(user, /Como prefere o plano/, /Treino e descanso/)
     await next(user)
@@ -196,6 +203,8 @@ describe('Questionário', () => {
     expect(screen.getByText('Halteres, Elástico')).toBeInTheDocument()
     expect(screen.getByText('Ombro, Joelho')).toBeInTheDocument()
     expect(screen.getByText('Vegano')).toBeInTheDocument()
+    expect(screen.getByText('1 alimento')).toBeInTheDocument()
+    expect(callsTo('PUT /api/questionnaire/sections/diet')[0].body).toMatchObject({ excluded_foods: [6] })
 
     await user.click(screen.getByRole('button', { name: 'Gerar meus planos' }))
     expect(
@@ -211,6 +220,11 @@ describe('Questionário', () => {
     expect(callsTo('POST /api/workout-plans/generate')).toHaveLength(1)
     expect(
       screen.getByText('Seu plano de treino está pronto: 2 treinos por semana (Segunda, Sexta).'),
+    ).toBeInTheDocument()
+    // "Gerar meus planos" also builds the diet plan.
+    expect(callsTo('POST /api/diet-plans/generate')).toHaveLength(1)
+    expect(
+      screen.getByText('Seu plano alimentar está pronto: 1.931 kcal por dia em 3 refeições.'),
     ).toBeInTheDocument()
   })
 

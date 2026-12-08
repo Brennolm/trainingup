@@ -1,0 +1,9 @@
+slug;name;role
+breads;Pães, cereais e tapiocas;carb
+grains;Arroz, massas e tubérculos;carb
+legumes;Feijões e leguminosas;fixed
+proteins;Carnes, ovos e proteínas;protein
+dairy;Leites, iogurtes e queijos;fixed
+vegetables;Verduras e legumes;fixed
+fruits;Frutas;fixed
+fats;Gorduras e oleaginosas;fixed

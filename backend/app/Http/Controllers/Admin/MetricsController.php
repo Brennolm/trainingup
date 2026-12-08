@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\AdminAlert;
+use App\Models\DietPlan;
 use App\Models\HealthScreening;
 use App\Models\Questionnaire;
 use App\Models\User;
@@ -29,8 +30,8 @@ class MetricsController extends Controller
             'screenings_blocked' => HealthScreening::where('result', HealthScreening::BLOCKED)
                 ->whereIn('questionnaire_id', Questionnaire::selectRaw('max(id)')->groupBy('user_id'))
                 ->count(),
-            // Workout plans so far; diet plans join in phase 10.
             'plans_generated' => WorkoutPlan::where('source', WorkoutPlan::GENERATED)->count(),
+            'diet_plans_generated' => DietPlan::where('source', DietPlan::GENERATED)->count(),
             'sessions_logged' => WorkoutSession::count(),
             'open_alerts' => AdminAlert::whereNull('resolved_at')->count(),
         ]]);

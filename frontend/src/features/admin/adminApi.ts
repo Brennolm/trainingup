@@ -12,6 +12,7 @@ export type Metrics = {
   screenings_blocked: number
   /** null until the phase that creates them (8 and 10). */
   plans_generated: number | null
+  diet_plans_generated: number | null
   sessions_logged: number | null
   open_alerts: number
 }

@@ -151,6 +151,12 @@ export function describeSection(
           value: list('restriction', d.diet_restrictions, t('questionnaire.summary.noRestrictions')),
         },
         {
+          label: t('questionnaire.diet.foods'),
+          value: d.excluded_foods?.length
+            ? t('questionnaire.summary.excludedFoods', { count: d.excluded_foods.length })
+            : t('questionnaire.summary.noExcludedFoods'),
+        },
+        {
           label: t('questionnaire.diet.meals'),
           value: d.meals_per_day === null ? dash : String(d.meals_per_day),
         },

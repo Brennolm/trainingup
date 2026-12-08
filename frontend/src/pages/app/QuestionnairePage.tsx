@@ -21,6 +21,9 @@ import {
 import { describeSection, firstMissingStep, STEP_COMPONENTS } from '../../features/questionnaire/sections'
 import type { Questionnaire } from '../../features/questionnaire/types'
 import { workoutPlansApi, type WorkoutPlan } from '../../features/workout/workoutPlansApi'
+import { dietApi, type DietPlan } from '../../features/diet/dietApi'
+import { formatNumber } from '../../features/diet/nutrition'
+import { useSetDietPlan } from '../../features/diet/useDiet'
 import { ROUTES } from '../../routes'
 
 const TOTAL_STEPS = SECTIONS.length + 1 // + Resumo
@@ -126,8 +129,14 @@ export function QuestionnairePage() {
   )
 }
 
-/** Completed questionnaire and, unless blocked, the generated workout plan (or why it failed). */
-type Finish = { questionnaire: Questionnaire; plan: WorkoutPlan | null; planError: unknown }
+/** Completed questionnaire and, unless blocked, the generated workout and diet plans (or why each failed). */
+type Finish = {
+  questionnaire: Questionnaire
+  plan: WorkoutPlan | null
+  planError: unknown
+  diet: DietPlan | null
+  dietError: unknown
+}
 
 /** After saving a step, go to the next one (or jump to the summary when everything is filled). */
 function nextStep(q: Questionnaire, current: number): number {
@@ -236,6 +245,7 @@ function Summary({
 }) {
   const { t } = useTranslation()
   const setQuestionnaire = useSetQuestionnaire()
+  const setDietPlan = useSetDietPlan()
   const [accepted, setAccepted] = useState(false)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -252,16 +262,20 @@ function Summary({
       const done = await questionnaireApi.complete(!blocked && accepted)
       setQuestionnaire({ data: done })
       if (blocked) {
-        onFinished({ questionnaire: done, plan: null, planError: null })
+        onFinished({ questionnaire: done, plan: null, planError: null, diet: null, dietError: null })
         return
       }
-      // The answers are saved even if the plan fails: the next screen offers to try again.
-      try {
-        const plan = await workoutPlansApi.generate()
-        onFinished({ questionnaire: done, plan, planError: null })
-      } catch (planError) {
-        onFinished({ questionnaire: done, plan: null, planError })
-      }
+      // "Gerar meus planos": workout and diet. The answers are saved even if a plan fails: the
+      // next screen offers to try that one again.
+      const [workout, diet] = await Promise.allSettled([workoutPlansApi.generate(), dietApi.generate()])
+      if (diet.status === 'fulfilled') setDietPlan(diet.value)
+      onFinished({
+        questionnaire: done,
+        plan: workout.status === 'fulfilled' ? workout.value : null,
+        planError: workout.status === 'rejected' ? (workout.reason as unknown) : null,
+        diet: diet.status === 'fulfilled' ? diet.value : null,
+        dietError: diet.status === 'rejected' ? (diet.reason as unknown) : null,
+      })
     } catch (e) {
       setError(errorMessage(e, t))
       setLoading(false)
@@ -325,8 +339,8 @@ function Summary({
   )
 }
 
-/** After step 7: the workout plan was generated (viewing it: phase 8.4); diet: phase 10. */
-function Finished({ questionnaire, plan: generated, planError }: Finish) {
+/** After step 7: the workout and diet plans were generated (or why one failed, with a retry). */
+function Finished({ questionnaire, plan: generated, planError, diet, dietError }: Finish) {
   const { t } = useTranslation()
   const [plan, setPlan] = useState(generated)
   const [error, setError] = useState(planError)
@@ -376,6 +390,7 @@ function Finished({ questionnaire, plan: generated, planError }: Finish) {
               </Button>
             </div>
           )}
+          <DietResult generated={diet} generateError={dietError} />
           <p className="text-muted">{t('questionnaire.finished.text')}</p>
         </Card>
       )}
@@ -383,5 +398,57 @@ function Finished({ questionnaire, plan: generated, planError }: Finish) {
         {t('questionnaire.finished.today')}
       </ButtonLink>
     </div>
+  )
+}
+
+/** The generated diet plan: daily calories and meals, or why it failed (with a retry). */
+function DietResult({ generated, generateError }: { generated: DietPlan | null; generateError: unknown }) {
+  const { t } = useTranslation()
+  const setDietPlan = useSetDietPlan()
+  const [plan, setPlan] = useState(generated)
+  const [error, setError] = useState(generateError)
+  const [retrying, setRetrying] = useState(false)
+
+  const retry = async () => {
+    setRetrying(true)
+    try {
+      const generatedPlan = await dietApi.generate()
+      setDietPlan(generatedPlan)
+      setPlan(generatedPlan)
+      setError(null)
+    } catch (e) {
+      setError(e)
+    } finally {
+      setRetrying(false)
+    }
+  }
+
+  const first = plan?.days[0]
+  return (
+    <>
+      {plan && first && (
+        <p className="font-semibold">
+          {t(
+            plan.days.length > 1
+              ? 'questionnaire.finished.dietReadySplit'
+              : 'questionnaire.finished.dietReady',
+            {
+              kcal: formatNumber(plan.calculation?.kcal ?? first.targets?.kcal ?? 0),
+              count: first.meals.length,
+            },
+          )}
+        </p>
+      )}
+      {error != null && (
+        <div className="grid gap-3">
+          <Alert tone="error">
+            {t('questionnaire.finished.dietFailed')} {errorMessage(error, t)}
+          </Alert>
+          <Button variant="secondary" size="lg" onClick={retry} loading={retrying} className="sm:w-fit">
+            {t('questionnaire.finished.retryDiet')}
+          </Button>
+        </div>
+      )}
+    </>
   )
 }

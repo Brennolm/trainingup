@@ -44,6 +44,7 @@ class QuestionnaireResource extends JsonResource
             ],
             'diet' => [
                 'diet_restrictions' => $this->diet_restrictions,
+                'excluded_foods' => $this->excluded_foods ?? [],
                 'meals_per_day' => $this->meals_per_day,
                 'diet_split' => $this->diet_split,
             ],

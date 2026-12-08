@@ -20,7 +20,7 @@ export function emptyQuestionnaire(overrides: Partial<Questionnaire> = {}): Ques
       wants_cardio: null,
       cardio_preference: null,
     },
-    diet: { diet_restrictions: null, meals_per_day: null, diet_split: null },
+    diet: { diet_restrictions: null, meals_per_day: null, diet_split: null, excluded_foods: null },
     filled_sections: [],
     blocked: false,
     disclaimer_accepted_at: null,
@@ -53,7 +53,7 @@ export function filledQuestionnaire(overrides: Partial<Questionnaire> = {}): Que
       wants_cardio: true,
       cardio_preference: 'walking',
     },
-    diet: { diet_restrictions: ['lactose_free'], meals_per_day: 5, diet_split: 'single' },
+    diet: { diet_restrictions: ['lactose_free'], meals_per_day: 5, diet_split: 'single', excluded_foods: [] },
     filled_sections: ['personal', 'health', 'routine', 'goal', 'training', 'diet'],
     ...overrides,
   })

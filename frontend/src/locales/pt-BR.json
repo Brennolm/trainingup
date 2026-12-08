@@ -373,7 +373,7 @@
       "resumeTitle": "Continue de onde parou",
       "resumeText": "Você já respondeu {{filled}} de {{total}} partes do questionário.",
       "plansSoonTitle": "Respostas salvas",
-      "plansSoonText": "Seu plano de treino está na aba Treino: veja os treinos da semana, comece o de hoje ou marque como feito. O plano alimentar chega em breve.",
+      "plansSoonText": "Seus planos estão nas abas Treino e Dieta: veja os treinos da semana, as refeições e a lista de compras.",
       "openWorkout": "Ir para o Treino",
       "workout": {
         "title": "Treino do dia",
@@ -387,10 +387,6 @@
         "pickTitle": "Qual treino hoje?",
         "startNamed": "Iniciar {{name}}"
       }
-    },
-    "soon": {
-      "title": "Em breve",
-      "text": "Esta área ainda está sendo construída."
     }
   },
   "profile": {
@@ -747,7 +743,6 @@
     "no": "Não",
     "required": "Responda esta pergunta.",
     "missing": "Responda todas as perguntas para continuar.",
-    "soon": "Em breve",
     "rectifyNotice": "Você está alterando respostas de saúde que já tinha salvado. A alteração fica registrada (data, resposta anterior e nova).",
     "confirmCorrect": "Confirmo que as informações estão corretas",
     "confirmCorrectRequired": "Marque \"Confirmo que as informações estão corretas\" para salvar a alteração.",
@@ -846,11 +841,14 @@
     "diet": {
       "restrictions": "Você segue alguma destas restrições?",
       "restrictionsHint": "Opcional. Marque todas que se aplicam.",
-      "foodsSoon": "Alimentos que você não come",
-      "foodsSoonText": "Em breve você vai poder escolher, por grupo, os alimentos que não come, para eles ficarem fora do seu plano.",
       "meals": "Quantas refeições por dia?",
       "mealsHint": "Recomendamos 4 ou 5.",
-      "split": "Como prefere o plano?"
+      "split": "Como prefere o plano?",
+      "foods": "Alimentos que você não come",
+      "foodsHint": "Opcional. Abra um grupo e marque o que não entra no seu plano. O que suas restrições já tiram não aparece.",
+      "foodsUnavailable": "Não foi possível carregar a lista de alimentos agora. Você pode marcar depois em Perfil → Meus dados.",
+      "foodsChosen_one": "{{count}} marcado",
+      "foodsChosen_other": "{{count}} marcados"
     },
     "options": {
       "sex": {
@@ -966,7 +964,10 @@
       "disclaimer": "Entendo que os planos são sugestões e estimativas geradas automaticamente e não substituem nutricionista, médico ou profissional de Educação Física.",
       "disclaimerRequired": "Para gerar os planos, confirme que entendeu que eles são sugestões e estimativas.",
       "generate": "Gerar meus planos",
-      "finishBlocked": "Concluir questionário"
+      "finishBlocked": "Concluir questionário",
+      "excludedFoods_one": "{{count}} alimento",
+      "excludedFoods_other": "{{count}} alimentos",
+      "noExcludedFoods": "Nenhum"
     },
     "blocked": {
       "title": "Por segurança, não vamos gerar planos automáticos",
@@ -978,13 +979,19 @@
     },
     "finished": {
       "title": "Tudo certo!",
-      "text": "Os exercícios do seu treino vão aparecer em Treino → Meu plano na próxima atualização do app, e o plano alimentar chega em seguida.",
+      "text": "Veja tudo em Treino e Dieta. No Hoje ficam o treino do dia e as refeições para marcar.",
       "workoutReady_one": "Seu plano de treino está pronto: {{count}} treino por semana ({{days}}).",
       "workoutReady_other": "Seu plano de treino está pronto: {{count}} treinos por semana ({{days}}).",
       "workoutFailed": "Suas respostas foram salvas, mas não conseguimos gerar o plano de treino.",
       "retry": "Tentar de novo",
       "savedTitle": "Respostas salvas",
-      "today": "Ir para o Hoje"
+      "today": "Ir para o Hoje",
+      "dietReady_one": "Seu plano alimentar está pronto: {{kcal}} kcal por dia em {{count}} refeição.",
+      "dietReady_other": "Seu plano alimentar está pronto: {{kcal}} kcal por dia em {{count}} refeições.",
+      "dietReadySplit_one": "Seu plano alimentar está pronto: média de {{kcal}} kcal por dia, com dia de treino e de descanso, em {{count}} refeição.",
+      "dietReadySplit_other": "Seu plano alimentar está pronto: média de {{kcal}} kcal por dia, com dia de treino e de descanso, em {{count}} refeições.",
+      "dietFailed": "Suas respostas foram salvas, mas não conseguimos gerar o plano alimentar.",
+      "retryDiet": "Tentar gerar o plano alimentar de novo"
     }
   },
   "myData": {
@@ -1012,7 +1019,9 @@
       "backToApp": "App",
       "exercises": "Exercícios",
       "templates": "Moldes",
-      "measurements": "Medidas"
+      "measurements": "Medidas",
+      "foods": "Alimentos",
+      "mealTemplates": "Moldes de refeição"
     },
     "impersonation": {
       "barLabel": "Acesso de suporte",
@@ -1033,11 +1042,12 @@
       "questionnairesCompleted": "Concluídos",
       "screeningsBlocked": "Bloqueados pela triagem",
       "usage": "Uso",
-      "plansGenerated": "Planos gerados",
+      "plansGenerated": "Planos de treino gerados",
       "sessionsLogged": "Sessões registradas",
       "noAlerts": "Nenhum alerta aberto.",
       "openAlerts_one": "{{count}} alerta aberto",
-      "openAlerts_other": "{{count}} alertas abertos"
+      "openAlerts_other": "{{count}} alertas abertos",
+      "dietPlansGenerated": "Planos alimentares gerados"
     },
     "users": {
       "intro": "Para ajudar alguém, use \"Ver como usuário\": você vê o app como a pessoa, sem poder alterar nada. Cada acesso fica registrado com o motivo.",
@@ -1334,6 +1344,91 @@
       "moveUp": "Subir {{name}}",
       "moveDown": "Descer {{name}}",
       "edit": "Editar {{name}}"
+    },
+    "mealTemplates": {
+      "title": "Moldes de refeição",
+      "intro": "Um molde por número de refeições. Cada refeição tem uma parte das calorias do dia e vagas: um grupo de alimentos e, se quiser, o alimento preferido do grupo. Salvar cria uma nova versão; planos já gerados não mudam.",
+      "meals": "Refeições por dia",
+      "slotsHint": "Sem alimento preferido, entra o primeiro do grupo que a pessoa come.",
+      "total": "Soma das refeições: {{total}}% (precisa dar 100%).",
+      "pctTotal": "As refeições somam {{total}}%: ajuste para dar 100%.",
+      "mealName": "Refeição {{n}}",
+      "pct": "Calorias do dia",
+      "pctRequired": "Informe a parte do dia.",
+      "slotsOf": "Vagas de {{meal}}",
+      "group": "Grupo",
+      "food": "Alimento preferido",
+      "anyFood": "O primeiro que a pessoa come",
+      "removeSlot": "Remover a vaga {{n}} de {{meal}}"
+    },
+    "foods": {
+      "title": "Alimentos",
+      "intro": "A base da TACO 4ª ed. e os alimentos cadastrados aqui. Os que estão num grupo entram nos planos gerados e nas trocas.",
+      "tabFoods": "Alimentos",
+      "tabGroups": "Grupos",
+      "add": "Cadastrar alimento",
+      "editTitle": "Editar alimento",
+      "edit": "Editar {{name}}",
+      "search": "Buscar",
+      "group": "Grupo",
+      "allGroups": "Todos os grupos",
+      "noGroup": "Sem grupo",
+      "showing": "Mostrando {{shown}} de {{total}}: refine a busca para ver os outros.",
+      "count_one": "{{count}} alimento",
+      "count_other": "{{count}} alimentos",
+      "source": {
+        "taco": "TACO",
+        "admin": "Admin",
+        "user": "Usuário"
+      },
+      "inactive": "Inativo",
+      "active": "Ativo (aparece nos planos e na busca)",
+      "nameRequired": "Informe o nome.",
+      "valueRequired": "Informe um número.",
+      "categoryHint": "Seção da lista de compras.",
+      "per100Hint": "Valores em 100 g.",
+      "rawFactorHint": "Fator cru: só para alimentos cozidos. Gramas cruas ≈ gramas cozidas × fator (ex.: arroz 0,36).",
+      "containsHint": "Usado pelas restrições (vegetariano, vegano, sem lactose, sem glúten).",
+      "fields": {
+        "name": "Nome",
+        "category": "Categoria",
+        "kcal": "Calorias",
+        "protein_g": "Proteína",
+        "carbs_g": "Carboidrato",
+        "fat_g": "Gordura",
+        "fiber_g": "Fibras",
+        "sodium_mg": "Sódio",
+        "portion_g": "Porção de referência",
+        "sort_order": "Ordem no grupo",
+        "measure": "Medida caseira",
+        "measure_plural": "Medida no plural",
+        "measure_g": "Gramas da medida",
+        "raw_factor": "Fator cru",
+        "by_unit": "Arredondar por unidade (1 ovo, 2 fatias)",
+        "contains": "Contém"
+      },
+      "contains": {
+        "meat": "Carne",
+        "egg": "Ovo",
+        "dairy": "Leite e derivados",
+        "lactose": "Lactose",
+        "gluten": "Glúten"
+      },
+      "groupsIntro": "Grupos de equivalência: as trocas ficam dentro do grupo. O papel diz como o gerador usa o grupo.",
+      "addGroup": "Criar grupo",
+      "editGroup": "Editar {{name}}",
+      "editGroupTitle": "Editar grupo",
+      "role": "Papel",
+      "roles": {
+        "carb": "Carboidrato",
+        "protein": "Proteína",
+        "fixed": "Porção fixa"
+      },
+      "roleHint": {
+        "carb": "Completa as calorias da refeição.",
+        "protein": "Dimensionado para a meta de proteína.",
+        "fixed": "Uma porção de referência (frutas, verduras, gorduras…)."
+      }
     }
   },
   "exercise": {
@@ -1700,5 +1795,148 @@
     "previous": "Anterior",
     "next": "Próxima",
     "page": "Página {{page}} de {{last}}"
+  },
+  "diet": {
+    "tabs": {
+      "plan": "Meu plano",
+      "today": "Hoje",
+      "shopping": "Compras"
+    },
+    "dayType": {
+      "all": "Todos os dias",
+      "training": "Dia de treino",
+      "rest": "Dia de descanso"
+    },
+    "macros": {
+      "line": "{{kcal}} kcal · P {{protein}} g · C {{carbs}} g · G {{fat}} g",
+      "kcal": "Calorias",
+      "protein_g": "Proteína",
+      "carbs_g": "Carboidrato",
+      "fat_g": "Gordura"
+    },
+    "plan": {
+      "emptyTitle": "Seu plano alimentar",
+      "emptyGenerate": "Seu questionário está concluído. Gere seu plano alimentar com base nas suas respostas.",
+      "emptyQuestionnaire": "Responda o questionário para receber um plano alimentar montado para você, ou monte o seu.",
+      "answerDiet": "Responder alimentação",
+      "generate": "Gerar meu plano alimentar",
+      "buildManual": "Montar plano manual",
+      "offline": "Sem conexão: mostrando a última cópia salva no aparelho. O check das refeições é enviado quando a internet voltar.",
+      "dayType": "Ver o plano do",
+      "trainingDays": "Dias de treino: {{days}}.",
+      "meals": "Refeições do dia",
+      "source": {
+        "generated": "Plano gerado",
+        "manual": "Plano manual"
+      },
+      "splitSingle": "O mesmo plano todos os dias",
+      "splitTrainingRest": "Um plano para dia de treino e outro para dia de descanso",
+      "use": {
+        "generated": "Usar o plano gerado",
+        "manual": "Usar o plano manual"
+      },
+      "switched": "Plano trocado.",
+      "regenerate": "Gerar de novo com minhas respostas",
+      "regenerated": "Plano alimentar gerado de novo.",
+      "editManual": "Editar plano manual",
+      "copyToManual": "Criar plano manual a partir deste",
+      "dayTotal": "Total do dia",
+      "target": "meta {{value}}",
+      "foodsOf": "Alimentos de {{meal}}",
+      "swapFood": "Trocar {{name}}",
+      "swapTitle": "Trocar alimento",
+      "swapText": "Opções no lugar de {{name}} ({{group}}), com a quantidade que dá as mesmas calorias e respeitando suas restrições.",
+      "swapNone": "Não há outro alimento deste grupo que sirva para você.",
+      "swapped": "Alimento trocado."
+    },
+    "calc": {
+      "title": "Como calculamos",
+      "bmr": "Metabolismo basal (Mifflin-St Jeor): {{kcal}} kcal.",
+      "tdee": "Gasto diário estimado: {{kcal}} kcal (fator de atividade {{factor}}).",
+      "goal": "Ajuste do objetivo: {{pct}}% → {{kcal}} kcal por dia.",
+      "protein": "Proteína: {{g}} g ({{perKg}} g por kg).",
+      "reference": "IMC {{bmi}}: proteína e gordura calculadas sobre o peso de referência de {{weight}}.",
+      "limited": {
+        "min_kcal": "Ajustado para não ficar abaixo do mínimo seguro de calorias.",
+        "max_deficit": "O déficit foi limitado para não passar do máximo seguro.",
+        "bmr": "Ajustado para não ficar abaixo do seu metabolismo basal."
+      }
+    },
+    "today": {
+      "title": "Refeições de hoje",
+      "cardTitle": "Refeições do dia",
+      "meals": "Refeições de hoje",
+      "progress_one": "{{eaten}} de {{count}} refeição feita",
+      "progress_other": "{{eaten}} de {{count}} refeições feitas",
+      "eaten": "Comi",
+      "skipped": "Não comi",
+      "eatenMeal": "Comi: {{meal}}",
+      "skippedMeal": "Não comi: {{meal}}",
+      "noPlan": "Você ainda não tem plano alimentar. Gere ou monte o seu em Meu plano.",
+      "openPlan": "Ver o plano alimentar"
+    },
+    "shopping": {
+      "intro": "Uma semana do seu plano ativo, somando dia de treino e de descanso conforme seus dias de treino. Quantidades como você come (cozido, quando é cozido) e, nos cozidos, quanto comprar cru, aproximadamente.",
+      "noPlan": "A lista de compras sai do seu plano alimentar. Gere ou monte o seu em Meu plano.",
+      "other": "Outros",
+      "progress": "{{done}} de {{total}} itens comprados",
+      "clear": "Desmarcar tudo",
+      "raw": "(≈ {{grams}} cru)"
+    },
+    "myFoods": {
+      "title": "Meus alimentos",
+      "intro": "Cadastre alimentos que não estão na base, com os valores do rótulo. Só você vê e pode usá-los no plano manual.",
+      "add": "Cadastrar alimento",
+      "editTitle": "Editar alimento",
+      "empty": "Você ainda não cadastrou nenhum alimento.",
+      "per100": "Em 100 g: {{line}}",
+      "edit": "Editar {{name}}",
+      "delete": "Excluir {{name}}",
+      "deleteTitle": "Excluir alimento",
+      "deleteText": "Excluir {{name}}? Se ele estiver no seu plano, continua aparecendo lá, mas não pode mais ser escolhido.",
+      "deleteConfirm": "Excluir",
+      "deleted": "Alimento excluído.",
+      "formHint": "Copie do rótulo: o tamanho da porção e os valores dessa porção.",
+      "name": "Nome",
+      "nameRequired": "Informe o nome do alimento.",
+      "valueRequired": "Informe um número.",
+      "fields": {
+        "portion_g": "Porção",
+        "kcal": "Calorias",
+        "protein_g": "Proteína",
+        "carbs_g": "Carboidrato",
+        "fat_g": "Gordura",
+        "fiber_g": "Fibras (opcional)",
+        "sodium_mg": "Sódio (opcional)"
+      }
+    },
+    "manual": {
+      "title": "Plano alimentar manual",
+      "intro": "Monte suas refeições com qualquer alimento da base ou com os seus. As quantidades são sempre em gramas.",
+      "offline": "Sem conexão: dá para ver, mas para salvar é preciso internet.",
+      "noTargets": "Sem metas: elas aparecem quando o questionário está respondido e liberado pela triagem. Você ainda vê o total de calorias e macros.",
+      "split": "Como é o plano?",
+      "single": "Igual todos os dias",
+      "trainingRest": "Treino e descanso",
+      "mealName": "Refeição {{n}}",
+      "mealLabel": "Nome da refeição {{n}}",
+      "mealNameRequired": "Dê um nome à refeição.",
+      "mealEmpty": "Adicione pelo menos um alimento.",
+      "removeMeal": "Remover a refeição {{name}}",
+      "own": "Meu alimento",
+      "grams": "Gramas de {{name}}",
+      "gramsError": "Entre 1 e 2000 g.",
+      "removeFood": "Remover {{name}}",
+      "addFood": "Adicionar alimento",
+      "addMeal": "Adicionar refeição",
+      "save": "Salvar e usar este plano",
+      "saved": "Plano manual salvo e em uso.",
+      "fixErrors": "Confira os campos marcados: toda refeição precisa de nome e de pelo menos um alimento.",
+      "pickTitle": "Escolher alimento",
+      "search": "Buscar alimento",
+      "pickHint": "Não achou? Cadastre em",
+      "noResults": "Nenhum alimento encontrado.",
+      "results": "Alimentos encontrados"
+    }
   }
 }

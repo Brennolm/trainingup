@@ -11,13 +11,13 @@ export const WEIGHTS_KEY = ['body', 'weights'] as const
 export const MEASUREMENTS_KEY = ['body', 'measurements'] as const
 
 /** `offline`: the API could not be reached and this is the copy saved on the device. */
-type Cached<T> = { data: T; offline: boolean }
+export type Cached<T> = { data: T; offline: boolean }
 
 /**
  * Reads from the API and keeps a copy on the device (per account); offline, the copy is used, the
- * same way the workout plan works (8.6).
+ * same way the workout plan works (8.6). Also used by the diet (phase 10).
  */
-function useCachedQuery<T>(queryKey: readonly string[], fetch: () => Promise<T>) {
+export function useCachedQuery<T>(queryKey: readonly string[], fetch: () => Promise<T>) {
   const { data: user } = useMe()
   const userId = user?.id
   return useQuery({

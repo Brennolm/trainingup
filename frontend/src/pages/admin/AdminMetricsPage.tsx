@@ -94,6 +94,7 @@ function MetricsView({ m }: { m: Metrics }) {
       </Group>
       <Group title={t('admin.metrics.usage')}>
         <Tile label={t('admin.metrics.plansGenerated')} value={m.plans_generated} />
+        <Tile label={t('admin.metrics.dietPlansGenerated')} value={m.diet_plans_generated} />
         <Tile label={t('admin.metrics.sessionsLogged')} value={m.sessions_logged} />
       </Group>
     </>

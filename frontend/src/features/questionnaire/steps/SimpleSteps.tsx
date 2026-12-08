@@ -1,4 +1,4 @@
-import { Clock } from 'lucide-react'
+import { useQuery } from '@tanstack/react-query'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Alert } from '../../../components/ui/Alert'
@@ -18,6 +18,7 @@ import {
   WORK_ACTIVITY,
 } from '../options'
 import { StepForm, type StepProps } from '../StepForm'
+import { dietApi, type FoodContains } from '../../diet/dietApi'
 import { INJURIES, LOCATION_EQUIPMENT, type Equipment, type Injury } from '../../workout/exerciseOptions'
 import type {
   CardioPreference,
@@ -30,21 +31,6 @@ import type {
   Weekday,
   WorkActivity,
 } from '../types'
-
-/** Questions that arrive with later phases (foods: 10). */
-export function ComingSoonNote({ title, text }: { title: string; text: string }) {
-  const { t } = useTranslation()
-  return (
-    <div className="ring-border ring-dashed grid gap-1 rounded-xl p-4 ring-1 ring-inset">
-      <span className="text-muted flex items-center gap-2 text-xs font-semibold tracking-wider uppercase">
-        <Clock className="size-4" aria-hidden />
-        {t('questionnaire.soon')}
-      </span>
-      <span className="font-semibold">{title}</span>
-      <span className="text-muted text-sm">{text}</span>
-    </div>
-  )
-}
 
 function useRequired() {
   const { t } = useTranslation()
@@ -258,11 +244,12 @@ export function TrainingStep(props: StepProps) {
   )
 }
 
-/** Step 6 · Alimentação. Foods the user doesn't eat arrive with the food base (phase 10). */
+/** Step 6 · Alimentação: restrictions, foods the person doesn't eat, meals and the kind of plan. */
 export function DietStep(props: StepProps) {
   const { t } = useTranslation()
   const saved = props.questionnaire.diet
   const [restrictions, setRestrictions] = useState<DietRestriction[]>(saved.diet_restrictions ?? [])
+  const [excluded, setExcluded] = useState<number[]>(saved.excluded_foods ?? [])
   const [meals, setMeals] = useState<number | null>(saved.meals_per_day)
   const [split, setSplit] = useState<DietSplit | null>(saved.diet_split)
   const { missing, error } = useRequired()
@@ -271,6 +258,7 @@ export function DietStep(props: StepProps) {
     if (!meals || !split) return missing()
     return {
       diet_restrictions: DIET_RESTRICTIONS.filter((r) => restrictions.includes(r)),
+      excluded_foods: excluded,
       meals_per_day: meals,
       diet_split: split,
     }
@@ -289,10 +277,7 @@ export function DietStep(props: StepProps) {
           label: t(`questionnaire.options.restriction.${v}`),
         }))}
       />
-      <ComingSoonNote
-        title={t('questionnaire.diet.foodsSoon')}
-        text={t('questionnaire.diet.foodsSoonText')}
-      />
+      <ExcludedFoods restrictions={restrictions} values={excluded} onChange={setExcluded} />
       <ChoiceGroup<number>
         label={t('questionnaire.diet.meals')}
         hint={t('questionnaire.diet.mealsHint')}
@@ -314,5 +299,67 @@ export function DietStep(props: StepProps) {
         error={error(!split)}
       />
     </StepForm>
+  )
+}
+
+/** Which foods each restriction already keeps out (mirrors the API's DietRules). */
+const RESTRICTION_EXCLUDES: Record<DietRestriction, FoodContains[]> = {
+  vegetarian: ['meat'],
+  vegan: ['meat', 'egg', 'dairy'],
+  lactose_free: ['lactose'],
+  gluten_free: ['gluten'],
+}
+
+/**
+ * Step 6: foods the person doesn't eat, by group (SPEC 6.3). Foods the chosen restrictions
+ * already keep out are not listed. Optional; without the list (offline), the answer stays as it was.
+ */
+function ExcludedFoods({
+  restrictions,
+  values,
+  onChange,
+}: {
+  restrictions: DietRestriction[]
+  values: number[]
+  onChange: (ids: number[]) => void
+}) {
+  const { t } = useTranslation()
+  const groups = useQuery({ queryKey: ['diet', 'food-groups'], queryFn: dietApi.foodGroups })
+  const out = new Set(restrictions.flatMap((r) => RESTRICTION_EXCLUDES[r]))
+  const allowed = (contains: FoodContains[]) => !contains.some((c) => out.has(c))
+
+  return (
+    <fieldset className="grid gap-2">
+      <legend className="text-text mb-1 text-base font-semibold">{t('questionnaire.diet.foods')}</legend>
+      <p className="text-muted text-sm">{t('questionnaire.diet.foodsHint')}</p>
+      {groups.isPending && <p className="text-muted text-sm">{t('appPages.loading')}</p>}
+      {groups.isError && <Alert tone="warning">{t('questionnaire.diet.foodsUnavailable')}</Alert>}
+      {groups.data?.map((group) => {
+        const foods = group.foods.filter((f) => allowed(f.contains))
+        if (foods.length === 0) return null
+        const chosen = foods.filter((f) => values.includes(f.id)).length
+        return (
+          <details key={group.id} className="bg-surface-2 rounded-xl px-4 py-1">
+            <summary className="flex min-h-11 cursor-pointer items-center justify-between gap-3 font-semibold">
+              {group.name}
+              {chosen > 0 && (
+                <span className="text-muted text-sm font-normal">
+                  {t('questionnaire.diet.foodsChosen', { count: chosen })}
+                </span>
+              )}
+            </summary>
+            <div className="pb-3">
+              <MultiChoice<string>
+                label={<span className="sr-only">{group.name}</span>}
+                values={values.map(String)}
+                onChange={(ids) => onChange(ids.map(Number))}
+                layout="grid"
+                options={foods.map((f) => ({ value: String(f.id), label: f.name }))}
+              />
+            </div>
+          </details>
+        )
+      })}
+    </fieldset>
   )
 }

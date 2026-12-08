@@ -193,6 +193,9 @@ class QuestionnaireController extends Controller
             'diet' => [
                 'diet_restrictions' => ['present', 'array'],
                 'diet_restrictions.*' => ['string', 'distinct', Rule::in(O::DIET_RESTRICTIONS)],
+                // Optional: foods of the base's groups the person doesn't eat (SPEC 6.3 step 6).
+                'excluded_foods' => ['sometimes', 'array', 'max:200'],
+                'excluded_foods.*' => ['integer', 'distinct', Rule::exists('foods', 'id')->whereNull('owner_user_id')->whereNotNull('food_group_id')],
                 'meals_per_day' => ['required', 'integer', 'between:'.implode(',', O::MEALS_PER_DAY)],
                 'diet_split' => ['required', Rule::in(O::DIET_SPLITS)],
             ],
@@ -220,6 +223,10 @@ class QuestionnaireController extends Controller
             'diet' => [
                 ...$data,
                 'diet_restrictions' => array_values(array_intersect(O::DIET_RESTRICTIONS, $data['diet_restrictions'])),
+                // Left out (older app versions): the saved answer stays.
+                ...(array_key_exists('excluded_foods', $data)
+                    ? ['excluded_foods' => collect($data['excluded_foods'])->map(fn ($id) => (int) $id)->sort()->values()->all()]
+                    : []),
             ],
             default => $data,
         };

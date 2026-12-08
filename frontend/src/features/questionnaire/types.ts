@@ -55,6 +55,8 @@ export type Questionnaire = {
     diet_restrictions: DietRestriction[] | null
     meals_per_day: number | null
     diet_split: DietSplit | null
+    /** Ids of group foods the person does not eat (phase 10). */
+    excluded_foods: number[] | null
   }
   filled_sections: Section[]
   blocked: boolean

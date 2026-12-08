@@ -7,6 +7,7 @@ import { useQueryClient } from '@tanstack/react-query'
 import { useEffect, useSyncExternalStore } from 'react'
 import { ApiError } from '../../lib/api'
 import { idbDelete, idbGet, idbSet } from '../../lib/idb'
+import { dietApi, type MealCheckStatus } from '../diet/dietApi'
 import { bodyApi, type MeasurementValues } from '../progress/bodyApi'
 import { sessionsApi, type CardioPayload, type SessionPayload } from './sessionsApi'
 import type { CardioType, WorkoutPlan, WorkoutPlanExercise } from './workoutPlansApi'
@@ -50,13 +51,22 @@ export const draftStore = {
 /**
  * Waiting to be sent. Sessions and cardio have a UUID made here (the API stores each once). Body
  * weight and measurements (phase 9) are keyed by day (`weight:<date>`, `measurements:<date>`):
- * a newer change of the same day replaces the queued one, and the API keeps the last value.
+ * a newer change of the same day replaces the queued one, and the API keeps the last value. Meal
+ * checks (phase 10.7) work the same way, keyed by day and meal (`meal-check:<date>:<meal>`).
  */
 export type OutboxItem =
   | { kind: 'session'; id: string; payload: SessionPayload }
   | { kind: 'cardio'; id: string; payload: CardioPayload }
   | { kind: 'weight'; id: string; date: string; weightKg: number | null }
   | { kind: 'measurements'; id: string; date: string; values: MeasurementValues }
+  | {
+      kind: 'meal-check'
+      id: string
+      date: string
+      mealId: number
+      mealName: string
+      status: MealCheckStatus | null
+    }
 
 const EMPTY: OutboxItem[] = []
 const cache = new Map<number, OutboxItem[]>()
@@ -86,7 +96,7 @@ function merge(queued: OutboxItem, item: OutboxItem): OutboxItem | null {
   if (queued.kind === 'measurements' && item.kind === 'measurements') {
     return { ...item, values: { ...queued.values, ...item.values } }
   }
-  return item.kind === 'weight' ? item : queued
+  return item.kind === 'weight' || item.kind === 'meal-check' ? item : queued
 }
 
 /** Queues something to send and tries to send it right away (resolves with how many were sent). */
@@ -114,6 +124,8 @@ async function send(item: OutboxItem) {
         : bodyApi.saveWeight(item.date, item.weightKg)
     case 'measurements':
       return bodyApi.saveMeasurements(item.date, item.values)
+    case 'meal-check':
+      return dietApi.saveMealCheck(item.date, item.mealId, item.status)
   }
 }
 
@@ -174,6 +186,7 @@ export const WORKOUT_QUERY_KEYS = [
   ['workout-history'],
   ['exercise-progress'],
   ['body'],
+  ['diet'],
 ] as const
 
 /** Mounted once in the signed-in area: sends the queue on start and whenever the device is back online. */

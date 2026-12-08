@@ -23,6 +23,8 @@ export const ROUTES = {
   myDataSection: '/perfil/meus-dados/:section',
   manualPlan: '/treino/ficha',
   session: '/treino/sessao',
+  dietManual: '/dieta/plano-manual',
+  myFoods: '/dieta/meus-alimentos',
   // Admin panel (role admin)
   admin: '/admin',
   adminUsers: '/admin/usuarios',
@@ -31,4 +33,6 @@ export const ROUTES = {
   adminExercises: '/admin/exercicios',
   adminTemplates: '/admin/moldes-de-treino',
   adminMeasurements: '/admin/medidas',
+  adminFoods: '/admin/alimentos',
+  adminMealTemplates: '/admin/moldes-de-refeicao',
 } as const
