@@ -3,6 +3,7 @@
 use App\Http\Controllers\AccountController;
 use App\Http\Controllers\Admin\AlertController;
 use App\Http\Controllers\Admin\ExerciseController as AdminExerciseController;
+use App\Http\Controllers\Admin\MeasurementTypeController;
 use App\Http\Controllers\Admin\MetricsController;
 use App\Http\Controllers\Admin\SettingsController;
 use App\Http\Controllers\Admin\UserController as AdminUserController;
@@ -13,6 +14,7 @@ use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\PasswordResetController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Auth\TwoFactorChallengeController;
+use App\Http\Controllers\BodyController;
 use App\Http\Controllers\ConsentController;
 use App\Http\Controllers\ExerciseController;
 use App\Http\Controllers\ExerciseMediaController;
@@ -86,6 +88,10 @@ Route::middleware(['auth:sanctum', 'verified.email', 'admin'])->prefix('admin')-
     Route::put('/exercises/{exercise}', [AdminExerciseController::class, 'update']);
     Route::post('/exercises/{exercise}/image', [AdminExerciseController::class, 'storeImage']);
     Route::delete('/exercises/{exercise}/image', [AdminExerciseController::class, 'destroyImage']);
+    Route::get('/measurement-types', [MeasurementTypeController::class, 'index']);
+    Route::post('/measurement-types', [MeasurementTypeController::class, 'store']);
+    Route::put('/measurement-types/order', [MeasurementTypeController::class, 'order']);
+    Route::put('/measurement-types/{type}', [MeasurementTypeController::class, 'update'])->whereNumber('type');
     Route::get('/workout-templates', [WorkoutTemplateController::class, 'index']);
     Route::get('/workout-templates/{frequency}/{goal}/versions', [WorkoutTemplateController::class, 'versions'])
         ->whereIn('frequency', ['2', '3', '4', '5', '6'])->whereIn('goal', QuestionnaireOptions::GOALS);
@@ -124,6 +130,14 @@ Route::middleware(['auth:sanctum', 'verified.email'])->group(function () {
     Route::put('/cardio-logs/{id}', [WorkoutSessionController::class, 'storeCardio'])->whereUuid('id');
     Route::get('/exercise-progress', [ExerciseProgressController::class, 'index']);
     Route::get('/exercise-progress/{exercise}', [ExerciseProgressController::class, 'show']);
+
+    // Body weight and measurements (SPEC 5.8, phase 9), keyed by day: the offline queue may send
+    // the same day again safely.
+    Route::get('/body-weights', [BodyController::class, 'weights']);
+    Route::put('/body-weights/{date}', [BodyController::class, 'saveWeight']);
+    Route::delete('/body-weights/{date}', [BodyController::class, 'destroyWeight']);
+    Route::get('/body-measurements', [BodyController::class, 'measurements']);
+    Route::put('/body-measurements/{date}', [BodyController::class, 'saveMeasurements']);
 
     Route::middleware('throttle:two-factor')->group(function () {
         Route::post('/profile/two-factor', [TwoFactorController::class, 'store']);

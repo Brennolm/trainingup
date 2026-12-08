@@ -16,6 +16,10 @@ return [
             'image_removed' => 'Imagem removida.',
         ],
     ],
+    'measurements' => [
+        'created' => 'Medida criada.',
+        'saved' => 'Medida salva.',
+    ],
     'settings' => [
         'range' => 'Informe um valor entre :min e :max.',
         'saved' => 'Parâmetros salvos. Valem para os planos gerados daqui em diante.',
