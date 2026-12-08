@@ -31,4 +31,17 @@ return [
         'days_count' => 'O molde de :frequency treinos por semana precisa ter :frequency dias.',
         'isolation_muscle' => 'Escolha o grupo muscular da vaga de isolado.',
     ],
+    'meal_templates' => [
+        'meals_count' => 'O molde de :count refeições precisa ter :count refeições.',
+        'pct_total' => 'As porcentagens das refeições precisam somar 100% (agora somam :total%).',
+        'food_group' => 'O alimento preferido precisa ser do grupo da vaga.',
+    ],
+    'foods' => [
+        'created' => 'Alimento criado.',
+        'saved' => 'Alimento salvo.',
+    ],
+    'food_groups' => [
+        'created' => 'Grupo criado.',
+        'saved' => 'Grupo salvo.',
+    ],
 ];

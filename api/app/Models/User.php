@@ -121,6 +121,30 @@ class User extends Authenticatable
         return $this->hasMany(BodyMeasurement::class);
     }
 
+    /** @return HasMany<DietPlan, $this> */
+    public function dietPlans(): HasMany
+    {
+        return $this->hasMany(DietPlan::class);
+    }
+
+    /** The diet plan in use (generated or manual), if any. */
+    public function activeDietPlan(): ?DietPlan
+    {
+        return $this->dietPlans()->where('is_active', true)->latest('id')->first();
+    }
+
+    /** @return HasMany<MealCheck, $this> */
+    public function mealChecks(): HasMany
+    {
+        return $this->hasMany(MealCheck::class);
+    }
+
+    /** @return HasMany<Food, $this> the person's own foods (SPEC 5.4) */
+    public function ownFoods(): HasMany
+    {
+        return $this->hasMany(Food::class, 'owner_user_id');
+    }
+
     /** The plan in use (generated or manual), if any. */
     public function activeWorkoutPlan(): ?WorkoutPlan
     {

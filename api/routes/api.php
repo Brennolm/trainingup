@@ -3,6 +3,9 @@
 use App\Http\Controllers\AccountController;
 use App\Http\Controllers\Admin\AlertController;
 use App\Http\Controllers\Admin\ExerciseController as AdminExerciseController;
+use App\Http\Controllers\Admin\FoodController as AdminFoodController;
+use App\Http\Controllers\Admin\FoodGroupController;
+use App\Http\Controllers\Admin\MealTemplateController;
 use App\Http\Controllers\Admin\MeasurementTypeController;
 use App\Http\Controllers\Admin\MetricsController;
 use App\Http\Controllers\Admin\SettingsController;
@@ -16,11 +19,15 @@ use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Auth\TwoFactorChallengeController;
 use App\Http\Controllers\BodyController;
 use App\Http\Controllers\ConsentController;
+use App\Http\Controllers\DietPlanController;
 use App\Http\Controllers\ExerciseController;
 use App\Http\Controllers\ExerciseMediaController;
 use App\Http\Controllers\ExerciseProgressController;
+use App\Http\Controllers\FoodController;
 use App\Http\Controllers\ImpersonationController;
+use App\Http\Controllers\MealCheckController;
 use App\Http\Controllers\MeController;
+use App\Http\Controllers\MyFoodController;
 use App\Http\Controllers\PasswordController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\QuestionnaireController;
@@ -97,6 +104,16 @@ Route::middleware(['auth:sanctum', 'verified.email', 'admin'])->prefix('admin')-
         ->whereIn('frequency', ['2', '3', '4', '5', '6'])->whereIn('goal', QuestionnaireOptions::GOALS);
     Route::put('/workout-templates/{frequency}/{goal}', [WorkoutTemplateController::class, 'update'])
         ->whereIn('frequency', ['2', '3', '4', '5', '6'])->whereIn('goal', QuestionnaireOptions::GOALS);
+    Route::get('/foods', [AdminFoodController::class, 'index']);
+    Route::post('/foods', [AdminFoodController::class, 'store']);
+    Route::put('/foods/{food}', [AdminFoodController::class, 'update']);
+    Route::get('/food-groups', [FoodGroupController::class, 'index']);
+    Route::post('/food-groups', [FoodGroupController::class, 'store']);
+    Route::put('/food-groups/order', [FoodGroupController::class, 'order']);
+    Route::put('/food-groups/{group}', [FoodGroupController::class, 'update'])->whereNumber('group');
+    Route::get('/meal-templates', [MealTemplateController::class, 'index']);
+    Route::get('/meal-templates/{meals}/versions', [MealTemplateController::class, 'versions'])->whereIn('meals', ['3', '4', '5', '6']);
+    Route::put('/meal-templates/{meals}', [MealTemplateController::class, 'update'])->whereIn('meals', ['3', '4', '5', '6']);
 });
 
 // The app itself: signed in and e-mail confirmed.
@@ -138,6 +155,25 @@ Route::middleware(['auth:sanctum', 'verified.email'])->group(function () {
     Route::delete('/body-weights/{date}', [BodyController::class, 'destroyWeight']);
     Route::get('/body-measurements', [BodyController::class, 'measurements']);
     Route::put('/body-measurements/{date}', [BodyController::class, 'saveMeasurements']);
+
+    // Diet (SPEC 5.2–5.4, 6.4, phase 10).
+    Route::get('/foods', [FoodController::class, 'index']);
+    Route::get('/food-groups', [FoodController::class, 'groups']);
+    Route::get('/my-foods', [MyFoodController::class, 'index']);
+    Route::post('/my-foods', [MyFoodController::class, 'store']);
+    Route::put('/my-foods/{food}', [MyFoodController::class, 'update']);
+    Route::delete('/my-foods/{food}', [MyFoodController::class, 'destroy']);
+    Route::get('/diet-plans', [DietPlanController::class, 'index']);
+    Route::get('/diet-plans/current', [DietPlanController::class, 'current']);
+    Route::get('/diet-plans/targets', [DietPlanController::class, 'targets']);
+    Route::post('/diet-plans/generate', [DietPlanController::class, 'generate']);
+    Route::put('/diet-plans/manual', [DietPlanController::class, 'saveManual']);
+    Route::post('/diet-plans/{plan}/activate', [DietPlanController::class, 'activate']);
+    Route::get('/diet-plan-items/{item}/alternatives', [DietPlanController::class, 'alternatives']);
+    Route::patch('/diet-plan-items/{item}', [DietPlanController::class, 'swap']);
+    // "Comi / não comi", keyed by day and meal (the offline queue may send it again).
+    Route::get('/meal-checks', [MealCheckController::class, 'index']);
+    Route::put('/meal-checks/{date}/{meal}', [MealCheckController::class, 'save'])->whereNumber('meal');
 
     Route::middleware('throttle:two-factor')->group(function () {
         Route::post('/profile/two-factor', [TwoFactorController::class, 'store']);
