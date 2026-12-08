@@ -1,8 +1,9 @@
 # Changelog
 
-**Fase atual:** 10 — Dieta, feita em 2026-12-08 e aguardando o teste do Brenno (ainda não publicada). Fase 9 publicada em 2026-12-08. Fase 8 publicada (imagens da 8.1 em validação por um profissional). Fases 3 a 7 publicadas em 2026-11-22.
+**Fase atual:** 10 — Dieta, publicada em 2026-12-08. Fase 9 publicada em 2026-12-08. Fase 8 publicada (imagens da 8.1 em validação por um profissional). Fases 3 a 7 publicadas em 2026-11-22.
 
 ## 2026-12-08
+- Dieta: com IMC ≥ 30, o metabolismo basal usa o **peso ajustado** (peso de referência + 25% do excesso; parâmetro `bmr.adjusted_excess_pct` no admin). Antes usava o peso real e superestimava as calorias de quem tem muita gordura (ex.: 115 kg, 1,71 m: 2.882 → ~2.450 kcal para perder gordura). "Como calculamos" mostra o peso ajustado. Planos já gerados só mudam ao gerar de novo.
 - Fase 10 — Dieta (10.1 a 10.8 feitas juntas a pedido do Brenno; aguardando teste, não publicada):
   - **10.1 Base de alimentos:** importa a TACO 4ª ed. (592 alimentos com dados, valores por 100 g) e uma lista revisável de 87 alimentos em 8 grupos de equivalência (pães, cereais e tapiocas; arroz, massas e tubérculos; feijões e leguminosas; carnes, ovos e proteínas; leites, iogurtes e queijos; verduras e legumes; frutas; gorduras e oleaginosas), com porção de referência, medida caseira e fator cru dos cozidos. Leite integral e desnatado entram como alimentos do admin (valores típicos de rótulo). **Admin → Alimentos** (`/admin/alimentos`): busca, filtro por grupo, cadastrar e editar alimentos, criar, renomear, ordenar e desativar grupos. **Meus alimentos** (`/dieta/meus-alimentos`): a pessoa cadastra um alimento com os valores do rótulo (porção, calorias, macros, fibras e sódio opcionais); só ela vê e pode usar no plano manual.
   - **Questionário → Alimentação:** no lugar do "Em breve", "Alimentos que você não come", por grupo (opcional; o que as restrições já tiram não aparece). O Resumo mostra quantos foram marcados.

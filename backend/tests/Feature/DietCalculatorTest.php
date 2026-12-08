@@ -116,10 +116,26 @@ class DietCalculatorTest extends TestCase
         $this->assertSame(76.6, $r['reference_weight_kg']); // 25 × 1.75²
         $this->assertSame(153, $r['protein_g']); // 2.0 × 76.56
         $this->assertSame(61, $r['fat_g']); // 0.8 × 76.56 (above 20% of the kcal)
+        // BMR on the adjusted weight: 76.56 + 25% × (120 − 76.56) = 87.4 kg
+        $this->assertSame(87.4, $r['bmr_weight_kg']);
+        $this->assertSame(1798, $r['bmr']); // 874.2 + 1093.75 − 175 + 5
+        $this->assertSame(1978, $r['kcal']); // 1798 × 1.375 × 0.8
 
         $below = $this->calc(['weight_kg' => 91, 'height_cm' => 175]); // BMI 29.7
         $this->assertSame(91.0, $below['reference_weight_kg']);
         $this->assertSame(182, $below['protein_g']);
+        $this->assertSame(91.0, $below['bmr_weight_kg']);
+        $this->assertSame(1834, $below['bmr']); // 910 + 1093.75 − 175 + 5: real weight
+    }
+
+    public function test_share_of_the_excess_weight_in_the_bmr_comes_from_the_admin(): void
+    {
+        Settings::update(['bmr.adjusted_excess_pct' => 100], $this->admin());
+        $r = $this->calc(['weight_kg' => 120, 'height_cm' => 175]);
+
+        // 100% of the excess: the real weight again
+        $this->assertSame(120.0, $r['bmr_weight_kg']);
+        $this->assertSame(2124, $r['bmr']); // 1200 + 1093.75 − 175 + 5
     }
 
     public function test_fat_has_a_floor_of_20_percent_of_the_kcal(): void
@@ -134,13 +150,15 @@ class DietCalculatorTest extends TestCase
 
     public function test_carbohydrate_never_goes_negative(): void
     {
-        Settings::update(['protein.lose_fat' => 4, 'fat.g_per_kg' => 2], $this->admin());
+        Settings::update(['protein.lose_fat' => 5, 'fat.g_per_kg' => 2], $this->admin());
         $r = $this->calc(['sex' => 'female', 'weight_kg' => 80, 'height_cm' => 160, 'training_days' => ['mon', 'thu']]);
 
-        // 1610 kcal; BMI 31.25 → reference 64 kg: protein 256 g (1024 kcal); fat 128 g would not fit,
-        // so it goes down to what is left (65 g, above the 20% floor) and carbohydrate is zero.
-        $this->assertSame(256, $r['protein_g']);
-        $this->assertSame(65, $r['fat_g']);
+        // BMI 31.25 → reference 64 kg, BMR on 68 kg: 1344 × 1.375 × 0.8 = 1478 kcal; protein 320 g
+        // (1280 kcal); fat 128 g would not fit, so it goes down to its 20% floor (33 g) and
+        // carbohydrate is zero.
+        $this->assertSame(1478, $r['kcal']);
+        $this->assertSame(320, $r['protein_g']);
+        $this->assertSame(33, $r['fat_g']);
         $this->assertSame(0, $r['carbs_g']);
     }
 

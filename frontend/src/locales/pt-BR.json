@@ -1173,7 +1173,8 @@
           "height_factor": "Fator da altura (cm)",
           "age_factor": "Fator da idade (anos)",
           "male_offset": "Ajuste masculino",
-          "female_offset": "Ajuste feminino"
+          "female_offset": "Ajuste feminino",
+          "adjusted_excess_pct": "Excesso de peso considerado com IMC alto"
         },
         "goal": {
           "lose_fat": {
@@ -1852,6 +1853,7 @@
     "calc": {
       "title": "Como calculamos",
       "bmr": "Metabolismo basal (Mifflin-St Jeor): {{kcal}} kcal.",
+      "bmrAdjusted": "Metabolismo basal (Mifflin-St Jeor): {{kcal}} kcal, sobre o peso ajustado de {{weight}}. Com IMC alto, só parte do excesso de peso entra na conta, porque a gordura gasta pouca energia.",
       "tdee": "Gasto diário estimado: {{kcal}} kcal (fator de atividade {{factor}}).",
       "goal": "Ajuste do objetivo: {{pct}}% → {{kcal}} kcal por dia.",
       "protein": "Proteína: {{g}} g ({{perKg}} g por kg).",

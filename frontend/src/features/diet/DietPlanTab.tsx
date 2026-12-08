@@ -362,7 +362,14 @@ function CalculationCard({ calculation: c }: { calculation: DietCalculation }) {
     <Card className="grid gap-3">
       <CardTitle>{t('diet.calc.title')}</CardTitle>
       <ul className="text-muted grid gap-1 text-sm">
-        <li>{t('diet.calc.bmr', { kcal: formatNumber(c.bmr) })}</li>
+        <li>
+          {c.bmr_weight_kg !== undefined && c.bmi >= 30
+            ? t('diet.calc.bmrAdjusted', {
+                kcal: formatNumber(c.bmr),
+                weight: formatWeight(c.bmr_weight_kg, unit),
+              })
+            : t('diet.calc.bmr', { kcal: formatNumber(c.bmr) })}
+        </li>
         <li>
           {t('diet.calc.tdee', {
             kcal: formatNumber(c.tdee),

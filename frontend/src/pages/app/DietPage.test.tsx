@@ -53,6 +53,25 @@ describe('Dieta', () => {
     expect(screen.getByText('Ajuste do objetivo: -20% → 1.931 kcal por dia.')).toBeInTheDocument()
   })
 
+  it('with BMI of 30 or more, explains the adjusted weight in the BMR and the reference weight', async () => {
+    const plan = dietPlan()
+    plan.calculation = {
+      ...plan.calculation!,
+      bmr: 1798,
+      bmi: 39.2,
+      reference_weight_kg: 76.6,
+      bmr_weight_kg: 87.4,
+    }
+    openDiet({}, plan)
+
+    expect(
+      await screen.findByText(
+        'Metabolismo basal (Mifflin-St Jeor): 1.798 kcal, sobre o peso ajustado de 87,4 kg. Com IMC alto, só parte do excesso de peso entra na conta, porque a gordura gasta pouca energia.',
+      ),
+    ).toBeInTheDocument()
+    expect(screen.getByText(/peso de referência de 76,6 kg/)).toBeInTheDocument()
+  })
+
   it('swaps a food for one of the same group with the same calories', async () => {
     const swapped = dietPlan()
     swapped.days[0].meals[1].items[0] = {

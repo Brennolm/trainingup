@@ -9,7 +9,8 @@ use Carbon\CarbonInterface;
 /**
  * SPEC 5.2: calories and macros, by rules. Every number comes from Settings (editable in the admin).
  *
- * 1. BMR (Mifflin-St Jeor) from sex, weight, height and age.
+ * 1. BMR (Mifflin-St Jeor) from sex, weight, height and age. When the BMI is 30 or more it uses the
+ *    adjusted weight: the reference weight plus 25% of the excess (fat burns little energy).
  * 2. Activity factor from the work routine and workouts per week; TDEE = BMR × factor.
  * 3. Goal adjustment (lose −15/−20%, maintain 0, gain +5/+10%).
  * 4. Locks: deficit at most 25%; never below the BMR nor 1,500 kcal (men) / 1,200 kcal (women).
@@ -29,7 +30,7 @@ class DietCalculator
     /**
      * @return array{
      *     bmr: int, activity_factor: float, tdee: int, goal_pct: float, limited_by: ?string,
-     *     bmi: float, reference_weight_kg: float, protein_g_per_kg: float,
+     *     bmi: float, reference_weight_kg: float, bmr_weight_kg: float, protein_g_per_kg: float,
      *     kcal: int, protein_g: int, fat_g: int, carbs_g: int,
      *     days: array<string, array{kcal: int, protein_g: int, fat_g: int, carbs_g: int}>,
      * }
@@ -41,8 +42,15 @@ class DietCalculator
         $age = $q->user?->birth_date?->diffInYears($today ?? now()) ?? self::FALLBACK_AGE;
         $age = (int) floor($age);
 
+        $heightM = $height / 100;
+        $bmi = $weight / ($heightM ** 2);
+        $referenceWeight = $bmi >= Settings::get('protein.reference_bmi_threshold')
+            ? Settings::get('protein.reference_bmi') * $heightM ** 2
+            : $weight;
+        $bmrWeight = $referenceWeight + ($weight - $referenceWeight) * Settings::get('bmr.adjusted_excess_pct') / 100;
+
         // 1–2
-        $bmr = Settings::get('bmr.weight_factor') * $weight + Settings::get('bmr.height_factor') * $height
+        $bmr = Settings::get('bmr.weight_factor') * $bmrWeight + Settings::get('bmr.height_factor') * $height
             - Settings::get('bmr.age_factor') * $age + Settings::get($q->sex === 'male' ? 'bmr.male_offset' : 'bmr.female_offset');
         $factor = Settings::activityFactor($q->work_activity, count($q->training_days ?? []));
         $tdee = $bmr * $factor;
@@ -65,11 +73,6 @@ class DietCalculator
         $kcal = (int) round($target);
 
         // 5
-        $heightM = $height / 100;
-        $bmi = $weight / ($heightM ** 2);
-        $referenceWeight = $bmi >= Settings::get('protein.reference_bmi_threshold')
-            ? Settings::get('protein.reference_bmi') * $heightM ** 2
-            : $weight;
         $proteinPerKg = Settings::get("protein.{$q->goal}");
         $protein = (int) round($proteinPerKg * $referenceWeight);
         $fat = (int) round(max(Settings::get('fat.g_per_kg') * $referenceWeight, $kcal * Settings::get('fat.min_pct') / 100 / 9));
@@ -95,6 +98,7 @@ class DietCalculator
             'limited_by' => $limitedBy,
             'bmi' => round($bmi, 1),
             'reference_weight_kg' => round($referenceWeight, 1),
+            'bmr_weight_kg' => round($bmrWeight, 1),
             'protein_g_per_kg' => $proteinPerKg,
             'kcal' => $kcal,
             'protein_g' => $protein,

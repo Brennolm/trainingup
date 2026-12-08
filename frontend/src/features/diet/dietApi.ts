@@ -54,6 +54,8 @@ export type DietCalculation = {
   tdee: number
   goal_pct: number
   limited_by: 'min_kcal' | 'max_deficit' | 'bmr' | null
+  /** Weight used in the BMR: the adjusted weight when the BMI is 30 or more (absent in older plans). */
+  bmr_weight_kg?: number
   bmi: number
   reference_weight_kg: number
   protein_g_per_kg: number
