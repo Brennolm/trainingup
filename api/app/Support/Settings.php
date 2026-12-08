@@ -28,6 +28,7 @@ class Settings
         'bmr.age_factor' => [5, 0, 50, 0.01, null],
         'bmr.male_offset' => [5, -500, 500, 1, 'kcal'],
         'bmr.female_offset' => [-161, -500, 500, 1, 'kcal'],
+        'bmr.adjusted_excess_pct' => [25, 0, 100, 1, '%'],
 
         'activity.sedentary.low' => [1.375, 1, 2.5, 0.005, null],
         'activity.sedentary.mid' => [1.55, 1, 2.5, 0.005, null],
