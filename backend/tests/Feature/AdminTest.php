@@ -75,17 +75,17 @@ class AdminTest extends TestCase
     public function test_lists_and_searches_users_with_status_and_last_access(): void
     {
         $admin = $this->admin();
-        User::factory()->create(['name' => 'Ana Lima', 'email' => 'ana@example.com', 'last_seen_at' => '2026-11-20 10:00:00']);
+        User::factory()->create(['name' => 'Ana Zuleika', 'email' => 'zuleika@example.com', 'last_seen_at' => '2026-11-20 10:00:00']);
         User::factory()->unverified()->create(['name' => 'Bruno', 'email' => 'bruno@example.com']);
 
-        $this->actingAs($admin)->fromSpa()->getJson('/api/admin/users?search=ana')
+        $this->actingAs($admin)->fromSpa()->getJson('/api/admin/users?search=zuleika')
             ->assertOk()
             ->assertJsonCount(1, 'data')
-            ->assertJsonPath('data.0.email', 'ana@example.com')
+            ->assertJsonPath('data.0.email', 'zuleika@example.com')
             ->assertJsonPath('data.0.status', 'active')
             ->assertJsonPath('data.0.last_seen_at', '2026-11-20T10:00:00+00:00');
 
-        $this->getJson('/api/admin/users?search=bruno')->assertJsonPath('data.0.status', 'unverified');
+        $this->getJson('/api/admin/users?search=bruno%40example')->assertJsonPath('data.0.status', 'unverified');
         $this->getJson('/api/admin/users')->assertJsonPath('meta.total', 3);
     }
 
