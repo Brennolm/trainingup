@@ -4,6 +4,8 @@ import type { Questionnaire } from '../../features/questionnaire/types'
 import { makeUser, mockApi, signedIn } from '../../test/mockApi'
 import { blockedHealth, emptyQuestionnaire, filledQuestionnaire } from '../../test/questionnaireFixtures'
 import { renderRoute } from '../../test/render'
+import { dietPlan } from '../../test/dietFixtures'
+import { fullPlan } from '../../test/workoutFixtures'
 
 const completed = filledQuestionnaire({ completed_at: '2026-11-22T13:00:00Z' })
 const state = (data: Questionnaire | null = completed, consent = true) => ({
@@ -197,5 +199,96 @@ describe('Hoje', () => {
       'href',
       '/perfil/meus-dados',
     )
+  })
+})
+
+describe('Meus dados → gerar um novo plano (SPEC 5.10)', () => {
+  const savedGoal = {
+    body: { data: { ...completed, goal: { goal: 'maintain', goal_pace: null } } },
+  }
+  const plans = (source: 'generated' | 'manual') => ({
+    body: { data: [{ id: 1, source, is_active: true, days_count: 1, created_at: '2026-11-22T13:00:00Z' }] },
+  })
+
+  async function saveGoal(user: ReturnType<typeof renderRoute>['user']) {
+    const goals = await screen.findByRole('group', { name: 'Qual é o seu objetivo?' })
+    await user.click(within(goals).getByRole('radio', { name: 'Manter o peso' }))
+    await user.click(screen.getByRole('button', { name: 'Salvar' }))
+  }
+
+  it('whoever had a generated plan is asked, and both plans are generated again', async () => {
+    const { callsTo } = mockApi({
+      'GET /api/user': signedIn(makeUser()),
+      'GET /api/questionnaire': state(),
+      'PUT /api/questionnaire/sections/goal': savedGoal,
+      'GET /api/workout-plans': plans('generated'),
+      'GET /api/diet-plans': { body: { data: [] } },
+      'POST /api/workout-plans/generate': { status: 201, body: { data: fullPlan() } },
+      'POST /api/diet-plans/generate': { status: 201, body: { data: dietPlan() } },
+    })
+    const { user, router } = renderRoute('/perfil/meus-dados/objetivo')
+
+    await saveGoal(user)
+
+    const dialog = await screen.findByRole('dialog', { name: 'Gerar um novo plano?' })
+    expect(router.state.location.pathname).toBe('/perfil/meus-dados/objetivo')
+    await user.click(within(dialog).getByRole('button', { name: 'Gerar novos planos' }))
+
+    expect(await screen.findByText('Novos planos gerados.')).toBeInTheDocument()
+    expect(router.state.location.pathname).toBe('/perfil/meus-dados')
+    expect(callsTo('POST /api/workout-plans/generate')).toHaveLength(1)
+    expect(callsTo('POST /api/diet-plans/generate')).toHaveLength(1)
+  })
+
+  it('"Agora não" keeps the plans and goes back', async () => {
+    const { callsTo } = mockApi({
+      'GET /api/user': signedIn(makeUser()),
+      'GET /api/questionnaire': state(),
+      'PUT /api/questionnaire/sections/goal': savedGoal,
+      'GET /api/workout-plans': plans('generated'),
+      'GET /api/diet-plans': { body: { data: [] } },
+    })
+    const { user, router } = renderRoute('/perfil/meus-dados/objetivo')
+
+    await saveGoal(user)
+    await user.click(await screen.findByRole('button', { name: 'Agora não' }))
+
+    expect(router.state.location.pathname).toBe('/perfil/meus-dados')
+    expect(callsTo('POST /api/workout-plans/generate')).toHaveLength(0)
+  })
+
+  it('says which plan failed', async () => {
+    mockApi({
+      'GET /api/user': signedIn(makeUser()),
+      'GET /api/questionnaire': state(),
+      'PUT /api/questionnaire/sections/goal': savedGoal,
+      'GET /api/workout-plans': plans('generated'),
+      'GET /api/diet-plans': { body: { data: [] } },
+      'POST /api/workout-plans/generate': { status: 201, body: { data: fullPlan() } },
+      'POST /api/diet-plans/generate': { status: 500, body: { message: 'Erro' } },
+    })
+    const { user } = renderRoute('/perfil/meus-dados/objetivo')
+
+    await saveGoal(user)
+    await user.click(await screen.findByRole('button', { name: 'Gerar novos planos' }))
+
+    expect(await screen.findByText(/O treino foi gerado, mas a dieta não/)).toBeInTheDocument()
+  })
+
+  it('only manual plans: nothing to ask', async () => {
+    mockApi({
+      'GET /api/user': signedIn(makeUser()),
+      'GET /api/questionnaire': state(),
+      'PUT /api/questionnaire/sections/goal': savedGoal,
+      'GET /api/workout-plans': plans('manual'),
+      'GET /api/diet-plans': { body: { data: [] } },
+    })
+    const { user, router } = renderRoute('/perfil/meus-dados/objetivo')
+
+    await saveGoal(user)
+
+    expect(await screen.findByText('Alteração salva.')).toBeInTheDocument()
+    expect(router.state.location.pathname).toBe('/perfil/meus-dados')
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
   })
 })

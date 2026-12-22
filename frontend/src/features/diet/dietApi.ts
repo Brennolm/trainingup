@@ -79,6 +79,11 @@ export type DietPlanSummary = {
   created_at: string
 }
 
+/** A plan in the history (SPEC 5.10): calories and meals of each kind of day. */
+export type DietPlanHistoryItem = DietPlanSummary & {
+  days: { day_type: DayType; kcal: number | null; meals_count: number }[]
+}
+
 /** Targets for the manual plan editor: one day for every day, or training and rest days. */
 export type DietTargets = { all: Macros; training: Macros; rest: Macros; training_weekdays: Weekday[] }
 
@@ -113,6 +118,8 @@ type One = { data: DietPlan }
 export const dietApi = {
   current: async () => (await api.get<{ data: DietPlan | null }>('/api/diet-plans/current')).data,
   list: async () => (await api.get<{ data: DietPlanSummary[] }>('/api/diet-plans')).data,
+  history: async () => (await api.get<{ data: DietPlanHistoryItem[] }>('/api/diet-plans/history')).data,
+  show: async (id: number) => (await api.get<One>(`/api/diet-plans/${id}`)).data,
   /** SPEC 5.3: a new plan from the completed questionnaire. */
   generate: async () => (await api.post<One>('/api/diet-plans/generate')).data,
   activate: async (id: number) => (await api.post<One>(`/api/diet-plans/${id}/activate`)).data,

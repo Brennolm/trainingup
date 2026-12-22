@@ -6,6 +6,7 @@ import { Alert } from '../../components/ui/Alert'
 import { Button } from '../../components/ui/Button'
 import { ButtonLink } from '../../components/ui/ButtonLink'
 import { Card, CardTitle } from '../../components/ui/Card'
+import { Modal } from '../../components/ui/Modal'
 import { useToast } from '../../components/ui/toastContext'
 import { errorMessage } from '../../features/auth/errors'
 import { useMe } from '../../features/auth/useAuth'
@@ -18,6 +19,7 @@ import {
   useSetQuestionnaire,
 } from '../../features/questionnaire/questionnaireApi'
 import { describeSection, STEP_COMPONENTS } from '../../features/questionnaire/sections'
+import { useHasGeneratedPlan, useRegeneratePlans } from '../../features/reassessment/reassessment'
 import { ROUTES } from '../../routes'
 
 const dateFormat = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeStyle: 'short' })
@@ -177,6 +179,8 @@ export function MyDataSectionPage() {
   const { section: slug } = useParams()
   const section = sectionFromSlug(slug)
   const query = useQuestionnaire()
+  const hasGenerated = useHasGeneratedPlan()
+  const [askRegenerate, setAskRegenerate] = useState(false)
 
   useEffect(() => {
     if (section) document.title = `${t(`questionnaire.steps.${section}`)} · ${t('app.name')}`
@@ -195,11 +199,55 @@ export function MyDataSectionPage() {
       <Step
         questionnaire={questionnaire}
         submitLabel={t('common.save')}
-        onSaved={() => {
+        onSaved={(saved) => {
           toast({ title: t('myData.saved') })
-          void navigate(ROUTES.myData)
+          // SPEC 5.10: whoever had a generated plan is asked whether to make a new one.
+          if (hasGenerated.data && !saved.blocked) setAskRegenerate(true)
+          else void navigate(ROUTES.myData)
         }}
       />
+      <RegenerateModal open={askRegenerate} onDone={() => void navigate(ROUTES.myData)} />
     </Page>
+  )
+}
+
+/** "Quer gerar um novo plano com isso?" after saving a section of "Meus dados". */
+function RegenerateModal({ open, onDone }: { open: boolean; onDone: () => void }) {
+  const { t } = useTranslation()
+  const toast = useToast()
+  const regenerate = useRegeneratePlans()
+  const [loading, setLoading] = useState(false)
+
+  const run = async () => {
+    setLoading(true)
+    const result = await regenerate()
+    setLoading(false)
+    if (result.workout && result.diet) toast({ title: t('myData.regenerate.done') })
+    else if (result.workout || result.diet)
+      toast({
+        title: t(result.workout ? 'myData.regenerate.dietFailed' : 'myData.regenerate.workoutFailed'),
+        tone: 'error',
+      })
+    else toast({ title: t('myData.regenerate.failed'), tone: 'error' })
+    onDone()
+  }
+
+  return (
+    <Modal
+      open={open}
+      onOpenChange={(next) => !next && !loading && onDone()}
+      title={t('myData.regenerate.title')}
+      description={t('myData.regenerate.text')}
+      footer={
+        <>
+          <Button variant="ghost" size="lg" onClick={onDone} disabled={loading}>
+            {t('myData.regenerate.later')}
+          </Button>
+          <Button size="lg" onClick={run} loading={loading}>
+            {t('myData.regenerate.confirm')}
+          </Button>
+        </>
+      }
+    />
   )
 }

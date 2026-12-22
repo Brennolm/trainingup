@@ -41,6 +41,9 @@ export function useSetPlan() {
     (plan: WorkoutPlan) => {
       queryClient.setQueryData<PlanState>(PLAN_QUERY_KEY, { plan, offline: false })
       void queryClient.invalidateQueries({ queryKey: ['workout-plan', 'list'] })
+      // A new or another plan changes the history and the reassessment notice (phase 12).
+      void queryClient.invalidateQueries({ queryKey: ['plan-history'] })
+      void queryClient.invalidateQueries({ queryKey: ['reassessment'] })
       if (user) void planCache.save(user.id, plan)
     },
     [queryClient, user],

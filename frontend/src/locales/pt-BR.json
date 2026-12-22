@@ -1006,7 +1006,17 @@
     "redoText": "Refaça o questionário completo quando seu corpo ou sua rotina mudarem. Cada reavaliação vira uma nova versão.",
     "redo": "Refazer questionário",
     "back": "Voltar para Meus dados",
-    "saved": "Alteração salva."
+    "saved": "Alteração salva.",
+    "regenerate": {
+      "title": "Gerar um novo plano?",
+      "text": "Quer gerar um novo plano de treino e de dieta com isso? Os planos atuais ficam em Planos anteriores.",
+      "confirm": "Gerar novos planos",
+      "later": "Agora não",
+      "done": "Novos planos gerados.",
+      "workoutFailed": "A dieta foi gerada, mas o treino não. Tente de novo em Treino → Meu plano.",
+      "dietFailed": "O treino foi gerado, mas a dieta não. Tente de novo em Dieta → Meu plano.",
+      "failed": "Não foi possível gerar os planos agora. Tente de novo em Treino e Dieta."
+    }
   },
   "admin": {
     "title": "Painel admin",
@@ -1095,7 +1105,7 @@
       }
     },
     "settings": {
-      "intro": "Valores usados no cálculo da dieta (SPEC 5.2) e na montagem do treino (SPEC 5.5). Alterações valem só para os planos gerados depois.",
+      "intro": "Valores usados no cálculo da dieta (SPEC 5.2), na montagem do treino (SPEC 5.5) e no aviso de reavaliação (SPEC 5.10). Alterações nos cálculos valem só para os planos gerados depois.",
       "save": "Salvar parâmetros",
       "restore": "Restaurar padrões",
       "default": "Padrão: {{value}}",
@@ -1110,7 +1120,9 @@
         "reps": "reps",
         "s": "s",
         "per_week": "×/semana",
-        "min": "min"
+        "min": "min",
+        "weeks": "semanas",
+        "kg": "kg"
       },
       "buckets": {
         "low": "2–3 treinos/semana",
@@ -1165,6 +1177,10 @@
         "cardio": {
           "title": "Cardio",
           "text": "Sugerido a quem quer cardio, conforme o objetivo, de preferência nos dias sem musculação. Intensidade moderada; leve para quem quer ganhar massa."
+        },
+        "reassessment": {
+          "title": "Reavaliação",
+          "text": "O Hoje sugere reavaliar depois deste tempo desde o último plano gerado, ou quando o peso registrado desde então mudar esta quantidade em relação ao peso usado no plano."
         }
       },
       "labels": {
@@ -1259,12 +1275,17 @@
             "sessions": "Ganhar massa · vezes por semana",
             "minutes": "Ganhar massa · duração"
           }
+        },
+        "reassessment": {
+          "weeks": "Semanas desde o último plano",
+          "weight_change_kg": "Variação de peso"
         }
       },
       "minAboveMax": "O mínimo não pode ser maior que o máximo.",
       "sections": {
         "diet": "Dieta",
-        "training": "Treino"
+        "training": "Treino",
+        "reassessment": "Reavaliação"
       }
     },
     "exercises": {
@@ -1549,7 +1570,9 @@
       "swapped": "Exercício trocado.",
       "start": "Iniciar treino",
       "quickCheck": "Treino feito",
-      "quickChecked": "{{name}} marcado como feito."
+      "quickChecked": "{{name}} marcado como feito.",
+      "regenerate": "Gerar de novo com minhas respostas",
+      "regenerated": "Plano de treino gerado de novo."
     },
     "cardio": {
       "title": "Cardio",
@@ -1713,7 +1736,8 @@
     "tabs": {
       "weight": "Peso",
       "measurements": "Medidas",
-      "loads": "Cargas"
+      "loads": "Cargas",
+      "consistency": "Consistência"
     },
     "date": "Data",
     "save": "Salvar",
@@ -1789,6 +1813,19 @@
       "previous": "Último: {{value}}",
       "change": "Alterar",
       "seeProgress": "Ver evolução"
+    },
+    "consistency": {
+      "weekTitle": "Consistência da semana",
+      "workouts": "Treinos",
+      "meals": "Refeições",
+      "ofPlanned": "{{done}} de {{planned}}",
+      "seeAll": "Ver semanas anteriores",
+      "intro": "Treinos feitos e refeições marcadas como \"Comi\" em cada semana (segunda a domingo). Na semana atual, as refeições contam até hoje.",
+      "weeks": "Semanas",
+      "thisWeek": "Esta semana",
+      "weekOf": "Semana de {{date}}",
+      "emptyTitle": "Nada por aqui ainda",
+      "emptyText": "Registre treinos ou marque as refeições do dia para acompanhar sua consistência. Quem não marca não é cobrado: o indicador só aparece para quem usa."
     }
   },
   "pagination": {
@@ -1940,5 +1977,41 @@
       "noResults": "Nenhum alimento encontrado.",
       "results": "Alimentos encontrados"
     }
+  },
+  "reassessment": {
+    "title": "Hora de reavaliar",
+    "time_one": "Já faz {{count}} semana desde o seu último plano.",
+    "time_other": "Já faz {{count}} semanas desde o seu último plano.",
+    "weightDown": "Seu peso caiu {{change}} desde o último plano.",
+    "weightUp": "Seu peso subiu {{change}} desde o último plano.",
+    "text": "Atualize suas respostas para os planos acompanharem você. Depois de salvar, dá para gerar planos novos; os atuais ficam no histórico.",
+    "editData": "Atualizar meus dados",
+    "redo": "Refazer o questionário",
+    "later": "Agora não"
+  },
+  "planHistory": {
+    "link": "Planos anteriores",
+    "back": "Voltar",
+    "workoutTitle": "Planos de treino",
+    "dietTitle": "Planos alimentares",
+    "workoutDetail": "Plano de treino",
+    "dietDetail": "Plano alimentar",
+    "intro": "Todos os seus planos, do mais novo ao mais antigo. Toque em um para ver.",
+    "empty": "Você ainda não tem planos.",
+    "active": "Em uso",
+    "source": {
+      "generated": "Plano gerado",
+      "manual": "Montado por você"
+    },
+    "meals_one": "{{count}} refeição",
+    "meals_other": "{{count}} refeições",
+    "createdAt": "Criado em {{date}}",
+    "oldText": {
+      "workout": "Este plano não está em uso. Dá para voltar a usá-lo; o atual continua no histórico.",
+      "diet": "Este plano não está em uso. Dá para voltar a usá-lo; o atual continua no histórico."
+    },
+    "use": "Usar este plano",
+    "used": "Plano em uso.",
+    "notFound": "Plano não encontrado."
   }
 }

@@ -8,7 +8,9 @@ import { BlockedNotice } from '../../features/questionnaire/BlockedNotice'
 import { SECTIONS } from '../../features/questionnaire/options'
 import { useQuestionnaire } from '../../features/questionnaire/questionnaireApi'
 import { TodayMealsCard } from '../../features/diet/MealChecklist'
+import { TodayConsistencyCard } from '../../features/progress/ConsistencyViews'
 import { TodayWeightCard } from '../../features/progress/TodayWeightCard'
+import { ReassessmentNotice } from '../../features/reassessment/ReassessmentNotice'
 import { PendingSyncNotice } from '../../features/workout/PendingSyncNotice'
 import { TodayWorkoutCard } from '../../features/workout/TodayWorkoutCard'
 import { useCurrentPlan } from '../../features/workout/usePlan'
@@ -64,8 +66,11 @@ function QuestionnaireCard({ hasPlan }: { hasPlan: boolean }) {
   )
 }
 
-// "Hoje": greeting, today's workout (brought forward from phase 11), the questionnaire status and
-// today's weight (phase 9) and the meals of the day with their check (phase 10.7).
+/**
+ * "Hoje" (SPEC 6.4, complete in phase 11): greeting and date, notices (pending sync, reassessment),
+ * today's workout, the meals of the day, the questionnaire status, today's weight and the
+ * consistency of the week.
+ */
 export function TodayPage() {
   const { t, i18n } = useTranslation()
   const { data: user } = useMe()
@@ -91,10 +96,12 @@ export function TodayPage() {
         </p>
       </header>
       <PendingSyncNotice />
+      <ReassessmentNotice />
       {current && <TodayWorkoutCard plan={current} />}
       <TodayMealsCard />
       {(plan.data || plan.isError) && <QuestionnaireCard hasPlan={current !== null} />}
       <TodayWeightCard />
+      <TodayConsistencyCard />
     </div>
   )
 }

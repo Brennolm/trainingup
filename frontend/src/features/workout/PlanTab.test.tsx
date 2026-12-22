@@ -176,6 +176,18 @@ describe('Treino → Meu plano', () => {
     expect(day.queryByRole('button', { name: /^Trocar / })).not.toBeInTheDocument()
     expect(screen.queryByRole('button', { name: 'Registrar cardio' })).not.toBeInTheDocument()
   })
+
+  it('"Gerar de novo com minhas respostas" makes a new generated plan (phase 12)', async () => {
+    const { user, callsTo } = setup({
+      'POST /api/workout-plans/generate': { status: 201, body: { data: fullPlan({ id: 3 }) } },
+    })
+
+    await user.click(await screen.findByRole('button', { name: 'Gerar de novo com minhas respostas' }))
+
+    expect(await screen.findByText('Plano de treino gerado de novo.')).toBeInTheDocument()
+    expect(callsTo('POST /api/workout-plans/generate')).toHaveLength(1)
+    expect(screen.getByRole('link', { name: 'Planos anteriores' })).toHaveAttribute('href', '/treino/planos')
+  })
 })
 
 describe('Treino → Meu plano without a plan', () => {

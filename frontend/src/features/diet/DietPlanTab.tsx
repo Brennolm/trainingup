@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
-import { ArrowLeftRight, Apple, CloudOff, Pencil, Sparkles, Utensils } from 'lucide-react'
+import { ArrowLeftRight, Apple, CloudOff, History, Pencil, Sparkles, Utensils } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Alert } from '../../components/ui/Alert'
@@ -39,7 +39,8 @@ export function DietPlanTab() {
       <PendingSyncNotice />
       {query.isPending && <p className="text-muted">{t('appPages.loading')}</p>}
       {query.isError && <Alert tone="error">{errorMessage(query.error, t)}</Alert>}
-      {query.data && (query.plan ? <PlanView plan={query.plan} offline={query.offline} /> : <NoDietPlan />)}
+      {query.data &&
+        (query.plan ? <DietPlanView plan={query.plan} offline={query.offline} /> : <NoDietPlan />)}
     </div>
   )
 }
@@ -107,10 +108,19 @@ export function NoDietPlan() {
   )
 }
 
-function PlanView({ plan, offline }: { plan: DietPlan; offline: boolean }) {
+/** The plan. `archived`: an old plan of the history, read-only (no header, no swaps). */
+export function DietPlanView({
+  plan,
+  offline,
+  archived = false,
+}: {
+  plan: DietPlan
+  offline: boolean
+  archived?: boolean
+}) {
   const { t } = useTranslation()
   const { data: user } = useMe()
-  const readOnly = Boolean(user?.impersonation)
+  const readOnly = Boolean(user?.impersonation) || archived
   const [dayType, setDayType] = useState<DayType>(() => dayTypeOn(plan, new Date()))
   const day = plan.days.find((d) => d.day_type === dayType) ?? plan.days[0]
   const canSwap = plan.source === 'generated' && !offline && !readOnly
@@ -125,7 +135,7 @@ function PlanView({ plan, offline }: { plan: DietPlan; offline: boolean }) {
           </span>
         </Alert>
       )}
-      <PlanHeader plan={plan} offline={offline} readOnly={readOnly} />
+      {!archived && <PlanHeader plan={plan} offline={offline} readOnly={readOnly} />}
       {plan.days.length > 1 && (
         <SegmentedControl<DayType>
           label={t('diet.plan.dayType')}
@@ -217,6 +227,12 @@ function PlanHeader({ plan, offline, readOnly }: { plan: DietPlan; offline: bool
             {t('diet.myFoods.title')}
           </ButtonLink>
         </div>
+      )}
+      {!offline && (
+        <ButtonLink to={ROUTES.dietPlans} variant="ghost" className="sm:w-fit">
+          <History className="size-4" aria-hidden />
+          {t('planHistory.link')}
+        </ButtonLink>
       )}
     </Card>
   )

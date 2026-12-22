@@ -34,10 +34,14 @@ class DietPlanController extends Controller
         return response()->json(['data' => $plan ? $this->present($plan) : null]);
     }
 
-    /** The plans the person can switch to: the latest generated and the manual one. */
+    /**
+     * The plans the person can switch to: one generated (the active one, else the latest) and the
+     * manual one.
+     */
     public function index(Request $request): JsonResponse
     {
-        $plans = $request->user()->dietPlans()->latest('id')->get()->unique('source')->sortBy('source')->values();
+        $plans = $request->user()->dietPlans()->orderByDesc('is_active')->latest('id')->get()
+            ->unique('source')->sortBy('source')->values();
 
         return response()->json(['data' => $plans->map(fn (DietPlan $p) => [
             'id' => $p->id,
@@ -45,6 +49,35 @@ class DietPlanController extends Controller
             'is_active' => $p->is_active,
             'created_at' => $p->created_at?->toIso8601String(),
         ])]);
+    }
+
+    /**
+     * SPEC 5.10: every plan the person had, newest first, with the calories of each kind of day
+     * and the number of meals.
+     */
+    public function history(Request $request): JsonResponse
+    {
+        $plans = $request->user()->dietPlans()->with(['days' => fn ($q) => $q->withCount('meals')])->latest('id')->get();
+
+        return response()->json(['data' => $plans->map(fn (DietPlan $p) => [
+            'id' => $p->id,
+            'source' => $p->source,
+            'is_active' => $p->is_active,
+            'created_at' => $p->created_at?->toIso8601String(),
+            'days' => $p->days->map(fn ($d) => [
+                'day_type' => $d->day_type,
+                'kcal' => $d->target_kcal,
+                'meals_count' => $d->meals_count,
+            ])->values(),
+        ])]);
+    }
+
+    /** One plan of the person (an old one is shown read-only, with "Usar este plano"). */
+    public function show(Request $request, DietPlan $plan): JsonResponse
+    {
+        abort_unless($plan->user_id === $request->user()->id, 404);
+
+        return response()->json(['data' => $this->present($plan)]);
     }
 
     /** "Gerar meus planos" (and Dieta → Meu plano): a new plan from the current questionnaire. */

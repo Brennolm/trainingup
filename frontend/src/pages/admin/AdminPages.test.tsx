@@ -198,6 +198,34 @@ describe('Painel admin', () => {
     expect(callsTo('POST /api/admin/alerts/5/resolve')).toHaveLength(1)
   })
 
+  it('shows the reassessment limits in their own section (phase 12)', async () => {
+    mockApi({
+      'GET /api/user': signedIn(admin),
+      'GET /api/admin/settings': {
+        body: {
+          data: [
+            ...settings,
+            { key: 'reassessment.weeks', value: 4, default: 4, min: 1, max: 26, step: 1, unit: 'weeks' },
+            {
+              key: 'reassessment.weight_change_kg',
+              value: 3,
+              default: 3,
+              min: 0.5,
+              max: 20,
+              step: 0.5,
+              unit: 'kg',
+            },
+          ],
+        },
+      },
+    })
+    renderRoute('/admin/parametros')
+
+    const section = await screen.findByRole('region', { name: 'Reavaliação' })
+    expect(within(section).getByLabelText('Semanas desde o último plano')).toHaveValue('4')
+    expect(within(section).getByLabelText('Variação de peso')).toHaveValue('3')
+  })
+
   it('edits the calculation parameters within their limits', async () => {
     const { callsTo } = mockApi({
       'GET /api/user': signedIn(admin),

@@ -22,9 +22,13 @@ export const ROUTES = {
   myData: '/perfil/meus-dados',
   myDataSection: '/perfil/meus-dados/:section',
   manualPlan: '/treino/ficha',
+  workoutPlans: '/treino/planos',
+  workoutPlanDetail: '/treino/planos/:id',
   session: '/treino/sessao',
   dietManual: '/dieta/plano-manual',
   myFoods: '/dieta/meus-alimentos',
+  dietPlans: '/dieta/planos',
+  dietPlanDetail: '/dieta/planos/:id',
   // Admin panel (role admin)
   admin: '/admin',
   adminUsers: '/admin/usuarios',

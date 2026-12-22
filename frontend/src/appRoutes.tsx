@@ -16,6 +16,12 @@ import { ConsentsPage } from './pages/app/ConsentsPage'
 import { DietManualPlanPage } from './pages/app/DietManualPlanPage'
 import { DietPage } from './pages/app/DietPage'
 import { MyFoodsPage } from './pages/app/MyFoodsPage'
+import {
+  DietPlanDetailPage,
+  DietPlansPage,
+  WorkoutPlanDetailPage,
+  WorkoutPlansPage,
+} from './pages/app/PlanHistoryPages'
 import { MyDataPage, MyDataSectionPage } from './pages/app/MyDataPage'
 import { ProfilePage } from './pages/app/ProfilePage'
 import { ProgressPage } from './pages/app/ProgressPage'
@@ -69,9 +75,13 @@ export const routes: RouteObject[] = [
                   { path: ROUTES.today, element: <TodayPage /> },
                   { path: ROUTES.workout, element: <WorkoutPage /> },
                   { path: ROUTES.manualPlan, element: <ManualPlanPage /> },
+                  { path: ROUTES.workoutPlans, element: <WorkoutPlansPage /> },
+                  { path: ROUTES.workoutPlanDetail, element: <WorkoutPlanDetailPage /> },
                   { path: ROUTES.diet, element: <DietPage /> },
                   { path: ROUTES.dietManual, element: <DietManualPlanPage /> },
                   { path: ROUTES.myFoods, element: <MyFoodsPage /> },
+                  { path: ROUTES.dietPlans, element: <DietPlansPage /> },
+                  { path: ROUTES.dietPlanDetail, element: <DietPlanDetailPage /> },
                   { path: ROUTES.progress, element: <ProgressPage /> },
                   { path: ROUTES.profile, element: <ProfilePage /> },
                   { path: ROUTES.consents, element: <ConsentsPage /> },

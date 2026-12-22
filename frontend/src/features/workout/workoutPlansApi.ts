@@ -57,6 +57,9 @@ export type PlanSummary = {
   created_at: string
 }
 
+/** A plan in the history (SPEC 5.10), with the names of its workouts. */
+export type PlanHistoryItem = PlanSummary & { day_names: string[] }
+
 export type ManualPlanInput = {
   days: {
     name: string
@@ -77,6 +80,8 @@ type One = { data: WorkoutPlan }
 export const workoutPlansApi = {
   current: async () => (await api.get<{ data: WorkoutPlan | null }>('/api/workout-plans/current')).data,
   list: async () => (await api.get<{ data: PlanSummary[] }>('/api/workout-plans')).data,
+  history: async () => (await api.get<{ data: PlanHistoryItem[] }>('/api/workout-plans/history')).data,
+  show: async (id: number) => (await api.get<One>(`/api/workout-plans/${id}`)).data,
   /** SPEC 5.5: builds a new plan from the completed questionnaire; the previous one goes to history. */
   generate: async () => (await api.post<One>('/api/workout-plans/generate')).data,
   activate: async (id: number) => (await api.post<One>(`/api/workout-plans/${id}/activate`)).data,

@@ -15,6 +15,7 @@ import { AdminPage, Loading } from './AdminParts'
 const SECTIONS = {
   diet: ['bmr', 'activity', 'goal', 'limits', 'protein', 'fat', 'split'],
   training: ['sets', 'reps', 'rest', 'exercises', 'cardio'],
+  reassessment: ['reassessment'],
 } as const
 const WORK = ['sedentary', 'standing', 'active'] as const
 const BUCKETS = ['low', 'mid', 'high'] as const

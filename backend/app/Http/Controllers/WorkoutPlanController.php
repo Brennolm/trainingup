@@ -36,19 +36,47 @@ class WorkoutPlanController extends Controller
         return response()->json(['data' => $plan ? $this->present($request->user(), $plan) : null]);
     }
 
-    /** The plans the person can switch to: the latest generated and the manual one. */
+    /**
+     * The plans the person can switch to: one generated (the active one, else the latest) and the
+     * manual one.
+     */
     public function index(Request $request): JsonResponse
     {
-        $plans = $request->user()->workoutPlans()->withCount('days')->latest('id')->get()
+        $plans = $request->user()->workoutPlans()->withCount('days')->orderByDesc('is_active')->latest('id')->get()
             ->unique('source')->sortBy('source')->values();
 
+        return response()->json(['data' => $plans->map(fn (WorkoutPlan $p) => self::summary($p))]);
+    }
+
+    /** SPEC 5.10: every plan the person had, newest first (old generated plans are the history). */
+    public function history(Request $request): JsonResponse
+    {
+        $plans = $request->user()->workoutPlans()->withCount('days')->with('days:id,workout_plan_id,name,position')
+            ->latest('id')->get();
+
         return response()->json(['data' => $plans->map(fn (WorkoutPlan $p) => [
+            ...self::summary($p),
+            'day_names' => $p->days->sortBy('position')->pluck('name')->values(),
+        ])]);
+    }
+
+    /** One plan of the person (an old one is shown read-only, with "Usar este plano"). */
+    public function show(Request $request, WorkoutPlan $plan): JsonResponse
+    {
+        abort_unless($plan->user_id === $request->user()->id, 404);
+
+        return response()->json(['data' => $this->present($request->user(), $plan)]);
+    }
+
+    private static function summary(WorkoutPlan $p): array
+    {
+        return [
             'id' => $p->id,
             'source' => $p->source,
             'is_active' => $p->is_active,
             'days_count' => $p->days_count,
             'created_at' => $p->created_at?->toIso8601String(),
-        ])]);
+        ];
     }
 
     /**

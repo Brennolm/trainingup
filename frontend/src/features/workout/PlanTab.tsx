@@ -5,6 +5,7 @@ import {
   CloudOff,
   Dumbbell,
   Footprints,
+  History,
   Pencil,
   Play,
   Sparkles,
@@ -123,10 +124,22 @@ function NoPlan() {
   )
 }
 
-function PlanView({ plan, offline }: { plan: WorkoutPlan; offline: boolean }) {
+/**
+ * The plan: header, workouts of the week and cardio. `archived`: an old plan of the history,
+ * read-only (no header, start, check or swap).
+ */
+export function PlanView({
+  plan,
+  offline,
+  archived = false,
+}: {
+  plan: WorkoutPlan
+  offline: boolean
+  archived?: boolean
+}) {
   const { t } = useTranslation()
   const { data: user } = useMe()
-  const readOnly = Boolean(user?.impersonation)
+  const readOnly = Boolean(user?.impersonation) || archived
   const [today] = useState(() => weekdayOf(new Date()))
 
   return (
@@ -139,7 +152,7 @@ function PlanView({ plan, offline }: { plan: WorkoutPlan; offline: boolean }) {
           </span>
         </Alert>
       )}
-      <PlanHeader plan={plan} offline={offline} readOnly={readOnly} />
+      {!archived && <PlanHeader plan={plan} offline={offline} readOnly={readOnly} />}
       <ul className="grid gap-4" aria-label={t('workout.plan.days')}>
         {plan.days.map((day) => (
           <li key={day.id}>
@@ -170,17 +183,18 @@ function PlanHeader({ plan, offline, readOnly }: { plan: WorkoutPlan; offline: b
   })
   const other = list.data?.find((p) => p.source !== plan.source)
 
-  const switchTo = async (id: number) => {
+  const run = async (action: () => Promise<WorkoutPlan>, done: string) => {
     setSwitching(true)
     try {
-      setPlan(await workoutPlansApi.activate(id))
-      toast({ title: t('workout.plan.switched') })
+      setPlan(await action())
+      toast({ title: done })
     } catch (e) {
       toast({ title: errorMessage(e, t), tone: 'error' })
     } finally {
       setSwitching(false)
     }
   }
+  const switchTo = (id: number) => run(() => workoutPlansApi.activate(id), t('workout.plan.switched'))
 
   return (
     <Card className="grid gap-3">
@@ -198,11 +212,27 @@ function PlanHeader({ plan, offline, readOnly }: { plan: WorkoutPlan; offline: b
               {t(`workout.plan.use.${other.source}`)}
             </Button>
           )}
+          {plan.source === 'generated' && (
+            <Button
+              variant="ghost"
+              onClick={() => run(workoutPlansApi.generate, t('workout.plan.regenerated'))}
+              disabled={switching}
+            >
+              <Sparkles className="size-4" aria-hidden />
+              {t('workout.plan.regenerate')}
+            </Button>
+          )}
           <ButtonLink to={ROUTES.manualPlan} variant="ghost">
             <Pencil className="size-4" aria-hidden />
             {t(plan.source === 'manual' ? 'workout.plan.editManual' : 'workout.plan.copyToManual')}
           </ButtonLink>
         </div>
+      )}
+      {!offline && (
+        <ButtonLink to={ROUTES.workoutPlans} variant="ghost" className="sm:w-fit">
+          <History className="size-4" aria-hidden />
+          {t('planHistory.link')}
+        </ButtonLink>
       )}
     </Card>
   )

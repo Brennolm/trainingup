@@ -27,6 +27,8 @@ export function useSetDietPlan() {
     (plan: DietPlan) => {
       queryClient.setQueryData<Cached<DietPlan | null>>(DIET_PLAN_KEY, { data: plan, offline: false })
       void queryClient.invalidateQueries({ queryKey: ['diet', 'plan', 'list'] })
+      void queryClient.invalidateQueries({ queryKey: ['plan-history'] })
+      void queryClient.invalidateQueries({ queryKey: ['reassessment'] })
       if (user) void idbSet(storeKey(DIET_PLAN_KEY, user.id), plan)
     },
     [queryClient, user],
