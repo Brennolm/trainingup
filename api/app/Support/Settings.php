@@ -93,6 +93,11 @@ class Settings
         'cardio.maintain.minutes' => [30, 10, 120, 5, 'min'],
         'cardio.gain_muscle.sessions' => [2, 1, 7, 1, 'per_week'],
         'cardio.gain_muscle.minutes' => [20, 10, 120, 5, 'min'],
+
+        // Reassessment (SPEC 5.10): suggested on "Hoje" this long after the last generated plan, or
+        // when the logged weight moved this much from the weight that plan used.
+        'reassessment.weeks' => [4, 1, 26, 1, 'weeks'],
+        'reassessment.weight_change_kg' => [3, 0.5, 20, 0.5, 'kg'],
     ];
 
     /** @return array<string, float> every parameter with its current value */

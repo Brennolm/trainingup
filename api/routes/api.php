@@ -31,6 +31,7 @@ use App\Http\Controllers\MyFoodController;
 use App\Http\Controllers\PasswordController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\QuestionnaireController;
+use App\Http\Controllers\ReassessmentController;
 use App\Http\Controllers\TwoFactorController;
 use App\Http\Controllers\WorkoutPlanController;
 use App\Http\Controllers\WorkoutSessionController;
@@ -134,6 +135,8 @@ Route::middleware(['auth:sanctum', 'verified.email'])->group(function () {
     Route::get('/exercises', [ExerciseController::class, 'index']);
     Route::get('/workout-plans', [WorkoutPlanController::class, 'index']);
     Route::get('/workout-plans/current', [WorkoutPlanController::class, 'current']);
+    Route::get('/workout-plans/history', [WorkoutPlanController::class, 'history']);
+    Route::get('/workout-plans/{plan}', [WorkoutPlanController::class, 'show'])->whereNumber('plan');
     Route::post('/workout-plans/generate', [WorkoutPlanController::class, 'generate']);
     Route::put('/workout-plans/manual', [WorkoutPlanController::class, 'saveManual']);
     Route::post('/workout-plans/{plan}/activate', [WorkoutPlanController::class, 'activate']);
@@ -166,6 +169,8 @@ Route::middleware(['auth:sanctum', 'verified.email'])->group(function () {
     Route::get('/diet-plans', [DietPlanController::class, 'index']);
     Route::get('/diet-plans/current', [DietPlanController::class, 'current']);
     Route::get('/diet-plans/targets', [DietPlanController::class, 'targets']);
+    Route::get('/diet-plans/history', [DietPlanController::class, 'history']);
+    Route::get('/diet-plans/{plan}', [DietPlanController::class, 'show'])->whereNumber('plan');
     Route::post('/diet-plans/generate', [DietPlanController::class, 'generate']);
     Route::put('/diet-plans/manual', [DietPlanController::class, 'saveManual']);
     Route::post('/diet-plans/{plan}/activate', [DietPlanController::class, 'activate']);
@@ -173,6 +178,9 @@ Route::middleware(['auth:sanctum', 'verified.email'])->group(function () {
     Route::patch('/diet-plan-items/{item}', [DietPlanController::class, 'swap']);
     // "Comi / não comi", keyed by day and meal (the offline queue may send it again).
     Route::get('/meal-checks', [MealCheckController::class, 'index']);
+
+    // Reassessment (phase 12, SPEC 5.10)
+    Route::get('/reassessment', ReassessmentController::class);
     Route::put('/meal-checks/{date}/{meal}', [MealCheckController::class, 'save'])->whereNumber('meal');
 
     Route::middleware('throttle:two-factor')->group(function () {
